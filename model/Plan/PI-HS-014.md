@@ -18,6 +18,18 @@ acceptance:
   text: "How to take part, on the page About, names the repository of the code too"
 - id: A3
   text: "The look, the order and everything else are as they were"
+- id: A4
+  text: "A stranger no longer stops at the five places that the newcomer named, listed below"
 ---
 
-The code of Hobsmith is public since the evening of 23 December 2026 (`material/brief.md`, near its top). The start page still says that it comes later, under "What you can do now", with the facts F-116 and F-119. Replace those facts by ones that are true now, with their quotes from the brief, and mend that section and what else depends on it. It is a small change: the first screen, the figure of the two loops and the other sections stay word for word. The page for getting started is an item of its own and is not linked to yet.
+The code of Hobsmith is public since the evening of 23 December 2026 (`material/brief.md`, near its top). The start page still says that it comes later, under "What you can do now", with the facts F-116 and F-119. Replace those facts by ones that are true now, with their quotes from the brief, and mend that section and what else depends on it. It is a small change: the figure of the two loops and all that is not named here stay word for word. The page for getting started is an item of its own and is not linked to yet.
+
+The newcomer passed the start page in PI-HS-013 and named five places where a stranger stops. Mend each with a few words, or by leaving words out, so that the page gets no longer:
+
+1. "a tool is joined by an adapter, and more can be added": say plainly which tools it starts today, by the facts, and that others can be joined; the word "adapter" is not needed.
+2. "What the tool learns to do better, the outer loop gets as well": say what is meant (a better tool or model makes the whole better), or leave it out.
+3. The first screen says "with your own tests": what if there are none? One sentence where the checks are told, by the facts.
+4. "Syscribe writes it down." stands before anybody knows Syscribe. A gloss of two or three words, or leave it if the section after it is enough.
+5. "drive log": say "the log of the run".
+
+And on `how-it-works.md` the button says "Watch the run" where the start page says "Read the run": it is read.
