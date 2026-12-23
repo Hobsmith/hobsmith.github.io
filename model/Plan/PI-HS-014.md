@@ -20,8 +20,6 @@ acceptance:
   text: "The look, the order and everything else are as they were"
 - id: A4
   text: "A stranger no longer stops at the five places that the newcomer named, listed below"
-claimedBy: hobsmith
-claimedAt: 2026-12-23T15:57:50Z
 ---
 
 The code of Hobsmith is public since the evening of 23 December 2026 (`material/brief.md`, near its top). The start page still says that it comes later, under "What you can do now", with the facts F-116 and F-119. Replace those facts by ones that are true now, with their quotes from the brief, and mend that section and what else depends on it. It is a small change: the figure of the two loops and all that is not named here stay word for word. The page for getting started is an item of its own and is not linked to yet.
