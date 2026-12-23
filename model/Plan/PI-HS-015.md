@@ -33,3 +33,10 @@ The owner has chosen a logo: the hob, in `material/logo/`; read its README and t
 6. `design/system.md`: a short section on the logo, and the one exception to "red is the send-back".
 
 The start page gets no large hob: its log with the red loop is what one sees first. Look at every page in both widths, light and dark.
+
+## After the first look (24 December 2026, 01:15)
+
+The top of the pages, the tab, the picture for shared links and the choice of the versions are right and stay word for word and point for point. Two things are to be mended:
+
+- **About:** no box and no ground of its own. On the light page stands `hob.svg`, on the dark page `hob-dark.svg` (`<picture>` with `prefers-color-scheme`), each directly on the page. What was meant by "dark ground, dark version" was only that.
+- **Both large hobs, on About and on the page for an address that does not exist:** the picture has room around it in its file. Let its left ear begin where the text begins, and take the space above and below back, so that heading, hob and text belong together: about 24 pixels above and below what one sees.
