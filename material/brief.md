@@ -119,7 +119,7 @@ Free fonts that may be used on the pages are in `material/fonts/`, each with its
 - **A page that is shown when an address does not exist** (`site/templates/404.html`).
 - The site is made with **Zola**, with templates of our own and no theme. More will come later: the manual, news.
 - **The logo** (the owner, 23 December 2026: "lets finish it like this! pass it on to the press room!"): the hob, in `material/logo/`, with its README. It takes the place of the mark that this office drew. It is the one drawing on the pages with a red that is no
-  send-back; its red loop is where that sign comes from. It is used sparingly: one hob on a page is enough. The site stays a page to read, and nothing on it moves or jokes. The pages say nothing of who drew it, and so do not count it among what the local model made.
+  send-back; its red loop is where that sign comes from. It is used sparingly: one hob on a page is enough. The site stays a page to read. Nothing on it jokes, and nothing moves unless the reader asks it to (the owner, 24 December 2026). The pages say nothing of who drew it, and so do not count it among what the local model made.
 - **Pictures**: a small mark for the browser tab, and a picture for links that are shared (as SVG; a person turns it into PNG).
 - **Other texts**, in `press/`: the start page of the organisation on GitHub; an announcement of about 600 words for a blog; one post each for Reddit (r/LocalLLaMA) and LinkedIn;
   for Hacker News a sheet of facts and likely questions and no text to post, as its rules forbid generated text and the owner writes that post alone; answers to the ten hardest questions that will be asked there; the script of a demonstration of 90 seconds, shot by shot.

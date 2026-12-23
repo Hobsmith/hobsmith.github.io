@@ -1,0 +1,25 @@
+---
+type: PlanningItem
+id: PI-HS-018
+name: "Install it from the first screen"
+status: todo
+itemType: task
+parent: PI-HS-001
+priority: high
+blockedBy: [PI-HS-017]
+metadata:
+- type: Hobsmith::WorkItem
+  kind: page
+  writes: ["site/content/**", "site/templates/**", "site/static/**", "facts/**", "design/system.md"]
+acceptance:
+- id: A1
+  text: "On a computer, the first screen of the start page has the commands to install both programs, with a button that copies them, and still the headline, the two sentences and the way to the run"
+- id: A2
+  text: "The commands are word for word those of material/readme.md; the button says that it has copied; without a script the commands can be selected as before"
+- id: A3
+  text: "On a phone the first screen shows that one can install it, and the page is no longer than before"
+---
+
+Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.
+
+The site has had no script so far. This is the first: a small file of our own in `site/static/`, nothing from elsewhere, and everything works without it.
