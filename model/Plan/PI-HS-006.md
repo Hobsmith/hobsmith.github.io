@@ -17,10 +17,6 @@ acceptance:
   text: This page's link stands in the navigation of every page already written, and the page carries the shared navigation and footer itself.
 - id: A8
   text: python3 hobsmith/checks/pages.py passes.
-blockedBy:
-- PI-HS-011
-- PI-HS-014
-- PI-HS-005
 id: PI-HS-006
 itemType: task
 metadata:
@@ -37,7 +33,7 @@ metadata:
   - facts/**
 name: Getting started
 parent: PI-HS-001
-status: blocked
+status: todo
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.
