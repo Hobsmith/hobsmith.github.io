@@ -1,6 +1,6 @@
 # What was sent back while this site was made
 
-Four real cases of 23 December 2026. Author and reviewer were the same local model, `qwen4-35b`, in sessions of their own. The findings stand here word for word; every review is in `record/`.
+Four real cases of 23 December 2026. Author and reviewer were sessions of their own; the reviewer had not written what it judged. The findings stand here word for word; every review is in `record/`.
 
 ## 1. Ten tests, not eleven
 

@@ -1,6 +1,6 @@
 # The public pages of Hobsmith
 
-This site was written and designed by [Hobsmith](https://github.com/Hobsmith/hobsmith) itself, with Claude as the writer and a local model as the judge; its first pages were made by the local model alone. A person wrote the brief, gave the material and publishes the result.
+This site was written and designed by [Hobsmith](https://github.com/Hobsmith/hobsmith) itself. A person wrote the brief, gave the material and publishes the result.
 
 - `material/`: what the agents were given: the owner's brief, the manual, a real run
 - `hobsmith/`: the office: its roles, their workflow, the checks

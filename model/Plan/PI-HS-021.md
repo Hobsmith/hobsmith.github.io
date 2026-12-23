@@ -17,7 +17,7 @@ acceptance:
 - id: A2
   text: "The case of the ten tests comes first; the case of the figure has both pictures and says that a sketch came from outside"
 - id: A3
-  text: "It says who wrote and who judged, and that a review does not find everything"
+  text: "It says that the one who judges is a session that did not write, and that a review does not find everything; it names no model"
 - id: A4
   text: "The start page leads to it from the section No result counts because an agent says so"
 ---
