@@ -19,6 +19,8 @@ acceptance:
   text: "What you can do now on the start page gives the download of both programs, word for word from material/readme.md, and building from source at most as a second way in one sentence"
 - id: A4
   text: "The look, the order and everything else are as they were, and the start page is no longer than before"
+claimedBy: hobsmith
+claimedAt: 2026-12-23T23:39:32Z
 ---
 
 Two things have changed on 24 December 2026 and stand in `material/brief.md` and `material/state.md`: two models make this site, and both programs are downloads. Retire the facts that are no longer true (F-063, F-065 and what else says so) and give new ones with their quotes; then mend the footer in `site/templates/base.html`, the start page under "It runs on your machine, also with a local model" and
