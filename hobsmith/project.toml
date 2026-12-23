@@ -16,4 +16,10 @@ shared = ["model/**"]
 # passes is approved) and "adr.accept" (otherwise the ADRs of a reviewed, merged result are
 # accepted). Without this section both are kept.
 [owner]
-reserved = []   # Publishing is not a decision of the workflow: a person pushes and makes the repository public.
+reserved = []   # Publishing waits for a person in the task `publish`: they see what would go online, and allow or refuse it.
+
+[plugin.site]
+version = "1"
+digest = "sha256:bd8d89a859f68f0b7d16b02952642445a8db1f0e4e768fec6feb56b8957cadbe"
+# It uses zola, git and the sign-in of git on this machine, which the confinement of plugins does not give it.
+unconfined = true

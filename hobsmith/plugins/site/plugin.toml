@@ -1,0 +1,16 @@
+name = "site"
+version = "1"
+description = "Puts the site online, with this repository as it is at the same commit"
+
+[action.publish]
+description = "Put the pages of a commit online and make the commit public"
+run = "python3 site.py"
+input = ["commit", "what"]
+# A person sees what would go online and allows it. `approval = "none"` would let every merged change go out by itself.
+approval = "person"
+# What is online already is seen, and not done again.
+repeatable = true
+timeout = "5m"
+
+[needs]
+network = ["github.com:443"]

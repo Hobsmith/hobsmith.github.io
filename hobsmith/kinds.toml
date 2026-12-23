@@ -496,3 +496,35 @@ on = { refused = "look" }
 
 [task.learn-from-reviews.workflow.node.enough]
 action = "hobsmith:notify"
+
+# Whenever something was merged: would the pages that are online change? If so, somebody looks at what would, and a person lets it go out.
+[schedule.publish]
+after_merge = true
+task = "publish"
+
+[task.publish]
+description = "Put what was merged online, once a person has allowed it"
+timeout = "10m"
+
+[task.publish.workflow]
+start = "ready"
+
+[task.publish.workflow.node.ready]
+run = "python3 publish/ready.py"
+on = { changed = "publisher", faulty = "tell", failed = "tell" }     # `nothing` ends it
+
+[task.publish.workflow.node.publisher]
+role = "publisher"
+profile = "editor"
+template = "templates/publish.md"
+changes = false
+verdicts = ["publish", "hold"]
+on = { publish = "online", hold = "tell" }
+
+[task.publish.workflow.node.online]
+action = "plugin:site/publish"
+with = { commit = "{{answer.commit}}", what = "{{answer.text}}" }
+on = { failed = "tell" }
+
+[task.publish.workflow.node.tell]
+action = "hobsmith:notify"
