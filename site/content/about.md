@@ -8,6 +8,11 @@ nav = "About"
 
 ## The name
 
+<picture class="hob-about">
+<source srcset="/img/hob.svg" media="(prefers-color-scheme: light)">
+<img src="/img/hob-dark.svg" alt="" width="180" height="194">
+</picture>
+
 A hob is a household spirit of English folklore. It lives by the hearth and does the work at night while the house sleeps. A smith makes things. The program does the same: you give it work in the evening, and in the morning there is {{< fact id="F-092" text="a list of what was done, what was sent back and what needs an answer" /> }}.
 
 ## How this site was made

@@ -3,6 +3,10 @@
 {% block ogtitle %}That address does not exist — {{ config.title }}{% endblock ogtitle %}
 {% block content %}
 <h1>That address does not exist</h1>
+<picture class="hob-404">
+<source srcset="{{ get_url(path="img/hob-idle.svg") }}" media="(prefers-color-scheme: light)">
+<img src="{{ get_url(path="img/hob-idle-dark.svg") }}" alt="" width="140" height="148">
+</picture>
 <p>The page you asked for is not here. The way back is the start page.</p>
 <p class="actions"><a class="btn" href="{{ get_url(path="@/_index.md") }}">Hobsmith</a></p>
 {% endblock content %}
