@@ -7,12 +7,13 @@ From the owner of Hobsmith, for everyone who works on the public pages and texts
 Hobsmith is going to be published as open source, under the Apache License 2.0. It needs public pages at https://hobsmith.work and texts for other places.
 Nothing is published by this office: the owner looks at everything and publishes it.
 
-**In this order (the owner, 23 December 2026): the site first, with everything in its repository, and the code of Hobsmith later.** Until the code is public:
+**The code is public (the owner, 23 December 2026, in the evening: "go public").** The order was: the site first, with everything in its repository, and the code of Hobsmith later. Until then the start page was to say: "names what they can do now: read the run, look into the repository of this site, https://github.com/Hobsmith/hobsmith.github.io, which shows a whole project driven by Hobsmith, and try Syscribe, which is there: https://github.com/sjames/syscribe" That is over; both are there now:
 
-- No page links to https://github.com/Hobsmith/hobsmith and none tells a reader to install or run Hobsmith as if they could. Commands may be shown where they show how it works.
-- Where the reader would look for the way to begin, the start page says in one calm sentence that the code follows, and names what they can do now: read the run, look into the repository of this site, https://github.com/Hobsmith/hobsmith.github.io, which shows a whole project driven by Hobsmith, and try Syscribe, which is there: https://github.com/sjames/syscribe.
-  No date, no form for an address, no countdown.
-- The page for getting started is written when the code is there, and nothing in the navigation points to it before.
+- Hobsmith can be installed and used by everybody: https://github.com/Hobsmith/hobsmith, under the Apache License 2.0. Pages link to it, and a reader may be told to install and run it.
+- It is installed from its source: `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`. Its README has what is needed before and the first steps; `hobsmith guide setup` says what to set, and is written so that a coding agent can do it with the reader.
+- The first thing that the start page asks a reader to do is still to see the run; the second is to get the code. When the page for getting started is there, it takes that place.
+- The repository of this site, https://github.com/Hobsmith/hobsmith.github.io, shows a whole project driven by Hobsmith. Syscribe is at https://github.com/sjames/syscribe.
+- No promise of a release and no date.
 
 ## The name
 

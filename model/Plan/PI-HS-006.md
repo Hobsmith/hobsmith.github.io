@@ -19,6 +19,7 @@ acceptance:
   text: python3 hobsmith/checks/pages.py passes.
 blockedBy:
 - PI-HS-011
+- PI-HS-014
 - PI-HS-005
 id: PI-HS-006
 itemType: task
