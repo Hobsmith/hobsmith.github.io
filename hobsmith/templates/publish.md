@@ -10,6 +10,7 @@ Ask yourself:
 1. Would a visitor stumble over it? A sentence that speaks of our rules and not to the reader, half a page, a link or an invitation to something that is not there yet.
 2. Is it worse than what is online in anything that a visitor sees?
 3. Does it say what the owner has not decided to say yet?
+4. Is something on these pages wrong or out of date by the brief as it is now, although it does not change here? It is no reason to hold; say it in the last line of `text`, with the item that will mend it, if there is one in `model/Plan/`.
 
 {{checks}}
 
