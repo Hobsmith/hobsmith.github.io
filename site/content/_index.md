@@ -38,8 +38,8 @@ Syscribe is the memory: requirements, decisions, tests and work, and how they ha
 
 ## You keep the agent you like
 
-{% <fact id="F-111 F-112 F-036 F-114"> %}
-Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them. It forms the outer loop around them. Nobody has to give up a tool. What the tool learns to do better, the outer loop gets as well.
+{% <fact id="F-111 F-112 F-036 F-114 F-115 F-122"> %}
+Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them; a tool is joined by an adapter, and more can be added. It forms the outer loop around them. Nobody has to give up a tool. What the tool learns to do better, the outer loop gets as well.
 {% </fact> %}
 
 <figure class="loops">
@@ -87,7 +87,7 @@ Commands check it, another session judges it, and every step is recorded.
 {% </fact> %}
 
 {% <fact id="F-049 F-050"> %}
-The run in the log took 563 seconds and ended with two merged results. [Read the whole run](@/demo.md): the review that sent its first result back, the work item no person wrote, and every step in between.
+The run in the log took 563 seconds and ended with two merged results. [Read the whole run](@/demo.md): the review that sent its first result back, the work item no person wrote, and the steps in between.
 {% </fact> %}
 
 ## It runs on your machine, also with a local model
@@ -96,7 +96,7 @@ The run in the log took 563 seconds and ended with two merged results. [Read the
 Each step of the workflow names the model that does it: a local one for the many hours of writing and testing, a large one for the hard cases, or the other way round. What goes to a hosted model leaves the machine; a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.
 {% </fact> %}
 
-{% <fact id="F-058 F-063 F-064"> %}
+{% <fact id="F-058 F-063 F-064 F-065"> %}
 This site was written and designed by Qwen, one local model on the owner's own computer, in OpenCode and driven by Hobsmith; no page was written or mended by hand. The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read: [github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io](https://github.com/Hobsmith/hobsmith.github.io).
 {% </fact> %}
 
@@ -109,5 +109,5 @@ The site comes first, with everything in its repository; the code of Hobsmith co
 {% </fact> %}
 
 {% <fact id="F-119"> %}
-What you can do now: [read the run](@/demo.md), look into [the repository of this site](https://github.com/Hobsmith/hobsmith.github.io), which shows a whole project driven by Hobsmith, and try [Syscribe](https://github.com/sjames/syscribe), which is there.
+[Read the run](@/demo.md), look into [the repository of this site](https://github.com/Hobsmith/hobsmith.github.io), which shows a whole project driven by Hobsmith, and try [Syscribe](https://github.com/sjames/syscribe), which is there.
 {% </fact> %}

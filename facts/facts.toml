@@ -753,3 +753,11 @@ changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
 limit = { visits = 3, on = "arbiter" }
 """
+
+# --- Added by PI-HS-013, the start page read once more (material/brief.md) ---
+
+[[fact]]
+id = "F-122"
+claim = "A tool is joined by an adapter, and more can be added."
+source = "material/brief.md"
+quote = "Of others, Pi among them, say only that a tool is joined by an adapter, and that more can be added."

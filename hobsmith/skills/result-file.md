@@ -23,3 +23,4 @@ Always, as the last step.
 - Everything you changed is inside the paths you may change.
 
 ## Lessons
+- (PI-HS-013) When continuing a sent-back attempt, grep the current files for the quoted text before editing: findings can quote pre-fix text that a provisional commit has already mended, and the right move is then to verify with the reviewer's own check command rather than edit again.
