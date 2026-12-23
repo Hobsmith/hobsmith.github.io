@@ -1,7 +1,18 @@
-# Everything runs on one local model on this machine, in the variant that can see pictures (256K context): the designer looks at the pages. Unconfined, because bubblewrap does not work on this Ubuntu.
+# Two models since 24 December 2026 (the owner: "let's start using Claude for some of the development work that takes a lot of time in qwen"):
+# Claude writes and designs; the local model judges, plans and publishes, in the variant that can see pictures (256K context). So nobody
+# judges the work of the own model. Unconfined, because bubblewrap does not work on this Ubuntu.
 [containment.local]
 network = ["127.0.0.1:8080"]
 sandbox = "none"
+
+# The writer and the designer run the checks and look at their pages, so they need a shell.
+[containment.hosted]
+network = "vendor"
+sandbox = "none"
+
+[ecosystem.claude]
+adapter = "claude-code"
+signin = "claude-subscription"
 
 [ecosystem.opencode]
 adapter = "opencode"
@@ -20,10 +31,10 @@ attempts = 3
 
 # Strategist, writer and press officer.
 [profile.writer]
-ecosystem = "opencode"
-model = "llamacpp/qwen4-35b-vision"
-containment = "local"
-context_budget = 120000
+ecosystem = "claude"
+model = "opus"
+containment = "hosted"
+context_budget = 200000
 brief_share = 0.3
 attempt_time = "40m"
 silence = "20m"
@@ -31,10 +42,10 @@ attempts = 3
 
 # Gives the pages their form.
 [profile.designer]
-ecosystem = "opencode"
-model = "llamacpp/qwen4-35b-vision"
-containment = "local"
-context_budget = 120000
+ecosystem = "claude"
+model = "opus"
+containment = "hosted"
+context_budget = 200000
 brief_share = 0.3
 attempt_time = "40m"
 silence = "20m"

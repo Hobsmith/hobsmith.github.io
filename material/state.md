@@ -14,6 +14,8 @@ Checked by hand on the day, for those who write about it.
 - Every page, every text in `press/` and the design were made by Qwen (`Qwen4 35B-A3B`, quantised to 4 bits, Q4_K_M, in the variant that can see pictures, with a context of 256K tokens), in OpenCode, driven by Hobsmith. No page was written or mended by hand.
 - It ran on the owner's own desktop computer with two GeForce RTX 5070 Ti cards of 16 GB each, served by llama.cpp. The model fills most of both cards: 14.2 and 13.2 GB. One request at a time.
 - The same model wrote and judged, in separate sessions. The checks for facts, links and private names are programs and no model.
+- **Since 24 December 2026 two models make this site.** Claude Opus 5.5, a hosted model of Anthropic, writes and designs, in Claude Code. Qwen, on the owner's own computer, judges every result: the look, the facts, the newcomer's view, the whole. Hobsmith drives both. So the one that judges is never the one that wrote.
+  The pages before that, up to "How it works", were written and designed by Qwen alone. The lines above and the sentence on "the local model alone" further down speak of that time.
 - What was not made by it: a person said what the site is for and how it should be, and decides what is published. The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's
   instructions. Say this where the page tells how the site was made: whoever reads "made by a local model" has a right to know it.
 
@@ -28,6 +30,7 @@ Checked by hand on the day, for those who write about it.
 
 ## What to know before one begins
 
+- **Since 24 December 2026 both programs are downloads** for Linux on x86-64, one file each: Hobsmith 0.1.0 (https://github.com/Hobsmith/hobsmith/releases) and Syscribe 0.67.1. Hobsmith needs Syscribe 0.67.0 or newer. No compiler is needed. What is said next, of 0.66.0, was so before.
 - **The published version 0.66.0 of Syscribe is not enough.** Hobsmith needs priorities and acceptance criteria, which Syscribe has on its main branch and not yet in a release. Until there is one:
   `cargo install --locked --git https://github.com/sjames/syscribe syscribe`.
 - **The sandbox does not work on a standard Ubuntu.** Hobsmith confines OpenCode with bubblewrap, and Ubuntu's AppArmor forbids what bubblewrap needs. Hobsmith says so and does not start. A person then either allows it to

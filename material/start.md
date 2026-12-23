@@ -4,6 +4,8 @@ Walked through on 23 December 2026 in a clean Ubuntu 24.04, as a user who had no
 https://github.com/Hobsmith/hobsmith as it is there now (`material/readme.md` is a copy without its section on the history). The agent of the walk was a script and no model, so
 its times say nothing of a model's.
 
+**Since 24 December 2026, with Hobsmith 0.1.0 and Syscribe 0.67.1:** in the same clean Ubuntu, the README's commands had both programs there in ten seconds. Needed before are git and curl, and an agent that is set up with a model; no Rust and no compiler. What is said below of building is the second way.
+
 - Needed before: git, a current Rust (https://rustup.rs) with a C compiler (`sudo apt install build-essential`), and an agent that is set up with a model.
 - Syscribe took 4 minutes and 50 seconds to build and Hobsmith 42 seconds, on six cores of a desktop computer.
 - After `hobsmith init`, `hobsmith check` names what is missing: the models of the profiles `author` and `reviewer`; the agent's program, if it is not
@@ -15,4 +17,3 @@ its times say nothing of a model's.
 - What one sees at the end: "PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the
   workflow)", and `git log` shows "Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)".
 - Two projects of the same name share their saved state: give each a name of its own.
-- A program to download is prepared and not published yet. Until it is, no page speaks of it.
