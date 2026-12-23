@@ -35,3 +35,11 @@ The newcomer passed the start page in PI-HS-013 and named five places where a st
 5. "drive log": say "the log of the run".
 
 And on `how-it-works.md` the button says "Watch the run" where the start page says "Read the run": it is read.
+
+After the first attempt, of 21:20. The link, the licence, the page About and the points 2 and 5 are good and stay. Four things are to be mended:
+
+- The line of the name stays word for word as the owner chose it: "Syscribe writes it down. Hobsmith builds it while you sleep." No gloss inside it; the section after it explains Syscribe (point 4 is settled so).
+- The lede on the first screen is as it was, two sentences. The third, on the checks and the project's files, does not answer the newcomer's question. Point 3 belongs under "No result counts because an agent says so": one sentence on what checks a result when a project has no tests, by the facts. If no fact says it, leave it out.
+- The command to install stands alone in a block that can be copied, not inside a sentence. Before it, in a few words, what is needed: the README (`material/readme.md`) has it, Syscribe first of all.
+- "What you can do now" has three things to do, the most important first: read the run; get the code; look into the repository of this site. Syscribe is no thing of its own to try there, it is needed for the second. No "which is there", no "can be installed and used by everybody".
+
