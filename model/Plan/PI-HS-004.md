@@ -35,8 +35,6 @@ metadata:
 name: The start page
 parent: PI-HS-001
 status: done
-claimedBy: hobsmith
-claimedAt: 2026-12-23T13:16:55Z
 evidence:
 - commit: 5e2ebc32bd44
 - criterion:
