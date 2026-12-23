@@ -40,3 +40,5 @@ The top of the pages, the tab, the picture for shared links and the choice of th
 
 - **About:** no box and no ground of its own. On the light page stands `hob.svg`, on the dark page `hob-dark.svg` (`<picture>` with `prefers-color-scheme`), each directly on the page. What was meant by "dark ground, dark version" was only that.
 - **Both large hobs, on About and on the page for an address that does not exist:** the picture has room around it in its file. Let its left ear begin where the text begins, and take the space above and below back, so that heading, hob and text belong together: about 24 pixels above and below what one sees.
+
+01:55: both hobs stand well now. Last thing: on the dark page for an address that does not exist, the sleeping hob is dark blue on dark blue. `material/logo/hob-idle-dark.svg` is there now; use it as on About. Nothing else.

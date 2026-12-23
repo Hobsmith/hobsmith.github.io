@@ -52,7 +52,7 @@ def tab():
     return svg(b, SMALL, f"<style>{css}</style>")
 
 files = {"hob.svg": svg(hob()), "hob-dark.svg": svg(hob(**DARK)), "hob-one-colour.svg": one_colour(hob(**MASK)), "hob-plain.svg": svg(hob(hammer=False)), "hob-plain-dark.svg": svg(hob(hammer=False, **DARK)),
-         "hob-passed.svg": svg(hob("wink")), "hob-idle.svg": svg(hob("asleep", False)), "hob-small.svg": tab(), "hob-small-one-colour.svg": one_colour(small(**MASK), SMALL)}
+         "hob-passed.svg": svg(hob("wink")), "hob-passed-dark.svg": svg(hob("wink", **DARK)), "hob-idle.svg": svg(hob("asleep", False)), "hob-idle-dark.svg": svg(hob("asleep", False, **DARK)), "hob-small.svg": tab(), "hob-small-one-colour.svg": one_colour(small(**MASK), SMALL)}
 sq = (-67, -53, 316, 316)
 files["profile.svg"] = svg(f'<rect x="-67" y="-53" width="316" height="316" fill="#e4eaf6"/>' + hob(P="#fff"), sq)
 here = os.path.dirname(os.path.abspath(__file__))
