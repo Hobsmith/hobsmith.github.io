@@ -9,6 +9,8 @@
 # F-001 to F-115 are in use, except F-076, F-081, F-085 and F-096, which are
 # retired: their quotes left material/ when the brief's "Confident and true"
 # replaced "Honesty". F-102 is retired too. Their numbers are never used again.
+# F-116 and F-119 are retired too, on 23 December 2026: the code of Hobsmith is
+# public, and the pages say so (F-123 to F-125 carry it now).
 
 # --- What it is and how it works (material/manual.md) ---
 
@@ -705,12 +707,6 @@ quote = "Hobsmith has no coding agent of its own: it starts the tool that a prof
 # --- Added by PI-HS-004, the start page (material/brief.md) ---
 
 [[fact]]
-id = "F-116"
-claim = "The site comes first, with everything in its repository; the code of Hobsmith comes later."
-source = "material/brief.md"
-quote = "the site first, with everything in its repository, and the code of Hobsmith later"
-
-[[fact]]
 id = "F-117"
 claim = "Making a page or an application in one go is a fine thing; keeping it going is another kind of work: the twentieth change is made by a session that knows nothing of the first, and it has to know what was decided and why, what must not break, and somebody has to check it."
 source = "material/brief.md"
@@ -721,12 +717,6 @@ id = "F-118"
 claim = "Syscribe is the memory — requirements, decisions, tests and work, and how they hang together, in files beside the code; Hobsmith is the process — who does what, what is checked, how often it may be tried again, when a person is asked."
 source = "material/brief.md"
 quote = "**Syscribe is the memory**: requirements, decisions, tests and work, and how they hang together, in files beside the code. - **Hobsmith is the process**: who does what, what is checked, how often it may be tried again, when a person is asked."
-
-[[fact]]
-id = "F-119"
-claim = "One can read the run, look into the repository of this site, which shows a whole project driven by Hobsmith, and try Syscribe."
-source = "material/brief.md"
-quote = "names what they can do now: read the run, look into the repository of this site, https://github.com/Hobsmith/hobsmith.github.io, which shows a whole project driven by Hobsmith, and try Syscribe, which is there: https://github.com/sjames/syscribe"
 
 # --- Added by PI-HS-004's second run: the workflow file of the site's own repository (hobsmith/kinds.toml) ---
 
@@ -761,3 +751,46 @@ id = "F-122"
 claim = "A tool is joined by an adapter, and more can be added."
 source = "material/brief.md"
 quote = "Of others, Pi among them, say only that a tool is joined by an adapter, and that more can be added."
+
+# --- Added by PI-HS-014, the code is public (material/brief.md) ---
+
+[[fact]]
+id = "F-123"
+claim = "Hobsmith can be installed and used by everybody: it is at https://github.com/Hobsmith/hobsmith, under the Apache License 2.0, and a reader may be told to install and run it."
+source = "material/brief.md"
+quote = "Hobsmith can be installed and used by everybody: https://github.com/Hobsmith/hobsmith, under the Apache License 2.0. Pages link to it, and a reader may be told to install and run it."
+
+[[fact]]
+id = "F-124"
+claim = "Hobsmith is installed from its source with `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`; its README has what is needed before and the first steps."
+source = "material/brief.md"
+quote = "It is installed from its source: `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`. Its README has what is needed before and the first steps"
+
+[[fact]]
+id = "F-125"
+claim = "The repository of this site shows a whole project driven by Hobsmith, and Syscribe is at https://github.com/sjames/syscribe."
+source = "material/brief.md"
+quote = "The repository of this site, https://github.com/Hobsmith/hobsmith.github.io, shows a whole project driven by Hobsmith. Syscribe is at https://github.com/sjames/syscribe."
+
+# --- Added by PI-HS-014's second run: what checks a result without tests, and the install commands (material/) ---
+
+[[fact]]
+id = "F-126"
+claim = "The gate runs command checks that must pass before anyone reads the result; a failure returns to the author with the check's output."
+source = "material/manual.md"
+quote = "**gate**: command checks that must pass before anyone reads the result; a failure returns to the author with the check's output."
+
+[[fact]]
+id = "F-127"
+claim = "The `gate` of a kind names the checks every result must pass."
+source = "material/manual.md"
+quote = "Other settings of a kind: `gate` (names of checks every result must pass)"
+
+[[fact]]
+id = "F-128"
+claim = "Syscribe and Hobsmith are installed from their source with cargo, Syscribe at a pinned revision: the two install commands of the README."
+source = "material/readme.md"
+quote = """
+cargo install --locked --git https://github.com/sjames/syscribe --rev df3df8ee syscribe
+cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
+"""

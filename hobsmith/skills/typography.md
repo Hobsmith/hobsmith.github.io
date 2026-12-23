@@ -40,3 +40,4 @@ only the files needed (together at most 250 kB), `preload` for the one that is s
 - Count sizes, weights and faces in the style sheet. More than six, three and three: put something back.
 
 ## Lessons
+- (PI-HS-014) A copyable command in a pre block is longer than a 390 px phone's code column, so pre-wrap with overflow-wrap:break-word splits the URL mid-word; on the phone let pre scroll sideways (white-space:pre; overflow-x:auto) instead of splitting words.

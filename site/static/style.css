@@ -212,6 +212,10 @@ ol.steps>li>p{margin-bottom:var(--s2)}
      whole loop is seen on the phone; its form stays */
   :root{--gutter:2.75rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
   .page{padding-right:var(--s3)}
+  /* commands keep their shape on the phone: one line each, scrolled sideways
+     instead of split mid-word; the log's own lines still wrap (they are not
+     copied as commands) */
+  pre{white-space:pre;overflow-x:auto}
   /* the table keeps its columns apart: a cell's text may not run into the next */
   th:nth-child(1),td:nth-child(1){width:24%}
   th:nth-child(2),td:nth-child(2){width:26%}
