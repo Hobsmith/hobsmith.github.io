@@ -34,7 +34,8 @@ white on large areas; the greys carry a little of the blue hue.
 | edge | `oklch(87% 0.02 262)` | `oklch(36% 0.055 265)` | hairlines: table rules, and the foot's rule, which begins where the text begins |
 | back | `oklch(55% 0.21 27)` | `oklch(72% 0.17 27)` | **sent back, and nothing else** |
 
-The red stands for nothing else: not for errors, warnings or links. It means "sent back" wherever
+The red stands for nothing else: not for errors, warnings or links. The one exception is the logo's
+own loop; the section on the logo, below, says where it comes from. It means "sent back" wherever
 that is told: the loop on the line, the words in a log, the loop and its label in a figure. It is
 never a decoration. The green of an earlier round is gone with the rest of the warm paper.
 
@@ -110,12 +111,44 @@ words.
   just its height. The foot's rule begins where the text begins, on the phone too. If on some page
   the line helps nobody, it is only a straight line there.
 
+## The logo
+
+The hob is the logo of the site: a household spirit with a smith's hammer behind its head, and the
+tip of its cap runs out into a red loop. The files are in `material/logo/` and `make.py` there draws
+them all; they are used as they are. Nothing is redrawn, nothing is written into them, and the room
+around a drawing is the file's own: it is cropped away only where a hob sits on a page, as below.
+
+Each version goes where its size and its ground ask, as `material/logo/README.md` names them:
+
+- the browser tab, and everything below 40 pixels, the hob before the name at the top of every page
+  among them: `hob-small.svg`, whose colours follow the browser's setting; the site's copy is
+  `site/static/mark.svg`, and `touch-icon.png` stands beside it as the apple-touch-icon;
+- the logo on a page, large, about 180 pixels: on About, above the tale of the name, a `<picture>` —
+  `hob.svg` on the light page, `hob-dark.svg` on the dark one, chosen by `prefers-color-scheme` —
+  each directly on the page, with no box and no ground of its own;
+- the picture for shared links, 1200 by 630: the light-ground version, `hob.svg`, large at the left,
+  with the words beside it;
+- the page for an address that does not exist: the sleeping hob, about 140 pixels, and as on
+  About a `<picture>` — `hob-idle.svg` on the light page, `hob-idle-dark.svg` on the dark one.
+
+The room the files keep around the drawing is for a file that stands alone. Where a hob sits on a
+page, the copy in `site/static/img/` crops that room away — the viewBox and nothing else — so the
+drawing's left edge begins where the text begins and about 24 pixels of room stand above and below
+what one sees; heading, hob and text then belong together.
+
+One hob on a page is enough, and the start page carries no large hob: its log with the red loop is
+what one sees first.
+
+The tip of the hob's cap runs out into a red loop, and that loop is where the site's red sign comes
+from: the logo is the one drawing on the pages with a red that is no send-back.
+
 ## How we draw
 
 Flat, one weight, one kind of end and corner. The mark and the figures are built on a grid with
 whole or half numbers; curves go on without a kink, control points in line; points sit exactly on
-the line they belong to and meet the baseline of their heading. The mark is one colour and reads
-at 16 pixels: the line, its loop, its filled point. The shared picture is 1200 by 630 and is turned
+the line they belong to and meet the baseline of their heading. The mark is the hob, in the version
+the logo names for its size; below 40 pixels it is `hob-small.svg` — thick lines, two dots, and the
+loop as a ring — and it reads at 16 pixels. The shared picture is 1200 by 630 and is turned
 into PNG by a person. Drawings use the page's own variables, so they work in light and dark; where
 a drawing is a file, it carries its own colours. `role="img"` with a `<title>` when a drawing says
 something, `aria-hidden` when it does not. Colour is never alone: a send-back also has its words.

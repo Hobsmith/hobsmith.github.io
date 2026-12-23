@@ -73,3 +73,4 @@ No theme of somebody else is used, and no script.
 - Nothing that Zola made (`public/`) is in the repository.
 
 ## Lessons
+- (PI-HS-015) A <picture> with a prefers-color-scheme <source> works in Zola content and templates; the dark copy must exist under site/static/img/ because Zola serves static files as they are.
