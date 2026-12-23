@@ -62,4 +62,4 @@ def png(name, size, to, bg="00000000"):
         open(t + "/p.html", "w").write(f'<style>body{{margin:0}}img{{display:block;width:{size}px;height:{size}px}}</style><img src="file://{here}/{name}">')
         subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", f"--user-data-dir={t}/c", "--hide-scrollbars", "--allow-file-access-from-files", f"--default-background-color={bg}", f"--window-size={size},{max(size, 500)}", f"--screenshot={t}/o.png", f"file://{t}/p.html"], check=True, capture_output=True)
         subprocess.run(["convert", t + "/o.png", "-crop", f"{size}x{size}+0+0", "+repage", "-strip", os.path.join(here, to)], check=True)
-png("profile.svg", 1024, "profile.png"); png("profile.svg", 180, "touch-icon.png")
+png("profile.svg", 1024, "profile.png"); png("profile.svg", 180, "touch-icon.png"); png("hob.svg", 1024, "hob.png")

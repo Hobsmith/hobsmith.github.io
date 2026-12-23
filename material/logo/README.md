@@ -11,6 +11,7 @@ The owner chose it on 23 December 2026. `make.py` draws all files.
 | `hob-passed.svg` | it winks: something passed |
 | `hob-idle.svg` | it sleeps: nothing to do, or nothing there |
 | `hob-one-colour.svg`, `hob-small-one-colour.svg` | in one colour, that of the text (`currentColor`, so only inline) |
+| `hob.png` | the logo with nothing behind it, 1024 pixels, where no SVG can be used |
 | `profile.png`, `touch-icon.png` | square, 1024 and 180 pixels |
 
 Its shape and its colours are not changed, nothing is written into it, and nothing touches it: room around it is a quarter of its width.
