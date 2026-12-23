@@ -19,6 +19,8 @@ acceptance:
   text: "In light and dark, on a phone and on a computer, the pages read as well as before, and the first screen of the start page is no longer than it was"
 - id: A4
   text: "design/system.md says how the logo is used"
+claimedBy: hobsmith
+claimedAt: 2026-12-23T18:39:51Z
 ---
 
 The owner has chosen a logo: the hob, in `material/logo/`; read its README and the paragraph on the logo in `material/brief.md` first. The files are used as they are; do not redraw them.
