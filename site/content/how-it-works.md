@@ -41,4 +41,4 @@ Every step is saved, with its result, its review findings and its counts. <code>
   <figcaption>The path of one work item: who does each step and what is checked. The send-back is the only thing in the red; a loop is always bounded by a limit, and an arbiter decides when a review keeps failing.</figcaption>
 </figure>
 
-{{< button href="@/demo.md" text="Watch the run" /> }}
+{{< button href="@/demo.md" text="Read the run" /> }}

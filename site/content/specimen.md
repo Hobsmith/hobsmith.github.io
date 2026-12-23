@@ -17,7 +17,7 @@ A paragraph after a heading begins close to it, because the space above a headin
 
 Links are ink with an underline. A link that acts — a button — is a solid ink block.
 
-{{< button href="@/_index.md" text="The start page" /> }} [About](@/about.md) [the repository](https://github.com/Hobsmith/hobsmith)
+{{< button href="@/_index.md" text="The start page" /> }} [About](@/about.md) [the repository of this site](https://github.com/Hobsmith/hobsmith.github.io)
 
 ## Commands
 
