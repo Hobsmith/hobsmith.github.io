@@ -1,0 +1,34 @@
+---
+name: facts
+description: "How a claim gets its proof"
+for:
+  roles: ["strategist", "writer", "press-officer", "fact-checker"]
+---
+
+## Use when
+
+You state, or check, anything about Hobsmith that a reader may doubt, or any number.
+
+## Steps
+
+- A fact is an entry in a file of `facts/`:
+
+```toml
+[[fact]]
+id = "F-012"
+claim = "One sentence, in our words, that says no more than the quote."
+source = "material/manual.md"
+quote = "Words that stand in that file exactly so."
+```
+
+- Take the next free number over all files of `facts/`; never use one again. Do not change a claim that pages use; add another.
+- A source is a file of `material/`; for the office itself and its reviews also of `hobsmith/` or `record/`.
+- The quote carries the claim alone, without what you know besides. Two sources: two facts.
+- On a page (`site/content/`): `{{ <fact id="F-012" text="563 seconds" /> }}` in a sentence, or `{% <fact id="F-012 F-013"> %}` ... `{% </fact> %}` around paragraphs. In a template or a sheet: `data-fact="F-012"`. In `press/` and `strategy/`: `<!-- F-012 -->` in the paragraph.
+- A result from one run is told as that: "in this run, on this computer". It is not what a reader will get.
+
+## Check before finishing
+
+- `python3 hobsmith/checks/pages.py` says nothing is wrong.
+
+## Lessons

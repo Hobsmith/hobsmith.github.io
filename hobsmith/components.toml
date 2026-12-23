@@ -1,0 +1,44 @@
+[environment.host]
+requires = { syscribe = ">=0.66.0", python3 = ">=3.11", google-chrome = ">=100", zola = ">=0.23.6" }
+
+[component.model]
+paths = ["model/**"]
+rigour = "standard"
+
+[component.words]
+paths = ["site/**", "design/**", "press/**", "strategy/**", "facts/**"]
+rigour = "standard"
+
+[check.model-valid]
+sort = "command"
+component = "model"
+run = "syscribe -m model validate"
+environment = "host"
+agent_may_run = true
+
+# Links, numbers without a fact, facts whose quote is not in the material, advertising words, private names.
+[check.pages]
+sort = "command"
+run = "python3 hobsmith/checks/pages.py"
+environment = "host"
+agent_may_run = true
+
+# The art director: a model that can see looks at pictures of the pages.
+[check.look]
+sort = "command"
+run = "python3 hobsmith/checks/look.py"
+environment = "host"
+
+[check.failure-rules]
+sort = "command"
+run = "sh hobsmith/rules/failure-rules.sh"
+environment = "host"
+
+[check.known-mistakes]
+sort = "command"
+run = "test ! -f hobsmith/rules/known-mistakes.sh || sh hobsmith/rules/known-mistakes.sh"
+environment = "host"
+agent_may_run = true
+
+[rigour.standard]
+checks = ["model-valid", "pages"]

@@ -1,0 +1,498 @@
+# A goal is planned (ADR-SMT-028 §6): the planner proposes items, a refused proposal goes back to it
+# with the reasons, another profile reviews it (ADR-SMT-025), and the plan is written approved by the
+# workflow. When the review and the planner cannot agree an arbiter decides once. To keep the approval
+# for a person, send `pass` and `accept` to `ask` instead of `approve`, or reserve `plan.approve`
+# in project.toml.
+[kind.goal]
+planner = "managing-editor"
+template = "templates/plan.md"
+
+# Work nobody asked for (ADR-SMT-035). The scout is an agent that looks, after every so many finished
+# items, for what the plan misses; what it proposes is reviewed like a plan. Costs a session each time.
+# [kind.goal.scout]
+# every = 10
+# max_items = 3
+# template = "templates/scout.md"
+
+# A gap rule needs no agent to find work: before a goal is planned, what the query finds becomes work items.
+# [gap.untested-requirement]
+# query = "requirement-without-testcase"
+# write = { kind = "page" }
+
+# Work by the clock, by a staying drive (ADR-SMT-036). For more than one step, or an agent, define a `[task]`:
+# see `hobsmith guide files`.
+# [schedule.all-tests]
+# cron = "0 2 * * *"      # minute hour day-of-month month day-of-week
+# command = "make test"
+# on_fail = { kind = "page", priority = "urgent" }
+
+[kind.goal.workflow]
+start = "plan"
+
+[kind.goal.workflow.node.plan]
+role = "planner"
+profile = "managing-editor"
+template = "templates/plan.md"
+on = { proposed = "review", invalid = "plan", blocked = "stuck" }
+# Room for the rounds of the review below and for proposals that Hobsmith's own checks refuse, so that the arbiter has its turn.
+limit = { visits = 7, on = "stuck" }
+
+[kind.goal.workflow.node.review]
+role = "reviewer"
+profile = "editor"
+template = "templates/review-plan.md"
+changes = false
+on = { pass = "approve", revise = "plan", owner = "ask" }
+limit = { visits = 2, on = "arbiter" }
+
+[kind.goal.workflow.node.arbiter]
+role = "arbiter"
+profile = "editor"
+template = "templates/plan-arbiter.md"
+changes = false
+verdicts = ["accept", "drop"]
+on = { accept = "approve", drop = "stuck", owner = "ask" }
+
+[kind.goal.workflow.node.approve]
+action = "hobsmith:approve-plan"
+
+# The plan is written and its approval waits for the owner.
+[kind.goal.workflow.node.ask]
+action = "hobsmith:propose-plan"
+
+[kind.goal.workflow.node.stuck]
+action = "hobsmith:pause"
+
+
+[kind.strategy]
+description = "Decide and write down whom we speak to, what we say, the voice, and the register of facts that everything else uses"
+writable = ["strategy/**", "facts/**"]
+protected = ["material/**", "hobsmith/**", "model/**", ".github/**"]
+budget_attempts = 12
+budget_time = "5h"
+
+[kind.strategy.workflow]
+start = "writer"
+
+[kind.strategy.workflow.node.writer]
+role = "strategist"
+profile = "writer"
+template = "templates/strategy.md"
+on = { done = "gate", failed = "writer", breach = "restart", unchanged = "arbiter", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 5, on = "failing" }
+
+[kind.strategy.workflow.node.gate]
+all = ["model-valid", "pages", "known-mistakes"]
+on = { pass = "facts", fail = "writer" }
+
+[kind.strategy.workflow.node.facts]
+role = "fact-checker"
+profile = "editor"
+template = "templates/fact-check.md"
+changes = false
+on = { pass = "editor", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+[kind.strategy.workflow.node.editor]
+role = "chief-editor"
+profile = "editor"
+template = "templates/edit.md"
+changes = false
+on = { pass = "land", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+# An item that keeps failing: a script decides the clear case, the editor the rest.
+[kind.strategy.workflow.node.failing]
+command = "failure-rules"
+on = { go_on = "end", defer = "split" }
+
+[kind.strategy.workflow.node.split]
+role = "managing-editor"
+profile = "editor"
+template = "templates/split.md"
+changes = false
+verdicts = ["split", "change", "drop"]
+on = { split = "replan", change = "rewrite", drop = "drop", owner = "person" }
+
+[kind.strategy.workflow.node.replan]
+action = "hobsmith:replan"
+
+[kind.strategy.workflow.node.rewrite]
+action = "hobsmith:rewrite"
+on = { done = "end" }
+
+[kind.strategy.workflow.node.drop]
+action = "hobsmith:drop"
+
+[kind.strategy.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "writer" }
+
+[kind.strategy.workflow.node.arbiter]
+role = "chief-editor"
+profile = "editor"
+template = "templates/arbiter.md"
+changes = false
+verdicts = ["accept", "split", "change", "drop"]
+on = { accept = "land", split = "replan", change = "rewrite", drop = "drop", owner = "hold" }
+
+[kind.strategy.workflow.node.land]
+action = "hobsmith:merge"
+
+[kind.strategy.workflow.node.hold]
+action = "hobsmith:hold"
+
+[kind.strategy.workflow.node.end]
+action = "hobsmith:pause"
+
+[kind.design]
+description = "Find the look of the whole site before any page is made: three different directions as real sheets, one chosen, worked out as a style sheet, a mark and rules"
+writable = ["design/**", "site/**"]
+protected = ["material/**", "hobsmith/**", "model/**", ".github/**"]
+budget_attempts = 16
+budget_time = "7h"
+
+[kind.design.workflow]
+start = "designer"
+
+[kind.design.workflow.node.designer]
+role = "designer"
+profile = "designer"
+template = "templates/direction.md"
+on = { done = "gate", failed = "designer", breach = "restart", unchanged = "arbiter", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 7, on = "failing" }
+
+[kind.design.workflow.node.gate]
+all = ["model-valid", "pages", "known-mistakes"]
+on = { pass = "look", fail = "designer" }
+
+[kind.design.workflow.node.look]
+command = "look"
+on = { pass = "art-director", ugly = "designer", fail = "person" }
+limit = { visits = 3, on = "art-director" }
+
+# The art director looks at the pictures and judges the design.
+[kind.design.workflow.node.art-director]
+role = "art-director"
+profile = "editor"
+template = "templates/art-direct.md"
+changes = false
+on = { pass = "land", revise = "designer", owner = "hold" }
+limit = { visits = 4, on = "arbiter" }
+
+# An item that keeps failing: a script decides the clear case, the editor the rest.
+[kind.design.workflow.node.failing]
+command = "failure-rules"
+on = { go_on = "end", defer = "split" }
+
+[kind.design.workflow.node.split]
+role = "managing-editor"
+profile = "editor"
+template = "templates/split.md"
+changes = false
+verdicts = ["split", "change", "drop"]
+on = { split = "replan", change = "rewrite", drop = "drop", owner = "person" }
+
+[kind.design.workflow.node.replan]
+action = "hobsmith:replan"
+
+[kind.design.workflow.node.rewrite]
+action = "hobsmith:rewrite"
+on = { done = "end" }
+
+[kind.design.workflow.node.drop]
+action = "hobsmith:drop"
+
+[kind.design.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "designer" }
+
+[kind.design.workflow.node.arbiter]
+role = "chief-editor"
+profile = "editor"
+template = "templates/arbiter.md"
+changes = false
+verdicts = ["accept", "split", "change", "drop"]
+on = { accept = "land", split = "replan", change = "rewrite", drop = "drop", owner = "hold" }
+
+[kind.design.workflow.node.land]
+action = "hobsmith:merge"
+
+[kind.design.workflow.node.hold]
+action = "hobsmith:hold"
+
+[kind.design.workflow.node.end]
+action = "hobsmith:pause"
+
+
+[kind.page]
+description = "Write and design a page of the public site, with its styles and pictures"
+writable = ["site/**", "facts/**"]
+protected = ["material/**", "hobsmith/**", "model/**", ".github/**"]
+budget_attempts = 16
+budget_time = "6h"
+
+[kind.page.workflow]
+start = "writer"
+
+# The writer writes the words, in plain HTML.
+[kind.page.workflow.node.writer]
+role = "writer"
+profile = "writer"
+template = "templates/write.md"
+on = { done = "designer", failed = "writer", breach = "restart", unchanged = "designer", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 5, on = "failing" }
+
+# The designer gives them their form and does not change what they say.
+[kind.page.workflow.node.designer]
+role = "designer"
+profile = "designer"
+template = "templates/design.md"
+on = { done = "gate", failed = "designer", breach = "restart", unchanged = "gate", nothing = "gate", blocked = "person", ask = "person" }
+limit = { visits = 7, on = "failing" }
+
+[kind.page.workflow.node.gate]
+all = ["model-valid", "pages", "known-mistakes"]
+on = { pass = "look", fail = "designer" }
+
+# A quick look at pictures of the pages: is anything broken?
+[kind.page.workflow.node.look]
+command = "look"
+on = { pass = "art-director", ugly = "designer", fail = "person" }
+limit = { visits = 3, on = "art-director" }
+
+# The art director looks at the pictures and judges the design.
+[kind.page.workflow.node.art-director]
+role = "art-director"
+profile = "editor"
+template = "templates/art-direct.md"
+changes = false
+on = { pass = "facts", revise = "designer", owner = "hold" }
+limit = { visits = 3, on = "facts" }
+
+[kind.page.workflow.node.facts]
+role = "fact-checker"
+profile = "editor"
+template = "templates/fact-check.md"
+changes = false
+on = { pass = "newcomer", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+[kind.page.workflow.node.newcomer]
+role = "newcomer"
+profile = "editor"
+template = "templates/newcomer.md"
+changes = false
+on = { pass = "editor", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+[kind.page.workflow.node.editor]
+role = "chief-editor"
+profile = "editor"
+template = "templates/edit.md"
+changes = false
+on = { pass = "land", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+# An item that keeps failing: a script decides the clear case, the editor the rest.
+[kind.page.workflow.node.failing]
+command = "failure-rules"
+on = { go_on = "end", defer = "split" }
+
+[kind.page.workflow.node.split]
+role = "managing-editor"
+profile = "editor"
+template = "templates/split.md"
+changes = false
+verdicts = ["split", "change", "drop"]
+on = { split = "replan", change = "rewrite", drop = "drop", owner = "person" }
+
+[kind.page.workflow.node.replan]
+action = "hobsmith:replan"
+
+[kind.page.workflow.node.rewrite]
+action = "hobsmith:rewrite"
+on = { done = "end" }
+
+[kind.page.workflow.node.drop]
+action = "hobsmith:drop"
+
+[kind.page.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "writer" }
+
+[kind.page.workflow.node.arbiter]
+role = "chief-editor"
+profile = "editor"
+template = "templates/arbiter.md"
+changes = false
+verdicts = ["accept", "split", "change", "drop"]
+on = { accept = "land", split = "replan", change = "rewrite", drop = "drop", owner = "hold" }
+
+[kind.page.workflow.node.land]
+action = "hobsmith:merge"
+
+[kind.page.workflow.node.hold]
+action = "hobsmith:hold"
+
+[kind.page.workflow.node.end]
+action = "hobsmith:pause"
+
+[kind.press]
+description = "Write texts for other places: the announcement, posts, questions and answers, the start page of the organisation, the script of the demonstration"
+writable = ["press/**", "facts/**"]
+protected = ["material/**", "hobsmith/**", "model/**", ".github/**"]
+budget_attempts = 12
+budget_time = "5h"
+
+[kind.press.workflow]
+start = "writer"
+
+[kind.press.workflow.node.writer]
+role = "press-officer"
+profile = "writer"
+template = "templates/press.md"
+on = { done = "gate", failed = "writer", breach = "restart", unchanged = "arbiter", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 5, on = "failing" }
+
+[kind.press.workflow.node.gate]
+all = ["model-valid", "pages", "known-mistakes"]
+on = { pass = "facts", fail = "writer" }
+
+[kind.press.workflow.node.facts]
+role = "fact-checker"
+profile = "editor"
+template = "templates/fact-check.md"
+changes = false
+on = { pass = "editor", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+[kind.press.workflow.node.editor]
+role = "chief-editor"
+profile = "editor"
+template = "templates/edit.md"
+changes = false
+on = { pass = "land", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+# An item that keeps failing: a script decides the clear case, the editor the rest.
+[kind.press.workflow.node.failing]
+command = "failure-rules"
+on = { go_on = "end", defer = "split" }
+
+[kind.press.workflow.node.split]
+role = "managing-editor"
+profile = "editor"
+template = "templates/split.md"
+changes = false
+verdicts = ["split", "change", "drop"]
+on = { split = "replan", change = "rewrite", drop = "drop", owner = "person" }
+
+[kind.press.workflow.node.replan]
+action = "hobsmith:replan"
+
+[kind.press.workflow.node.rewrite]
+action = "hobsmith:rewrite"
+on = { done = "end" }
+
+[kind.press.workflow.node.drop]
+action = "hobsmith:drop"
+
+[kind.press.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "writer" }
+
+[kind.press.workflow.node.arbiter]
+role = "chief-editor"
+profile = "editor"
+template = "templates/arbiter.md"
+changes = false
+verdicts = ["accept", "split", "change", "drop"]
+on = { accept = "land", split = "replan", change = "rewrite", drop = "drop", owner = "hold" }
+
+[kind.press.workflow.node.land]
+action = "hobsmith:merge"
+
+[kind.press.workflow.node.hold]
+action = "hobsmith:hold"
+
+[kind.press.workflow.node.end]
+action = "hobsmith:pause"
+[kind.known-mistake]
+description = "Write a script that finds a mistake which reviews found more than once"
+writable = ["hobsmith/checks/known-mistakes/**"]
+
+[kind.known-mistake.workflow]
+start = "author"
+
+[kind.known-mistake.workflow.node.author]
+role = "author"
+profile = "writer"
+template = "templates/check.md"
+on = { done = "gate", failed = "author", breach = "restart", unchanged = "hold", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 4, on = "drop" }
+
+[kind.known-mistake.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "author" }
+
+[kind.known-mistake.workflow.node.gate]
+all = ["known-mistakes"]
+on = { pass = "proof", fail = "author" }
+
+[kind.known-mistake.workflow.node.proof]
+action = "hobsmith:prove"
+on = { pass = "review", fail = "author" }
+
+[kind.known-mistake.workflow.node.review]
+role = "reviewer"
+profile = "editor"
+template = "templates/review.md"
+changes = false
+on = { pass = "land", revise = "author", owner = "hold" }
+limit = { visits = 3, on = "hold" }
+
+[kind.known-mistake.workflow.node.land]
+action = "hobsmith:hold"
+
+[kind.known-mistake.workflow.node.hold]
+action = "hobsmith:hold"
+
+[kind.known-mistake.workflow.node.drop]
+action = "hobsmith:drop"
+
+[kind.known-mistake.workflow.node.end]
+action = "hobsmith:pause"
+
+# Looks for such a mistake in what the reviews found. `hobsmith task learn-from-reviews` starts it; give it a schedule when
+# there are some reviews to learn from:
+#
+#   [schedule.learn-from-reviews]
+#   cron = "0 7 * * *"
+#   task = "learn-from-reviews"
+[task.learn-from-reviews]
+description = "Find a mistake that came back, and have a script written that finds it before a review does."
+
+[task.learn-from-reviews.workflow]
+start = "collect"
+
+[task.learn-from-reviews.workflow.node.collect]
+action = "hobsmith:findings"
+on = { done = "look" }
+
+[task.learn-from-reviews.workflow.node.look]
+role = "analyst"
+profile = "editor"
+template = "templates/repeated.md"
+changes = false
+verdicts = ["found", "nothing"]
+on = { found = "write" }
+limit = { visits = 2, on = "enough" }
+
+[task.learn-from-reviews.workflow.node.write]
+action = "hobsmith:write-check"
+write = { kind = "known-mistake" }
+on = { refused = "look" }
+
+[task.learn-from-reviews.workflow.node.enough]
+action = "hobsmith:notify"

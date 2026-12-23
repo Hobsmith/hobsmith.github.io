@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C — the drawing</title>
+<style>
+@font-face{font-family:"Piazzolla";src:url("../material/fonts/piazzolla/piazzolla-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../material/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url("../material/fonts/commit-mono/commit-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --paper:oklch(98% 0.005 240); --surface:oklch(95% 0.008 240);
+  --ink:oklch(30% 0.015 240); --quiet:oklch(52% 0.012 240);
+  --accent:oklch(50% 0.15 250); --line:oklch(87% 0.01 240);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:oklch(21% 0.01 240); --surface:oklch(25% 0.01 240);
+  --ink:oklch(89% 0.01 240); --quiet:oklch(64% 0.01 240);
+  --accent:oklch(70% 0.13 250); --line:oklch(32% 0.01 240);
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Sans 3",system-ui,sans-serif;font-size:19px;line-height:1.55;
+  hanging-punctuation:first;font-kerning:normal}
+header{display:flex;align-items:baseline;gap:1.5rem;padding:1.25rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line)}
+.brand{font-family:"Piazzolla",serif;font-weight:700;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+nav{margin-left:auto;display:flex;gap:1.5rem}
+nav a{color:var(--quiet);text-decoration:none;font-size:0.95rem}
+nav a:hover{color:var(--ink)}
+main{max-width:76ch;margin:0 auto;padding:3rem clamp(1rem,4vw,3rem) 4rem}
+h1{font-family:"Piazzolla",serif;font-weight:700;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1.08;
+  letter-spacing:-0.01em;text-wrap:balance;margin:0 0 1.75rem}
+p{text-wrap:pretty;max-width:64ch}
+.lede{font-size:1.15rem}
+a{color:var(--accent);text-underline-offset:0.15em}
+.actions{display:flex;gap:1rem;margin-top:1.75rem;align-items:center}
+.btn{display:inline-block;border:2px solid var(--accent);color:var(--accent);text-decoration:none;
+  font-weight:600;padding:0.5rem 1.1rem;border-radius:4px}
+.btn:hover{background:var(--accent);color:var(--paper)}
+.drawing{margin:0 0 2.5rem;overflow-x:auto}
+.drawing svg{width:100%;height:auto;display:block}
+@media (max-width:640px){.drawing svg{min-width:620px}}
+figcaption{font-size:0.9rem;color:var(--quiet);margin-top:0.6rem}
+.log{background:var(--surface);padding:1rem 1.25rem;overflow-x:auto;margin:2.5rem 0;
+  font-family:"Commit Mono",monospace;font-size:0.85rem;line-height:1.7;font-variant-numeric:tabular-nums}
+.log .verdict{color:var(--accent);font-weight:500}
+footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,4vw,3rem);color:var(--quiet);font-size:0.85rem}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Hobsmith</a>
+  <nav><a href="#">How it works</a><a href="#">Get started</a><a href="#">The run</a><a href="#">About</a></nav>
+</header>
+<main>
+  <h1>A workshop you give work to</h1>
+  <figure class="drawing">
+    <svg viewBox="0 0 760 150" role="img" aria-labelledby="t1">
+      <title id="t1">The path of one work item: you write it down, it is claimed, run, checked by gate, reviewed, and merged; a send-back loops under</title>
+      <g fill="none" stroke-width="2.5" stroke-linecap="round">
+        <path d="M20 55 H150" stroke="var(--accent)"/>
+        <path d="M180 55 H310" stroke="var(--accent)"/>
+        <path d="M340 55 H470" stroke="var(--accent)"/>
+        <path d="M500 55 H630" stroke="var(--accent)"/>
+        <path d="M660 55 H740" stroke="var(--accent)"/>
+        <path d="M645 68 C600 125 220 125 170 68" stroke="var(--quiet)" stroke-dasharray="2 7"/>
+        <g fill="var(--accent)">
+          <circle cx="165" cy="55" r="6"/><circle cx="325" cy="55" r="6"/><circle cx="485" cy="55" r="6"/><circle cx="645" cy="55" r="6"/>
+        </g>
+        <circle cx="30" cy="55" r="9" fill="none" stroke="var(--accent)"/>
+        <circle cx="735" cy="55" r="9" fill="var(--accent)"/>
+      </g>
+      <g font-family="Source Sans 3, sans-serif" font-size="15" fill="var(--ink)" text-anchor="middle">
+        <text x="30" y="30">you</text>
+        <text x="165" y="30">claimed</text><text x="325" y="30">run</text>
+        <text x="485" y="30">gate</text><text x="645" y="30">review</text><text x="722" y="30">merged</text>
+        <text x="405" y="145" fill="var(--quiet)" font-size="14">sent back, tried again — bounded, and an arbiter decides</text>
+      </g>
+    </svg>
+    <figcaption>The workflow is a drawing you can read and change. This is one work item's path.</figcaption>
+  </figure>
+  <p class="lede">You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes.</p>
+  <p>It is not a chat and not an editor. It runs on your machine, also with a local model, and every step is in the history.</p>
+  <div class="actions">
+    <a class="btn" href="#">How it works</a>
+    <a href="#">Watch the run</a>
+  </div>
+  <pre class="log">PI-DM-002: reviewer verdict `revise` with 1 finding(s)
+PI-DM-002: the review sent the result back (round 1)
+PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)
+PI-DM-002: reviewer verdict `pass` with 0 finding(s)
+PI-DM-002: <span class="verdict">passed</span>; result on branch hobsmith/PI-DM-002</pre>
+</main>
+<footer>This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards.</footer>
+</body>
+</html>

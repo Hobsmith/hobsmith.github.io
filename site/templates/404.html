@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}That address does not exist — {{ config.title }}{% endblock title %}
+{% block ogtitle %}That address does not exist — {{ config.title }}{% endblock ogtitle %}
+{% block content %}
+<h1>That address does not exist</h1>
+<p>The page you asked for is not here. The way back is the start page.</p>
+<p class="actions"><a class="btn" href="{{ get_url(path="@/_index.md") }}">Hobsmith</a></p>
+{% endblock content %}

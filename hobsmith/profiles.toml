@@ -1,0 +1,52 @@
+# Everything runs on one local model on this machine, in the variant that can see pictures (256K context): the designer looks at the pages. Unconfined, because bubblewrap does not work on this Ubuntu.
+[containment.local]
+network = ["127.0.0.1:8080"]
+sandbox = "none"
+
+[ecosystem.opencode]
+adapter = "opencode"
+signin = "none"
+
+# Plans what is written next.
+[profile.managing-editor]
+ecosystem = "opencode"
+model = "llamacpp/qwen4-35b-vision"
+containment = "local"
+context_budget = 120000
+brief_share = 0.3
+attempt_time = "40m"
+silence = "20m"
+attempts = 3
+
+# Strategist, writer and press officer.
+[profile.writer]
+ecosystem = "opencode"
+model = "llamacpp/qwen4-35b-vision"
+containment = "local"
+context_budget = 120000
+brief_share = 0.3
+attempt_time = "40m"
+silence = "20m"
+attempts = 3
+
+# Gives the pages their form.
+[profile.designer]
+ecosystem = "opencode"
+model = "llamacpp/qwen4-35b-vision"
+containment = "local"
+context_budget = 120000
+brief_share = 0.3
+attempt_time = "40m"
+silence = "20m"
+attempts = 3
+
+# Judges: fact checker, newcomer, chief editor. The same model, a session of its own.
+[profile.editor]
+ecosystem = "opencode"
+model = "llamacpp/qwen4-35b-vision"
+containment = "local"
+context_budget = 120000
+brief_share = 0.3
+attempt_time = "40m"
+silence = "20m"
+attempts = 3

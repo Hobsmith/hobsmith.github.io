@@ -1,0 +1,26 @@
+{#- The parts that come back on more than one page. A component sees only what it is given. -#}
+{#- A claim or a number with its proof: in a sentence with `text`, or around paragraphs with a body. -#}
+{%- component fact(id, text="") -%}
+{%- if text -%}<span data-fact="{{ id }}">{{ text }}</span>{%- else -%}<div data-fact="{{ id }}">{{ body | markdown | safe }}</div>{%- endif -%}
+{%- endcomponent fact -%}
+{#- A link that acts: a solid ink block. -#}
+{%- component button(href, text) -%}
+<a class="btn" href="{{ get_url(path=href) }}">{{ text }}</a>
+{%- endcomponent button -%}
+{#- One line of a run's log. `back` is true where the work was sent back: the line
+    goes back in a loop — the loop the owner drew and decided on, one stroke of the
+    line's weight, no gaps: the line comes down, turns out to the right and up,
+    crosses itself and goes on down. A paper stroke the width of the margin gap
+    opens the ink line for just the loop's height; the red loop fills it and the
+    ink resumes where the red ends. -#}
+{%- component logline(text, back=false) -%}
+<div class="logline{% if back %} back{% endif %}">{% if back %}<svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>{% endif %}<code>{{ text }}</code></div>
+{%- endcomponent logline -%}
+{#- A note: something true that stands beside the text, not in it. -#}
+{%- component note(title="") -%}
+<aside class="note">{% if title %}<p class="note-title">{{ title }}</p>{% endif %}{{ body | markdown | safe }}</aside>
+{%- endcomponent note -%}
+{#- A picture with its caption. -#}
+{%- component shot(src, alt, width, height, caption="") -%}
+<figure><img src="{{ get_url(path=src) }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}">{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endcomponent shot -%}

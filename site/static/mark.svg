@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hobsmith">
+  <title>Hobsmith</title>
+  <!-- blue ink on the paper, the loop simplified so that it reads at 16 pixels -->
+  <rect width="64" height="64" rx="12" fill="#f9fafc"/>
+  <g fill="none" stroke="#17306d" stroke-width="5" stroke-linecap="round">
+    <path d="M32 9 V22"/>
+    <path d="M32 22 C32 30 43 27 43 34 C43 41 32 38 32 45"/>
+  </g>
+  <circle cx="32" cy="53" r="5.5" fill="#17306d"/>
+</svg>

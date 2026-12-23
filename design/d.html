@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction D — the line</title>
+<style>
+@font-face{font-family:"Alegreya";src:url("../material/fonts/alegreya/alegreya-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("../material/fonts/alegreya/alegreya-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("../material/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("../material/fonts/alegreya-sans/alegreya-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url("../material/fonts/commit-mono/commit-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  /* ink on paper; one calm colour that means "sent back" and nothing else */
+  --paper:oklch(97.5% 0.005 85); --surface:oklch(94.5% 0.006 85);
+  --ink:oklch(26% 0.012 70); --quiet:oklch(50% 0.012 85); --edge:oklch(86% 0.008 85);
+  --back:oklch(48% 0.11 35);
+  --gutter:5rem; --line-x:1.5rem;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:oklch(20.5% 0.008 85); --surface:oklch(24.5% 0.008 85);
+  --ink:oklch(88% 0.01 85); --quiet:oklch(64% 0.01 85); --edge:oklch(31% 0.008 85);
+  --back:oklch(68% 0.10 35);
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Alegreya Sans",system-ui,sans-serif;font-size:19px;line-height:1.6;
+  hanging-punctuation:first;font-kerning:normal}
+header{display:flex;align-items:baseline;gap:2rem;flex-wrap:wrap;
+  padding:1.25rem var(--gutter) 1.1rem clamp(1rem,4vw,3rem)}
+.brand{font-family:"Alegreya",serif;font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+nav a{color:var(--quiet);text-decoration:none;font-size:0.95rem}
+nav a:hover{color:var(--ink)}
+/* the page and the line: one line runs down the left margin, ends in a filled point */
+.page{position:relative;max-width:calc(64ch + var(--gutter) + 2rem);
+  margin:0 auto;padding:0 1.5rem 3rem var(--gutter)}
+.page::before{content:"";position:absolute;left:var(--line-x);top:0.5rem;bottom:2rem;
+  width:2px;background:var(--ink)}
+.page::after{content:"";position:absolute;left:calc(var(--line-x) - 3.5px);bottom:calc(2rem - 4.5px);
+  width:9px;height:9px;border-radius:50%;background:var(--ink)}
+h1{font-family:"Alegreya",serif;font-weight:800;font-size:clamp(2.1rem,5vw,3rem);line-height:1.08;
+  letter-spacing:-0.015em;text-wrap:balance;margin:2.5rem 0 1.5rem}
+h2{position:relative;font-family:"Alegreya",serif;font-weight:700;font-size:1.45rem;line-height:1.2;
+  margin:3.5rem 0 1.1rem;text-wrap:balance}
+h2::before{content:"";position:absolute;top:calc(0.82em - 4.5px);left:calc(var(--line-x) - var(--gutter) - 4.5px);
+  width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+p{text-wrap:pretty;margin:0 0 1.1em;max-width:64ch}
+.lede{font-size:1.2rem}
+.line-name{font-family:"Alegreya",serif;font-style:italic;font-size:1.05rem;color:var(--quiet);margin-top:-0.6rem}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:0.18em}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;
+  font-weight:700;padding:0.5rem 1.15rem;border-radius:3px}
+.btn:hover{opacity:0.85}
+code{font-family:"Commit Mono",monospace;font-size:0.9em}
+.log{font-family:"Commit Mono",monospace;font-size:0.85rem;line-height:1.8;
+  font-variant-numeric:tabular-nums;background:var(--surface);
+  margin:1.75rem 0;padding:1rem 1.25rem 1rem 2.75rem;border-radius:3px}
+.log .ln{position:relative;white-space:pre-wrap}
+.log .meta{color:var(--quiet)}
+.log .back{color:var(--back)}
+/* where the text tells that work was sent back, the line goes back in a loop and then goes on */
+.loop{position:absolute;left:calc(-1 * (var(--gutter) + 2.75rem - var(--line-x)) - 17px);
+  top:50%;transform:translateY(-50%);width:34px;height:64px;pointer-events:none}
+figure{margin:2.25rem 0}
+figcaption{font-size:0.9rem;color:var(--quiet);margin-top:0.6rem}
+footer{border-top:1px solid var(--edge);margin-top:3rem;
+  padding:1.4rem clamp(1rem,4vw,3rem);color:var(--quiet);font-size:0.85rem}
+@media (max-width:640px){
+  :root{--gutter:2.75rem;--line-x:0.9rem}
+  body{font-size:18px}
+  .page{padding-right:1rem}
+  .log{padding-left:2.25rem}
+  .loop{left:calc(-1 * (var(--gutter) + 2.25rem - var(--line-x)) - 14px);width:28px;height:56px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Hobsmith</a>
+  <nav><a href="#">How it works</a><a href="#">Get started</a><a href="#">The run</a><a href="#">About</a></nav>
+</header>
+<div class="page">
+  <h1>A workshop you give work to</h1>
+  <p class="line-name">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
+  <p class="lede">You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes. It is not a chat and not an editor.</p>
+
+  <h2>Why it is needed</h2>
+  <p>Creating one-shotted HTML pages or applications is one thing, but creating and maintaining applications needs a process and guidelines, checks and balances.</p>
+  <p>A model makes a page or a small application in one go, and that is a fine thing. What comes after is another kind of work: the twentieth change, by a session that knows nothing of the first. It has to know what was decided and why, what must not break, and somebody has to check it. Syscribe is the memory; Hobsmith is the process.</p>
+
+  <h2>How it works</h2>
+  <p>The workflow is a file you can read and change: who does what, what is checked, how often a thing may be tried again, and when you are asked. Hobsmith walks it and decides nothing itself.</p>
+  <p>A result passes because your tests pass and another session judged it — not because an agent says it is done. Every step is in the history.</p>
+  <figure>
+    <svg viewBox="0 0 340 118" role="img" aria-labelledby="tf" style="width:100%;max-width:460px;height:auto">
+      <title id="tf">The path of one work item: you write it down, it is claimed and run, checked by your tests and a review, and merged; a send-back loops back and then goes on</title>
+      <g fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M20 40 H112" stroke="var(--ink)"/>
+        <path d="M128 40 H220" stroke="var(--ink)"/>
+        <path d="M236 40 H318" stroke="var(--ink)"/>
+        <path d="M222 47 C200 96 142 96 126 47" stroke="var(--back)"/>
+      </g>
+      <g fill="var(--ink)">
+        <circle cx="120" cy="40" r="4.5"/><circle cx="228" cy="40" r="4.5"/>
+        <circle cx="326" cy="40" r="6"/>
+      </g>
+      <circle cx="12" cy="40" r="6.5" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <g font-family="Alegreya Sans, sans-serif" font-size="14" fill="var(--quiet)">
+        <text x="4" y="20">you</text>
+        <text x="120" y="20" text-anchor="middle">run</text>
+        <text x="228" y="20" text-anchor="middle">gate, review</text><text x="334" y="20" text-anchor="end">merged</text>
+        <text x="170" y="112" text-anchor="middle" fill="var(--back)">sent back — tried again; an arbiter decides</text>
+      </g>
+    </svg>
+    <figcaption>One work item's path. The send-back goes back in a loop and then goes on.</figcaption>
+  </figure>
+
+  <h2>The run</h2>
+  <p>The demonstration is a real run, with nothing changed but private paths and the name of a person. This is what the drive printed for the second work item, which no person wrote:</p>
+  <div class="log"><div class="ln">PI-DM-002: attempt 1 with author <span class="meta">(llamacpp/qwen4-35b)</span></div><div class="ln">PI-DM-002: reviewer 1 with reviewer <span class="meta">(llamacpp/qwen4-35b)</span></div><div class="ln">PI-DM-002: reviewer verdict <span class="back">`revise`</span> with 1 finding(s)</div><div class="ln"><svg class="loop" viewBox="0 0 34 64" aria-hidden="true"><path d="M17 0 V64" stroke="var(--paper)" stroke-width="6"/><path d="M17 2 V18 C17 30 31 25 31 34 C31 43 17 38 17 50 V62" fill="none" stroke="var(--back)" stroke-width="2" stroke-linecap="round"/></svg>PI-DM-002: the review <span class="back">sent the result back</span> (round 1)</div><div class="ln">PI-DM-002: attempt 2 with author <span class="meta">(llamacpp/qwen4-35b)</span></div><div class="ln">PI-DM-002: reviewer 2 with reviewer <span class="meta">(llamacpp/qwen4-35b)</span></div><div class="ln">PI-DM-002: reviewer verdict `pass` with 0 finding(s)</div><div class="ln">PI-DM-002: passed; result on branch hobsmith/PI-DM-002</div></div>
+  <p>The review found that the tests were weak — a Python traceback would have passed them — and sent the result back. The second attempt was merged. The first work item's fifth attempt was sent back too, as something was missing; the line went back there as well.</p>
+
+  <h2>How to begin</h2>
+  <p>Tell your coding agent to run <code>hobsmith guide setup</code> and set up your project with you. Or do it by hand: <code>hobsmith init</code>, then <code>hobsmith check</code>, then one small item with <code>hobsmith run</code>.</p>
+  <p><a class="btn" href="#">How it works</a>&ensp;<a href="#">Watch the run</a></p>
+</div>
+<footer>This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards.</footer>
+</body>
+</html>

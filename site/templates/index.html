@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block ogtitle %}{{ section.title }} — {{ config.title }}{% endblock ogtitle %}
+{% block ogdescription %}{{ section.description }}{% endblock ogdescription %}
+{% block ogurl %}{{ section.permalink }}{% endblock ogurl %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+{% endblock content %}

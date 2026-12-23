@@ -1,0 +1,137 @@
+# The system — the look of the Hobsmith site
+
+One page, so that another designer can work from it without asking. The reason for the idea is in
+`design/notes.md`; this page is the rule book.
+
+## The idea
+
+One line runs down the left margin of every page, along the text. It is the way through the page:
+each section is a station on it, a hollow point sitting on the line at the baseline of the
+section's heading; where the text tells that work was sent back, the line goes back in a loop and
+then goes on; the line starts at the top and ends in a filled point where the page is done. The
+line means on the page what it means in the program, and it helps a reader find their place. That
+is the one memorable thing: "the one with the line that goes back once and then carries on".
+Everything else is quiet, exact and does what one expects.
+
+The order of the measure, from the owner: it is a pleasure to read; it is simple; a visitor would
+know it again a week later. The hob tale explains the name once, on About, and is no costume for
+the pages.
+
+## The colours
+
+Blue ink, corrected in red. Everything that is written is ink blue — text, headings, the line,
+links and buttons — and what was sent back is red, as a teacher or an editor corrects. So the
+colours mean what the program does: one writes, another corrects. The dark setting is designed,
+not the light one turned round: surfaces get lighter as they come nearer. No pure black, no pure
+white on large areas; the greys carry a little of the blue hue.
+
+| | light | dark | means |
+|---|---|---|---|
+| paper | `oklch(98.6% 0.002 250)` | `oklch(21% 0.045 266)` | the ground |
+| surface | `oklch(95.3% 0.010 262)` | `oklch(26% 0.055 266)` | log, note, pre |
+| ink | `oklch(33% 0.11 264)` | `oklch(89% 0.035 262)` | text, headings, links, buttons, the line |
+| quiet | `oklch(43% 0.06 262)` | `oklch(76% 0.05 262)` | captions, times, labels, footer — never below 16 pixels and never paler than 7:1 |
+| edge | `oklch(87% 0.02 262)` | `oklch(36% 0.055 265)` | hairlines: table rules, and the foot's rule, which begins where the text begins |
+| back | `oklch(55% 0.21 27)` | `oklch(72% 0.17 27)` | **sent back, and nothing else** |
+
+The red stands for nothing else: not for errors, warnings or links. It means "sent back" wherever
+that is told: the loop on the line, the words in a log, the loop and its label in a figure. It is
+never a decoration. The green of an earlier round is gone with the rest of the warm paper.
+
+Contrast, worked out for both settings (text 4.5:1, the small text 7:1, lines and large type 3:1):
+light — ink on paper 11.96, quiet on paper 7.81, quiet on surface 7.09, back on paper 5.19, back on
+surface 4.71; dark — ink on paper 12.78, quiet on paper 8.27, quiet on surface 7.27, back on paper
+6.66, back on surface 5.85. The numbers stand as a comment at the head of `site/static/style.css`.
+
+## The type
+
+Three faces, and no others. All are in `site/static/fonts/` with their licences, loaded with
+`@font-face`, `font-display: swap`, and preloaded where they are seen first.
+
+- **Alegreya** (serif, variable weight) for headings and the brand. It has the voice.
+- **Alegreya Sans** for running text, and bold for emphasis and buttons. It disappears while you
+  read; the serif and the sans of one family keep the page in one voice.
+- **Commit Mono** for commands, logs, times, table numbers and the step numbers of a procedure.
+
+Sizes, from one ratio, six at most: body 19 px (18 on a phone); the lede 1.2×; h2 1.45 rem; h1
+`clamp(2.75rem, 1.1rem + 3.6vw, 3.6rem)`; h3 1.19 rem; small 1 rem — the floor of the foot and the
+captions, and never paler than 7:1; log 0.85 rem. Line height 1.6 for text, 1.08 to 1.2 for
+headings — the larger the type, the tighter; the lines of a log stand at 1.5 times the size of the
+type. Large type carries `letter-spacing: -0.015em`;
+running text never. Headings `text-wrap: balance`, paragraphs `text-wrap: pretty`. Code in running
+text is 0.9 of the size, because monospace faces look larger. Left-aligned, never justified.
+Real quotation marks, en dashes for ranges, a non-breaking space between a number and its unit;
+`tabular-nums` in logs, tables and times.
+
+## The distances
+
+One scale, in multiples of the line height's quarter: 4, 8, 16, 24, 40, 64, 104 pixels
+(`--s1` to `--s7`). What belongs together is close; between groups at least double. Space above a
+heading is about twice the space below it, so that it belongs to what follows. The space between
+blocks is set by the parent, so margins do not fight. The text measure is 64 ch, never more.
+
+The page is one grid: a gutter on the left for the line (`--gutter`: 5 rem, 2.75 rem on a phone),
+the text column beside it, and the line at `--line-x` inside the gutter (1.5 rem, 1.25 rem on a
+phone — far enough in that the whole of the loop is seen on the phone). On a phone the line stays,
+narrow, at the left edge, and takes no room from the text.
+Few edges for things to align to: the gutter, the line, the left edge of the text.
+
+## The parts, and when each is used
+
+All of them are in `site/static/style.css`; `site/content/specimen.md` shows every one with real
+words.
+
+- **Text**: one column, 64 ch, left-aligned. The lede is the first paragraph, a little larger.
+- **Headings**: h1 once, from the page title; h2 for the sections — each carries a station on the
+  line; h3 for a subdivision, no station.
+- **Links**: ink with an underline, known by the underline. A link that acts is a button.
+- **Buttons**: a solid ink block, bold, in the flow of the text — never two under a headline.
+- **Navigation**: in `templates/base.html`, once for all pages; entries come from each page's
+  `extra.nav`, so a new page adds itself. The footer carries the line about how this site was
+  made, on every page, by order.
+- **Commands and logs**: a command in running text is monospace inline; a command or a piece of
+  output on its own lines is a `pre`. A run is a sequence in time, so a log is shown as lines
+  (`.logline`), numbers aligned. A line where work was sent back is `.logline.back`: the words in
+  red of the correction, and the loop drawn on the line beside it.
+- **Tables**: to compare, never as a list of cards; rules only under the head and between rows;
+  numbers align.
+- **Figures with captions**: a figure explains one thing and says so in its caption; labels sit
+  directly on the drawing, no legend, each word exactly over the point it names; no text in a
+  figure is smaller than the caption, which is 16 pixels.
+- **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
+- **A step of a procedure**: an ordered list with the step numbers in the monospace face at the
+  left; each step a short instruction.
+- **The line itself**: `.page` draws it and its filled end point; `h2::before` draws the stations;
+  `.logline.back .loop` draws the loop: one stroke of the line's weight — 3 pixels, the line and
+  the loop together, so both carry at the size a whole page is looked at in — in the form the owner
+  decided on and which is not redrawn: as drawn it is 112 units high and 42 wide, 48 pixels wide on
+  a computer and 18 on a phone, centred on the sent-back line, its x=0 sitting on the margin line
+  so its stroke covers the line's, and a paper stroke of the line's width opening the ink line for
+  just its height. The foot's rule begins where the text begins, on the phone too. If on some page
+  the line helps nobody, it is only a straight line there.
+
+## How we draw
+
+Flat, one weight, one kind of end and corner. The mark and the figures are built on a grid with
+whole or half numbers; curves go on without a kink, control points in line; points sit exactly on
+the line they belong to and meet the baseline of their heading. The mark is one colour and reads
+at 16 pixels: the line, its loop, its filled point. The shared picture is 1200 by 630 and is turned
+into PNG by a person. Drawings use the page's own variables, so they work in light and dark; where
+a drawing is a file, it carries its own colours. `role="img"` with a `<title>` when a drawing says
+something, `aria-hidden` when it does not. Colour is never alone: a send-back also has its words.
+
+## What we never do
+
+- No script, no animation, no fade-in, nothing that rises on touch; `prefers-reduced-motion` is
+  honoured by having no motion at all.
+- No shadow, no gradient, no glass, no glow.
+- The red is for "sent back" only — never for errors, warnings, links or effect; no green, no
+  second accent. Blue is the ink of everything written, not an accent.
+- No arrows on links, no pictures in browser frames, no equal rounded cards in a row, no icon on
+  top of a card, no spaced capitals as labels, no middle dots joining texts, no 01 02 03 on what is
+  no sequence, no headline word in another colour or in italics for effect.
+- No costume of the hob tale: no fireplaces, no embers, no moons, no parchment, no night scenery.
+- No centred headline with two buttons under it; no menu at the right as the skeleton of a page.
+- No number without a fact, no claim without its source, no invented user, quotation or output.
+- No value written twice: every colour, size and distance is a variable, and `style.css` loads
+  nothing from elsewhere.

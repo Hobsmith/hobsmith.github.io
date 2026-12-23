@@ -1,0 +1,46 @@
+---
+type: PlanningItem
+acceptance:
+- id: A1
+  text: 'The page takes a reader from nothing to the first merged result: what they must have before with the command that shows whether it is there, one action in a step, each command alone in a copyable block, what they should see after it from the material, and the trouble at the step where it happens.'
+- id: A2
+  text: The top says what the reader has at the end, and the time only from a fact.
+- id: A3
+  text: sandbox = "none" and what it lets the agent do is said before the command, in plain words.
+- id: A4
+  text: 'Every limit the reader meets stands where they meet it: the Syscribe release not enough and the install from git, the sandbox on standard Ubuntu and its two ways out, Linux only, no ready-made programs, the many settings and hobsmith guide setup.'
+- id: A5
+  text: Every hobsmith command on the page stands in material/manual.md, and every number carries its fact.
+- id: A6
+  text: The last step is a small success that can be seen, then the next thing to do and where to ask.
+- id: A7
+  text: This page's link stands in the navigation of every page already written, and the page carries the shared navigation and footer itself.
+- id: A8
+  text: python3 hobsmith/checks/pages.py passes.
+blockedBy:
+- PI-HS-011
+- PI-HS-005
+id: PI-HS-006
+itemType: task
+metadata:
+- kind: page
+  makes:
+  - site/content/getting-started.md
+  - facts/facts.toml
+  type: Hobsmith::WorkItem
+  writes:
+  - site/content/getting-started.md
+  - site/content/_index.md
+  - site/templates/**
+  - site/static/**
+  - facts/**
+name: Getting started
+parent: PI-HS-001
+status: blocked
+---
+
+Write and design the getting-started page, site/content/getting-started.md. Its job is the strategy's: take a reader from nothing to the first merged result. Work from the strategy, the register of facts, the look of the site and the pages already written (made by the items before this one). At the top: what they have at the end, how long it takes (the time only from a fact), and what they must have before - everything, with the command that shows whether it is there. One action in a step; the step starts with the verb; the command alone in a block that can be copied, no $ and no output in the same block; then what they should see now, from the material. What is dangerous is said before the command, in plain words: sandbox = "none" lets the agent run unconfined, with all the rights of the person (material/security.md and material/state.md). Put the trouble where it happens: the published Syscribe 0.66.0 is not enough and the material gives the install from git; the sandbox does not work on standard Ubuntu and the material gives the two ways out; it is Linux only; there are no ready-made programs to download yet; the settings are many text files and hobsmith guide setup writes them with a coding agent. Every hobsmith command you print must stand in material/manual.md - the check fails the page otherwise. The last step is a small success that can be seen, and then two links: the next thing to do and where to ask. The site is made with Zola: the words are Markdown in site/content/, the form is in site/templates/ and site/static/ (the skill `zola`). The navigation comes from the pages themselves: this page has `[extra] nav` and a `weight`, and nothing is added to other pages. Run python3 hobsmith/checks/pages.py yourself before you finish.
+
+Proposed by Hobsmith's planning step for PI-HS-001 (attempt 5).
+Waits on the owner's approval of the plan: PI-HS-001#Q1.
+

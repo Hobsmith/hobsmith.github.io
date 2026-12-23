@@ -1,0 +1,19 @@
+PI-DM-001: attempt 5 with author (llamacpp/qwen4-35b)
+PI-DM-001: attempt 5 is sent back, as something is missing: A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an element of the model; A2: `tests.test_count.CountTest.test_missing_file` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_empty_file` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_no_last_newline` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_non_ascii_characters_not_bytes` is neither a file here nor an element of the model
+PI-DM-001: attempt 6 with author (llamacpp/qwen4-35b)
+PI-DM-001: goes on with the session of its last attempt
+PI-DM-001: reviewer 1 with reviewer (llamacpp/qwen4-35b)
+PI-DM-001: reviewer verdict `pass` with 1 finding(s)
+PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow; its open findings are in PI-DM-002)
+PI-DM-001: done (its review branch is merged)
+PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)
+PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)
+PI-DM-002: reviewer verdict `revise` with 1 finding(s)
+PI-DM-002: the review sent the result back (round 1)
+PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)
+PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)
+PI-DM-002: reviewer verdict `pass` with 0 finding(s)
+PI-DM-002: passed; result on branch hobsmith/PI-DM-002 (every gate check passed, and the review passed; merged by the workflow)
+PI-DM-002: done (its review branch is merged)
+passed     PI-DM-001  hobsmith/PI-DM-001
+passed     PI-DM-002  hobsmith/PI-DM-002

@@ -1,0 +1,17 @@
+6ad8cfc Hobsmith: PI-DM-002 done: its review branch is merged (bfa557af611a)
+6505aab the owner: Merge hobsmith/PI-DM-002 (Hobsmith, by the workflow)
+597c31c Hobsmith: PI-DM-002: released by Hobsmith before its merge
+bfa557a Hobsmith: PI-DM-002: Close the open findings of the review of PI-DM-001
+d181c1f Hobsmith: PI-DM-002: claimed by Hobsmith
+1a7f56b Hobsmith: PI-DM-001 done: its review branch is merged (4e6024687275)
+2125ba7 Hobsmith: PI-DM-002: the open findings of the review of PI-DM-001, by the workflow
+793c44c the owner: Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)
+16263ad Hobsmith: PI-DM-001: released by Hobsmith before its merge
+4e60246 Hobsmith: PI-DM-001: Count lines, words and characters of a file
+f43d9b7 Hobsmith: PI-DM-001: claimed by Hobsmith
+77de036 Hobsmith: PI-DM-001: released by Hobsmith
+cb6f713 Hobsmith: PI-DM-001: claimed by Hobsmith
+b73f18e the owner: No sandbox
+3d6f528 Hobsmith: PI-DM-001: released by Hobsmith
+3cd700a Hobsmith: PI-DM-001: claimed by Hobsmith
+a02923b the owner: Start
