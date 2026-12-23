@@ -227,7 +227,7 @@ action = "hobsmith:pause"
 
 [kind.page]
 description = "Write and design a page of the public site, with its styles and pictures"
-writable = ["site/**", "facts/**"]
+writable = ["site/**", "facts/**", "design/system.md"]
 protected = ["material/**", "hobsmith/**", "model/**", ".github/**"]
 budget_attempts = 16
 budget_time = "6h"
