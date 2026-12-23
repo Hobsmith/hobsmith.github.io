@@ -1,7 +1,7 @@
 # From nothing to the first merged result
 
 Walked through on 23 December 2026 in a clean Ubuntu 24.04, as a user who had nothing, with the README of
-https://github.com/Hobsmith/hobsmith as it is there now (`material/readme.md` is a copy). The agent of the walk was a script and no model, so
+https://github.com/Hobsmith/hobsmith as it is there now (`material/readme.md` is a copy without its section on the history). The agent of the walk was a script and no model, so
 its times say nothing of a model's.
 
 - Needed before: git, a current Rust (https://rustup.rs) with a C compiler (`sudo apt install build-essential`), and an agent that is set up with a model.

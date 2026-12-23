@@ -92,14 +92,6 @@ hobsmith web       # the same as a page on your machine, where you answer and de
 **Before you let it run:** agents write files and run commands. [SECURITY.md](SECURITY.md) says what confines them. On Ubuntu, the
 sandbox (`bwrap`) needs an AppArmor profile that grants it `userns`; `hobsmith check` tells you.
 
-## How it is made
-
-Hobsmith is built from a Syscribe model of its own: the decisions are in [model/Decisions](model/Decisions), the work in
-[model/Plan](model/Plan). Until 23 December 2026 it was called Sysmith, and the older texts still say so. "The first product" in them is a
-private project that it was tried on. The public history begins on that day too; commits that finished work items name are older and
-not in it. The website, [hobsmith.work](https://hobsmith.work), was made with it, and
-[its repository](https://github.com/Hobsmith/hobsmith.github.io) shows a whole project that it drives.
-
 Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
