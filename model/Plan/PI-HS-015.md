@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-015
 name: "The hob comes to the site"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -19,6 +19,26 @@ acceptance:
   text: "In light and dark, on a phone and on a computer, the pages read as well as before, and the first screen of the start page is no longer than it was"
 - id: A4
   text: "design/system.md says how the logo is used"
+evidence:
+- commit: a5c19d2f1507
+- criterion: A1
+  path: repo:site/templates/base.html
+- criterion: A1
+  path: repo:site/static/mark.svg
+- criterion: A1
+  path: repo:site/static/touch-icon.png
+- criterion: A1
+  path: repo:site/static/share.svg
+- criterion: A1
+  path: repo:site/static/share.png
+- criterion: A2
+  path: repo:site/content/about.md
+- criterion: A3
+  path: repo:hobsmith/checks/look.py
+- criterion: A3
+  path: repo:site/templates/404.html
+- criterion: A4
+  path: repo:design/system.md
 ---
 
 The owner has chosen a logo: the hob, in `material/logo/`; read its README and the paragraph on the logo in `material/brief.md` first. The files are used as they are; do not redraw them.
