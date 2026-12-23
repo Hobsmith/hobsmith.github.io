@@ -39,3 +39,23 @@ Write and design the how-it-works page, site/content/how-it-works.md. Its job is
 Proposed by Hobsmith's planning step for PI-HS-001 (attempt 5).
 Waits on the owner's approval of the plan: PI-HS-001#Q1.
 
+
+## What is left to mend (24 December 2026)
+
+The order of the page, the excerpt of the workflow, the log with its loop and the facts are good and stay. Left are the figure and four places of the text.
+
+**The figure "The path of one work item"** is too narrow: its words touch, and the points "person" and "arbiter" stand in the arc. Draw it over the full width of the text, in a viewBox of 608 by 250, all strokes 3 wide:
+
+- one line at y = 90 from x = 70 to 538, with filled points at 70 (author, your agent), 235 (gate, your checks), 400 (review, another session) and a larger one at 538 (merged); the names in bold at y = 40, what they are at y = 62, each centred over its point;
+- the red arc: `M388 98C370 158 300 168 235 168C170 168 100 158 82 98`, with "sent back" under it at (235, 192);
+- two ways off the path, straight down from author and review to hollow points at y = 194: "you, when it asks" and "an arbiter, after 3 rounds", each centred at y = 226;
+- no text below 15 pixels; upright for less than 600 pixels, as the figure of the start page does it.
+
+The caption then needs one sentence and explains no colours.
+
+**The text:**
+
+1. "No result counts because an agent says so" stands in the heading and again as the first sentence. The section begins with the gate.
+2. The last section, "The memory and the process", has to be read twice. Tell it in the order in which it happened, in short sentences, with one name at a time: the first item was merged, though its review had left one remark open; Hobsmith wrote a second item for it; another session took that, and knew nothing of the first; it did not have to, as the item said what was found and which requirement it belongs to. Then one sentence on what that shows: Syscribe is the memory, Hobsmith the process.
+3. The paragraph on the reviewer in the demonstration is for somebody who tests software. Keep one thing of it: the tests of the first result would have passed with a program that crashes, and the review saw that.
+4. "The red loop is bounded: a loop is always bounded by a limit" says it twice.
