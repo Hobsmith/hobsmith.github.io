@@ -1,7 +1,7 @@
 # The logo: the hob
 
 A household spirit with a smith's hammer behind its head. The tip of its cap runs out into the red loop, the same that marks work that was sent back.
-The owner chose it on 23 December 2026. It was drawn by Claude on the owner's instructions, and not by the local model. `make.py` draws all files.
+The owner chose it on 23 December 2026. `make.py` draws all files.
 
 | File | For |
 |---|---|
