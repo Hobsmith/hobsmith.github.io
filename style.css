@@ -128,6 +128,26 @@ h2::before{content:"";position:absolute;top:calc(0.82em - var(--dot)/2);
   height:1px;background:var(--edge)}
 .site-foot p{margin:0}
 
+/* ---------- the logo: the hob ---------- */
+/* The drawings are those of material/logo/, used as they are; the copies in img/ crop
+   only the room around the drawing (the viewBox), so the visible drawing is what is
+   sized. One hob on a page is enough, and the start page carries none. */
+/* the hob before the name at the top of every page: as high as the capital letter and
+   a little more, standing on the same baseline, so the head does not grow */
+.brand-hob{height:0.8em;width:auto;margin-right:0.28em}
+/* the large hob on About: directly on the page, no box and no ground of its own; the
+   room above and below what one sees stays about 24 pixels — the margins are the
+   scale's 16, and the lines keep a little room of their own — so heading, hob and
+   text belong together; its left edge stands where the text begins */
+.hob-about{display:block;margin:var(--s3) 0}
+.hob-about img{display:block;width:180px;height:auto}
+/* the sleeping hob of the page for an address that does not exist, as on About: a
+   <picture>, hob-idle.svg on the light page and hob-idle-dark.svg on the dark one.
+   The heading's own line box keeps about ten pixels below its last line; the hob
+   takes them back, so the room one sees above it is the scale's 16, as on About. */
+.hob-404{display:block;margin:-10px 0 var(--s3) 0}
+.hob-404 img{display:block;width:140px;height:auto}
+
 /* ---------- commands and logs ---------- */
 code{font-family:var(--mono);font-size:0.9em;overflow-wrap:break-word}
 pre{font-family:var(--mono);font-size:var(--fs-log);line-height:1.5;font-variant-numeric:tabular-nums;
