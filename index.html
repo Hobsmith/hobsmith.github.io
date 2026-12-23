@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A workshop you give work to — Hobsmith</title>
+<meta name="description" content="You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hobsmith">
+<meta property="og:title" content="A workshop you give work to — Hobsmith">
+<meta property="og:description" content="You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes.">
+<meta property="og:url" content="https://hobsmith.work/">
+<meta property="og:image" content="https://hobsmith.work/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue line with one red loop around itself, beside the words Hobsmith — a workshop you give work to.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="https://hobsmith.work/mark.svg">
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://hobsmith.work/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <a class="brand" href="https://hobsmith.work/">Hobsmith</a>
+  
+  <nav aria-label="The site">
+    <a href="https://hobsmith.work/how-it-works/">How it works</a>
+    <a href="https://hobsmith.work/demo/">The run</a>
+    <a href="https://hobsmith.work/about/">About</a>
+  </nav>
+</header>
+<main class="page" id="main">
+
+<h1>A workshop you give work to</h1>
+<p class="lede"><span data-fact="F-013 F-004">You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes.</span> <span data-fact="F-088">It is not a chat and not an editor: you come back to finished, reviewed work, or to a clear question.</span></p>
+<p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
+<p><a class="btn" href="https://hobsmith.work/demo/">Read the run</a> <a href="https://hobsmith.work/how-it-works/">How it works</a></p>
+<figure>
+<div class="logline"><code>PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `revise` with 1 finding(s)</code></div>
+<div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-002: the review sent the result back (round 1)</code></div>
+<div class="logline"><code>PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `pass` with 0 finding(s)</code></div>
+<div class="logline"><code>PI-DM-002: passed; result on branch hobsmith/PI-DM-002 (every gate check passed, and the review passed; merged by the workflow)</code></div>
+<figcaption>This piece of the drive log is word for word from <span data-fact="F-047">a real run of 23 December 2026, nothing changed but private paths and the name of a person</span>: the review sent the first result back, and the second attempt passed and was merged. The model named in the brackets is <span data-fact="F-048">one local model, on a desktop computer</span>.</figcaption>
+</figure>
+<h2 id="the-work-after-the-first-page">The work after the first page</h2>
+<div data-fact="F-117"><p>A model makes a page or a small application in one go, and that is a fine thing. What comes after is another kind of work: the twentieth change, by a session that knows nothing of the first. It has to know what was decided and why, what must not break, and somebody has to check it.</p>
+</div>
+<div data-fact="F-118"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.</p>
+</div>
+<h2 id="you-keep-the-agent-you-like">You keep the agent you like</h2>
+<div data-fact="F-111 F-112 F-036 F-114"><p>Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them. It forms the outer loop around them. Nobody has to give up a tool. What the tool learns to do better, the outer loop gets as well.</p>
+</div>
+<figure class="loops">
+<div data-fact="F-112 F-113 F-114"><p><svg class="wide" viewBox="0 0 620 250" role="img"><title>The page’s line drawn sideways: what is next at the open point; the line curls once around itself, upwards — the inner loop, your agent, which reads, writes, runs and tries again; then a filled point, whether the result holds; then a larger point, merged. The red arc is the outer loop, Hobsmith: from whether it holds, it swings under the line back before the curl — it goes back.</title><path d="M50 120 H150" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M150 120 C205 120 250 112 250 82 C250 62 234 50 210 50 C186 50 170 62 170 82 C170 112 215 120 270 120" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M270 120 H560" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="120" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="410" cy="120" r="7" fill="var(--ink)"/><circle cx="560" cy="120" r="10" fill="var(--ink)"/><path d="M410 128 C400 190 330 205 280 205 C230 205 160 190 150 128" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round"/><text x="210" y="34" text-anchor="middle" font-size="16" font-weight="700">the inner loop — your agent</text><text x="272" y="150" text-anchor="middle" font-size="16">reads, writes,</text><text x="272" y="172" text-anchor="middle" font-size="16">runs and tries again</text><text x="50" y="152" text-anchor="middle" font-size="16">what is next</text><text x="410" y="98" text-anchor="middle" font-size="16">does it hold?</text><text x="560" y="152" text-anchor="middle" font-size="16">merged</text><text class="back" x="300" y="234" text-anchor="middle" font-size="16" font-weight="700">it goes back</text><text x="478" y="234" text-anchor="middle" font-size="16">the outer loop — Hobsmith</text></svg>
+<svg class="tall" viewBox="0 0 350 560" role="img"><title>The page’s line drawn upright: what is next at the open point; the line curls once around itself — the inner loop, your agent, which reads, writes, runs and tries again; then a filled point, whether the result holds; then a larger point, merged. The red arc at the right is the outer loop, Hobsmith: from whether it holds, it swings back before the curl — it goes back.</title><path d="M160 40 V150" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 150 C160 205 152 250 122 250 C102 250 90 234 90 210 C90 186 102 170 122 170 C152 170 160 215 160 270" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 270 V400" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 400 V520" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="40" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="400" r="7" fill="var(--ink)"/><circle cx="160" cy="520" r="10" fill="var(--ink)"/><path d="M168 400 C208 390 220 320 220 270 C220 220 208 150 168 140" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round"/><text x="182" y="46" font-size="16">what is next</text><text x="150" y="104" text-anchor="end" font-size="16">inner loop</text><text x="150" y="126" text-anchor="end" font-size="16" font-weight="700">your agent</text><text x="6" y="300" font-size="16">reads, writes,</text><text x="6" y="322" font-size="16">runs and tries again</text><text x="150" y="392" text-anchor="end" font-size="16">does it hold?</text><text x="182" y="526" font-size="16">merged</text><text class="back" x="232" y="275" font-size="16" font-weight="700">it goes back</text><text x="232" y="305" font-size="16">the outer loop</text><text x="232" y="327" font-size="16">Hobsmith</text></svg></p>
+</div>
+<figcaption>The page's own line: the inner loop is your agent, which curls the work around itself until it is done; the outer loop is Hobsmith, which merges what holds and, in red, sends back what does not.</figcaption>
+</figure>
+<div data-fact="F-071 F-073"><p>It is meant for work that may take the night; for quick changes with somebody watching, a chat with a coding agent is better.</p>
+</div>
+<h2 id="a-drawing-you-can-read-and-change">A drawing you can read and change</h2>
+<div data-fact="F-089"><p>Hobsmith decides little by itself. The workflow is a drawing that you can read and change: who does what, what is checked, how often something may be tried again, when a person is asked.</p>
+</div>
+<figure>
+<div data-fact="F-120 F-121"><pre><code>[kind.page.workflow.node.gate]
+all = [&quot;model-valid&quot;, &quot;pages&quot;, &quot;known-mistakes&quot;]
+on = { pass = &quot;look&quot;, fail = &quot;designer&quot; }
+[kind.page.workflow.node.editor]
+role = &quot;chief-editor&quot;
+profile = &quot;editor&quot;
+template = &quot;templates/edit.md&quot;
+changes = false
+on = { pass = &quot;land&quot;, revise = &quot;writer&quot;, owner = &quot;hold&quot; }
+limit = { visits = 3, on = &quot;arbiter&quot; }
+</code></pre>
+</div>
+<figcaption><span data-fact="F-064 F-120 F-121">Two nodes of the workflow that made this page, word for word from hobsmith/kinds.toml in the site's own repository. The gate runs the checks; on a failure the page goes back to the designer. The editor judges the result: it lets it land, sends it back to the writer, or holds it for a person.</span></figcaption>
+</figure>
+<p><a href="https://hobsmith.work/how-it-works/">How it works</a> shows the whole graph, node by node.</p>
+<h2 id="no-result-counts-because-an-agent-says-so">No result counts because an agent says so</h2>
+<div data-fact="F-090"><p>Commands check it, another session judges it, and every step is recorded.</p>
+</div>
+<div data-fact="F-049 F-050"><p>The run in the log took 563 seconds and ended with two merged results. <a href="https://hobsmith.work/demo/">Read the whole run</a>: the review that sent its first result back, the work item no person wrote, and every step in between.</p>
+</div>
+<h2 id="it-runs-on-your-machine-also-with-a-local-model">It runs on your machine, also with a local model</h2>
+<div data-fact="F-091 F-033 F-034"><p>Each step of the workflow names the model that does it: a local one for the many hours of writing and testing, a large one for the hard cases, or the other way round. What goes to a hosted model leaves the machine; a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.</p>
+</div>
+<div data-fact="F-058 F-063 F-064"><p>This site was written and designed by Qwen, one local model on the owner’s own computer, in OpenCode and driven by Hobsmith; no page was written or mended by hand. The roles of this office, their workflow and the checks are in the site’s own repository, for everyone to read: <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io</a>.</p>
+</div>
+<p><a href="https://hobsmith.work/about/#how-this-site-was-made">How it was done</a> tells the whole story.</p>
+<h2 id="what-you-can-do-now">What you can do now</h2>
+<div data-fact="F-116"><p>The site comes first, with everything in its repository; the code of Hobsmith comes later.</p>
+</div>
+<div data-fact="F-119"><p>What you can do now: <a href="https://hobsmith.work/demo/">read the run</a>, look into <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">the repository of this site</a>, which shows a whole project driven by Hobsmith, and try <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, which is there.</p>
+</div>
+
+
+</main>
+<footer class="site-foot">
+  <p data-fact="F-065">This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards — <a href="https://hobsmith.work/about/#how-this-site-was-made">how it was done</a>.</p>
+</footer>
+</body>
+</html>

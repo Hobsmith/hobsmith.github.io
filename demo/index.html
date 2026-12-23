@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The run — Hobsmith</title>
+<meta name="description" content="A real run of the demonstration, with its log: what was done, what was sent back, and what was merged.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hobsmith">
+<meta property="og:title" content="The run — Hobsmith">
+<meta property="og:description" content="A real run of the demonstration, with its log: what was done, what was sent back, and what was merged.">
+<meta property="og:url" content="https://hobsmith.work/demo/">
+<meta property="og:image" content="https://hobsmith.work/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A blue line with one red loop around itself, beside the words Hobsmith — a workshop you give work to.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="https://hobsmith.work/mark.svg">
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://hobsmith.work/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <a class="brand" href="https://hobsmith.work/">Hobsmith</a>
+  
+  <nav aria-label="The site">
+    <a href="https://hobsmith.work/how-it-works/">How it works</a>
+    <a href="https://hobsmith.work/demo/" aria-current="page">The run</a>
+    <a href="https://hobsmith.work/about/">About</a>
+  </nav>
+</header>
+<main class="page" id="main">
+
+<h1>The run</h1>
+<p>The demonstration is a real run, with nothing changed but private paths and the name of a person. One person wrote the requirement and the first work item; everything after that was done without them, by one local model on a desktop computer. From the first line to the last, the run took <span data-fact="F-049">563 seconds</span> and ended with two merged results.</p>
+<p>The first work item was sent back once, as something was missing: <span data-fact="F-056">attempt 5 of the first work item was sent back, as something was missing</span> — five of its tests were neither files in the result nor elements of the model. The second work item was made by the workflow, of a remark the review of the first one had left open; <span data-fact="F-050">no person wrote it; its first result was sent back by the review, and the second was merged</span>.</p>
+<p>The second work item shows the send-back:</p>
+<div class="logline"><code>PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `revise` with 1 finding(s)</code></div>
+<div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-002: the review sent the result back (round 1)</code></div>
+<div class="logline"><code>PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `pass` with 0 finding(s)</code></div>
+<div class="logline"><code>PI-DM-002: passed; result on branch hobsmith/PI-DM-002</code></div>
+<p><span data-fact="F-051">The tests of the first result asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three</span>. The review said so, and sent the result back; the second attempt fixed the tests. <span data-fact="F-052">The final review verified independently on the checkout (11 tests pass) and by mutation on a copy that deleting a branch of the author’s code fails the matching test, and the restored copy is green again</span>.</p>
+<p><span data-fact="F-054">The failed starts are in the history too: the sandbox did not work on this Ubuntu, and then a test had hidden the settings of the agent, so that it did not know the model</span>. A run that shows its failures is worth more than one that shows only its wins.</p>
+<p><a class="btn" href="https://hobsmith.work/how-it-works/">How it works</a></p>
+
+
+</main>
+<footer class="site-foot">
+  <p data-fact="F-065">This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards — <a href="https://hobsmith.work/about/#how-this-site-was-made">how it was done</a>.</p>
+</footer>
+</body>
+</html>

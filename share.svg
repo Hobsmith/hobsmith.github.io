@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="st">
+  <title id="st">Hobsmith — a workshop you give work to</title>
+  <style>
+    @font-face{font-family:"Alegreya";src:url("fonts/alegreya/alegreya-latin-wght-normal.woff2") format("woff2");font-weight:400 900}
+    @font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2") format("woff2")}
+    @font-face{font-family:"Commit Mono";src:url("fonts/commit-mono/commit-mono-latin-400-normal.woff2") format("woff2")}
+  </style>
+  <!-- blue ink on the paper; the red is the send-back, and nothing else.
+       The red is the rope's loop: the line comes down, turns out and up again
+       beside itself, crosses itself and goes on down, one stroke of one weight. -->
+  <rect width="1200" height="630" fill="#f9fafc"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M150 70 V180" stroke="#17306d" stroke-width="6"/>
+    <path d="M150 450 V585" stroke="#17306d" stroke-width="6"/>
+    <path d="M150 180 C150 301 161 378 191 378 C213 378 226 351 226 315 C226 279 213 252 191 252 C161 252 150 329 150 450" stroke="#d01d21" stroke-width="6" stroke-linecap="butt"/>
+  </g>
+  <circle cx="150" cy="585" r="13" fill="#17306d"/>
+  <text x="320" y="240" font-family="Alegreya, Georgia, serif" font-size="100" font-weight="800" letter-spacing="-1.5" fill="#17306d">Hobsmith</text>
+  <g font-family="Alegreya Sans, system-ui, sans-serif">
+    <text x="320" y="322" font-size="40" fill="#17306d">A workshop you give work to.</text>
+    <g font-size="32" fill="#506386">
+      <text x="320" y="392">You write down what you want; Hobsmith has</text>
+      <text x="320" y="436">agents do it, checks every result with your own</text>
+      <text x="320" y="480">tests and a second look, and merges only what passes.</text>
+    </g>
+  </g>
+  <g font-family="Commit Mono, ui-monospace, monospace">
+    <text x="320" y="552" font-size="26" fill="#d01d21">PI-DM-002: the review sent the result back (round 1)</text>
+    <text x="320" y="596" font-size="26" fill="#506386">hobsmith.work</text>
+  </g>
+</svg>

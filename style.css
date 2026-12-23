@@ -1,0 +1,219 @@
+/* Hobsmith — the look of the site (PI-HS-003).
+ *
+ * One idea: a line runs down the left margin of every page. Each section is a
+ * station on it, marked where the heading's baseline is; where the text tells
+ * that work was sent back, the line goes back in a loop and then goes on; the
+ * line ends in a filled point where the page is done. The line means on the
+ * page what it means in the program.
+ *
+ * Blue ink, corrected in red: everything that is written is ink blue — text,
+ * headings, the line, links and buttons — and what was sent back is red, as a
+ * teacher or an editor corrects. The red stands for nothing else: not for
+ * errors, warnings or links. Links and buttons are ink, known by their
+ * underline or their form. No shadow, no arrows.
+ *
+ * Contrast, worked out for both settings (text needs 4.5:1, the small text
+ * 7:1, lines 3:1):
+ *   light  ink/paper 11.96  quiet/paper 7.81  quiet/surface 7.09
+ *          back/paper 5.19  back/surface 4.71  paper on ink (button) 11.96
+ *   dark   ink/paper 12.78  quiet/paper 8.27  quiet/surface 7.27
+ *          back/paper 6.66  back/surface 5.85  paper on ink (button) 12.78
+ * The line itself is ink on paper: 11.96 and 12.78; the loop is red on paper,
+ * 5.19 in light and 6.66 in dark.
+ */
+
+/* ---------- variables ---------- */
+:root{
+  color-scheme: light dark;
+  /* colour: blue ink, corrected in red; the red means "sent back" and nothing else */
+  --paper:oklch(98.6% 0.002 250);
+  --surface:oklch(95.3% 0.010 262);
+  --ink:oklch(33% 0.11 264);
+  --quiet:oklch(43% 0.06 262);
+  --edge:oklch(87% 0.02 262);
+  --back:oklch(55% 0.21 27);
+  /* type */
+  --sans:"Alegreya Sans",system-ui,sans-serif;
+  --serif:"Alegreya",Georgia,serif;
+  --mono:"Commit Mono",ui-monospace,monospace;
+  --fs-body:1.1875rem;
+  --fs-small:1rem; /* the foot and the captions: never smaller than the text's floor */
+  --fs-nav:1.0625rem;
+  --fs-log:0.85rem;
+  --fs-h2:1.45rem;
+  --lh-text:1.6;
+  --lh-head:1.2;
+  /* distances: 4, 8, 16, 24, 40, 64, 104 */
+  --s1:0.25rem; --s2:0.5rem; --s3:1rem; --s4:1.5rem; --s5:2.5rem; --s6:4rem; --s7:6.5rem;
+  --pad-block:1.375rem; /* 22 px: the space inside a pre or a log, above, below and at the sides */
+  /* the line */
+  --gutter:5rem;
+  --line-x:1.5rem;
+  --line-w:3px;
+  --dot:11px;
+  /* the loop where work was sent back: as high as four lines of the log,
+     as wide as the margin allows; the line it leaves and rejoins sits at x=0
+     of the loop's own box */
+  --loop-w:48px;
+  --page-w:calc(var(--col) + var(--gutter) + var(--s4));
+  --col:38rem; /* the measure: about 64 characters at the body size, in one box for head, text and foot */
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:oklch(21% 0.045 266);
+    --surface:oklch(26% 0.055 266);
+    --ink:oklch(89% 0.035 262);
+    --quiet:oklch(76% 0.05 262);
+    --edge:oklch(36% 0.055 265);
+    --back:oklch(72% 0.17 27);
+  }
+}
+
+/* ---------- faces: only what the pages use, nothing from elsewhere ---------- */
+@font-face{font-family:"Alegreya";src:url("fonts/alegreya/alegreya-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("fonts/alegreya/alegreya-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("fonts/alegreya-sans/alegreya-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Commit Mono";src:url("fonts/commit-mono/commit-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* ---------- elements ---------- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-text);
+  hanging-punctuation:first;font-kerning:normal}
+p{text-wrap:pretty;margin:0 0 var(--s4)}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:0.18em}
+a:hover{text-decoration-thickness:2px}
+strong{font-weight:700}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;hyphens:none}
+h1{font-weight:800;font-size:clamp(2.75rem,1.1rem + 3.6vw,3.6rem);line-height:1.06;letter-spacing:-0.015em;margin:var(--s5) 0 var(--s4)}
+h2{font-weight:700;font-size:var(--fs-h2);line-height:var(--lh-head);margin:var(--s6) 0 var(--s3);position:relative}
+h3{font-weight:700;font-size:1.19rem;line-height:1.25;margin:var(--s5) 0 var(--s2)}
+blockquote{margin:var(--s4) 0;padding-left:var(--s4);border-left:var(--line-w) solid var(--edge);color:var(--quiet)}
+hr{border:0;border-top:1px solid var(--edge);margin:var(--s6) 0}
+
+/* ---------- the page and the line ---------- */
+.page{position:relative;max-width:var(--page-w);
+  margin:0 auto;padding:0 var(--s4) var(--s6) var(--gutter)}
+.page::before{content:"";position:absolute;left:var(--line-x);top:var(--s2);bottom:var(--s5);
+  width:var(--line-w);background:var(--ink)}
+.page::after{content:"";position:absolute;left:calc(var(--line-x) - var(--dot)/2 + var(--line-w)/2);
+  bottom:calc(var(--s5) - var(--dot)/2);width:var(--dot);height:var(--dot);border-radius:50%;background:var(--ink)}
+/* a station on the line, at the baseline of the heading it belongs to */
+h2::before{content:"";position:absolute;top:calc(0.82em - var(--dot)/2);
+  left:calc(var(--line-x) - var(--gutter) - var(--dot)/2);
+  width:var(--dot);height:var(--dot);border-radius:50%;
+  background:var(--paper);border:var(--line-w) solid var(--ink)}
+/* the first paragraph after the headline is read first: a little larger */
+.lede{font-size:1.2rem}
+.name-line{font-family:var(--serif);font-style:italic;color:var(--quiet);margin-top:calc(-1 * var(--s2))}
+
+/* ---------- navigation and footer ---------- */
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s2) var(--s3)}
+.skip:focus{left:var(--s3);top:var(--s3);z-index:2}
+/* the head stands on the grid of the text: the name over the text column */
+.site-head{display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap;
+  max-width:var(--page-w);margin:0 auto;
+  padding:var(--s4) var(--s4) var(--s3) var(--gutter)}
+.brand{font-family:var(--serif);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.site-head nav{display:flex;gap:var(--s4);flex-wrap:wrap}
+.site-head nav a{color:var(--quiet);text-decoration:none;font-size:var(--fs-nav)}
+.site-head nav a:hover{color:var(--ink)}
+.site-head nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:0.18em}
+/* the foot begins where the text begins: its rule starts at the text column,
+   not at the edge of the page, on the phone too */
+.site-foot{position:relative;margin:var(--s6) auto 0;max-width:var(--page-w);
+  padding:var(--s4) var(--s4) var(--s6) var(--gutter);color:var(--quiet);font-size:var(--fs-small)}
+.site-foot::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--s4);
+  height:1px;background:var(--edge)}
+.site-foot p{margin:0}
+
+/* ---------- commands and logs ---------- */
+code{font-family:var(--mono);font-size:0.9em;overflow-wrap:break-word}
+pre{font-family:var(--mono);font-size:var(--fs-log);line-height:1.5;font-variant-numeric:tabular-nums;
+  background:var(--surface);border-radius:3px;padding:var(--s3) var(--pad-block);margin:var(--s4) 0;
+  white-space:pre-wrap;overflow-wrap:break-word}
+pre code{font-size:inherit}
+/* one line of a run's log; a run is a sequence in time, so it is shown as lines.
+   The text begins 22 pixels in, like the other blocks, with the same space above and below.
+   The lines stand close: 1.5 times the size of the type. */
+.logline{position:relative;font-family:var(--mono);font-size:var(--fs-log);line-height:1.5;
+  font-variant-numeric:tabular-nums;background:var(--surface);
+  padding:var(--s2) var(--pad-block);border-radius:3px}
+.logline code{font-size:inherit}
+.logline+.logline{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.logline:has(+ .logline){border-bottom-left-radius:0;border-bottom-right-radius:0}
+/* a whole paragraph's distance to the text that follows the log */
+.logline:not(:has(+ .logline)){margin-bottom:var(--s4)}
+.logline.back{color:var(--back)}
+/* where the text tells that work was sent back, the line goes back in a loop:
+   one stroke of the same weight, no gaps — the line comes down, turns out and
+   up again beside itself, crosses itself and goes on down. A paper stroke the
+   width of the margin gap opens the ink line for just the loop's height, and
+   the red loop fills it; the ink resumes where the red ends. The loop's x=0
+   sits exactly on the margin line, so its stroke covers the line's. */
+.logline .loop{position:absolute;top:50%;transform:translateY(-50%);
+  width:var(--loop-w);height:auto;pointer-events:none;overflow:visible;
+  left:calc(var(--line-x) + var(--line-w) / 2 - var(--gutter))}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;margin:var(--s4) 0;font-size:0.95rem;width:100%;table-layout:fixed}
+th:nth-child(1),td:nth-child(1){width:18%}
+th:nth-child(2),td:nth-child(2){width:27%}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:var(--s2) var(--s3) var(--s2) 0}
+td{border-bottom:1px solid var(--edge);padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
+td code{white-space:nowrap}
+
+/* ---------- figures with captions ---------- */
+figure{margin:var(--s5) 0}
+figure svg{display:block;width:100%;max-width:460px;height:auto}
+figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
+/* the two loops of the start page: one line from the left to the right, in the
+   language of the line in the margin. The upright one stands where the wide
+   one's words would fall under 15 pixels — below 680 pixels of window — and is
+   the same figure turned: from the top to the bottom, the arc at the right. */
+.loops .wide{max-width:620px}
+.loops .tall{display:none;max-width:340px}
+.loops text{font-family:var(--sans);fill:var(--ink)}
+.loops text.back{fill:var(--back)}
+@media (max-width:679px){
+  .loops .wide{display:none}
+  .loops .tall{display:block}
+}
+
+/* ---------- notes ---------- */
+.note{margin:var(--s4) 0;padding:var(--s3) var(--pad-block);background:var(--surface);border-radius:3px}
+.note>*:last-child{margin-bottom:0}
+.note-title{font-weight:700;margin:0 0 var(--s1)}
+
+/* ---------- a step of a procedure ---------- */
+ol.steps{list-style:none;margin:var(--s4) 0;padding:0;counter-reset:step}
+ol.steps>li{position:relative;counter-increment:step;margin:0 0 var(--s4);padding-left:var(--s6)}
+ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;
+  font-family:var(--mono);font-size:var(--fs-log);color:var(--quiet);
+  width:var(--s5);text-align:right}
+ol.steps>li>p{margin-bottom:var(--s2)}
+
+/* ---------- buttons and links that act ---------- */
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;
+  font-weight:700;padding:var(--s2) 1.15rem;border-radius:3px}
+.btn:hover{opacity:0.85}
+.actions,p:has(> .btn){display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;margin:var(--s4) 0}
+
+/* ---------- focus and motion ---------- */
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+
+/* ---------- the phone: the line stays, narrow, at the left edge ---------- */
+@media (max-width:640px){
+  /* the line stands further in than the loop's leftmost stroke, so that the
+     whole loop is seen on the phone; its form stays */
+  :root{--gutter:2.75rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
+  .page{padding-right:var(--s3)}
+  /* the table keeps its columns apart: a cell's text may not run into the next */
+  th:nth-child(1),td:nth-child(1){width:24%}
+  th:nth-child(2),td:nth-child(2){width:26%}
+  th:nth-child(n+2),td:nth-child(n+2){padding-left:var(--s3)}
+}
