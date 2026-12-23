@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-014
 name: "The pages say where the code is"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -20,6 +20,18 @@ acceptance:
   text: "The look, the order and everything else are as they were"
 - id: A4
   text: "A stranger no longer stops at the five places that the newcomer named, listed below"
+evidence:
+- commit: 2725585927db
+- criterion:
+  - A1
+  - A4
+  path: repo:site/content/_index.md
+- criterion: A1
+  path: repo:facts/facts.toml
+- criterion: A2
+  path: repo:site/content/about.md
+- criterion: A3
+  path: repo:site/static/style.css
 ---
 
 The code of Hobsmith is public since the evening of 23 December 2026 (`material/brief.md`, near its top). The start page still says that it comes later, under "What you can do now", with the facts F-116 and F-119. Replace those facts by ones that are true now, with their quotes from the brief, and mend that section and what else depends on it. It is a small change: the figure of the two loops and all that is not named here stay word for word. The page for getting started is an item of its own and is not linked to yet.
