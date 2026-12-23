@@ -23,7 +23,7 @@ nav = "Start"
 {{< logline text="PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)" /> }}
 {{< logline text="PI-DM-002: reviewer verdict `pass` with 0 finding(s)" /> }}
 {{< logline text="PI-DM-002: passed; result on branch hobsmith/PI-DM-002 (every gate check passed, and the review passed; merged by the workflow)" /> }}
-<figcaption>This piece of the drive log is word for word from {{< fact id="F-047" text="a real run of 23 December 2026, nothing changed but private paths and the name of a person" /> }}: the review sent the first result back, and the second attempt passed and was merged. The model named in the brackets is {{< fact id="F-048" text="one local model, on a desktop computer" /> }}.</figcaption>
+<figcaption>This piece of the log of the run is word for word from {{< fact id="F-047" text="a real run of 23 December 2026, nothing changed but private paths and the name of a person" /> }}: the review sent the first result back, and the second attempt passed and was merged. The model named in the brackets is {{< fact id="F-048" text="one local model, on a desktop computer" /> }}.</figcaption>
 </figure>
 
 ## The work after the first page
@@ -39,7 +39,7 @@ Syscribe is the memory: requirements, decisions, tests and work, and how they ha
 ## You keep the agent you like
 
 {% <fact id="F-111 F-112 F-036 F-114 F-115 F-122"> %}
-Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them; a tool is joined by an adapter, and more can be added. It forms the outer loop around them. Nobody has to give up a tool. What the tool learns to do better, the outer loop gets as well.
+Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them, and others can be joined. It forms the outer loop around them. Nobody has to give up a tool.
 {% </fact> %}
 
 <figure class="loops">
@@ -86,6 +86,10 @@ limit = { visits = 3, on = "arbiter" }
 Commands check it, another session judges it, and every step is recorded.
 {% </fact> %}
 
+{% <fact id="F-126 F-127"> %}
+Tests are one kind of check, not the only one: every result must pass the command checks its project names at the gate, and a failure returns to the author with the check's output.
+{% </fact> %}
+
 {% <fact id="F-049 F-050"> %}
 The run in the log took 563 seconds and ended with two merged results. [Read the whole run](@/demo.md): the review that sent its first result back, the work item no person wrote, and the steps in between.
 {% </fact> %}
@@ -104,10 +108,19 @@ This site was written and designed by Qwen, one local model on the owner's own c
 
 ## What you can do now
 
-{% <fact id="F-116"> %}
-The site comes first, with everything in its repository; the code of Hobsmith comes later.
+{% <fact id="F-049"> %}
+Read [the run](@/demo.md): what `hobsmith drive` printed, from the start to the end.
 {% </fact> %}
 
-{% <fact id="F-119"> %}
-[Read the run](@/demo.md), look into [the repository of this site](https://github.com/Hobsmith/hobsmith.github.io), which shows a whole project driven by Hobsmith, and try [Syscribe](https://github.com/sjames/syscribe), which is there.
+{% <fact id="F-123 F-124 F-128"> %}
+Get the code at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), under the Apache License 2.0. It installs from its source and needs [Syscribe](https://github.com/sjames/syscribe) first, also from its source; the README of the repository has what is needed before and the first steps:
+
+```
+cargo install --locked --git https://github.com/sjames/syscribe --rev df3df8ee syscribe
+cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
+```
+{% </fact> %}
+
+{% <fact id="F-125 F-064"> %}
+Look into [the repository of this site](https://github.com/Hobsmith/hobsmith.github.io), which shows a whole project driven by Hobsmith: the roles of this office, their workflow and the checks, for everyone to read.
 {% </fact> %}

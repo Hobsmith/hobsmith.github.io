@@ -22,4 +22,4 @@ The roles of this office, their workflow and the checks are in the site's own re
 
 ## How to take part
 
-Open an issue, or a pull request; a small, clear change helps most. The repository is the place where the office and its rules live, and they are meant to be read and changed.
+Open an issue, or a pull request; a small, clear change helps most. The code of Hobsmith is at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), and the repository of this site is the place where the office and its rules live; both are meant to be read and changed.
