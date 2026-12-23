@@ -70,7 +70,7 @@ A figure explains one thing and says so in its caption. Labels sit directly on t
       <circle cx="326" cy="40" r="6"/>
     </g>
     <circle cx="12" cy="40" r="6.5" fill="none" stroke="var(--ink)" stroke-width="2"/>
-    <g font-family="Alegreya Sans, sans-serif" font-size="16" fill="var(--quiet)">
+    <g font-family="Alegreya Sans, sans-serif" font-size="18" fill="var(--quiet)">
       <text x="4" y="20">you</text>
       <text x="120" y="20" text-anchor="middle">run</text>
       <text x="228" y="20" text-anchor="middle">gate, review</text><text x="326" y="20" text-anchor="middle">merged</text>

@@ -772,6 +772,69 @@ claim = "The repository of this site shows a whole project driven by Hobsmith, a
 source = "material/brief.md"
 quote = "The repository of this site, https://github.com/Hobsmith/hobsmith.github.io, shows a whole project driven by Hobsmith. Syscribe is at https://github.com/sjames/syscribe."
 
+# --- Added by PI-HS-005, the how-it-works page (material/manual.md, material/demo/, hobsmith/) ---
+
+[[fact]]
+id = "F-129"
+claim = "The review should use another profile, better another model; `hobsmith check` warns when a judge shares the author's model."
+source = "material/manual.md"
+quote = "use **another** profile (better, another model) for review: `hobsmith check` warns when a judge shares the author's model."
+
+[[fact]]
+id = "F-130"
+claim = "Give a judge another profile than the author's: a model reviewing its own output approves too readily."
+source = "material/manual.md"
+quote = "Give a judge another profile than the author's; a model reviewing its own output approves too readily."
+
+[[fact]]
+id = "F-131"
+claim = "In the manual's example kind the review is limited: after 3 reviews an arbiter decides."
+source = "material/manual.md"
+quote = "Another profile judges the result (ADR-SMT-025); after 3 reviews an arbiter decides."
+
+[[fact]]
+id = "F-132"
+claim = "The review of the first work item in the demonstration verified each acceptance criterion by running the code rather than trusting the report."
+source = "material/demo/results.txt"
+quote = "I verified each acceptance criterion by running the code rather than trusting the report."
+
+[[fact]]
+id = "F-133"
+claim = "After the merge, Hobsmith files the review's open findings as a follow-up item."
+source = "material/manual.md"
+quote = "After the merge Hobsmith accepts the ADRs the result proposed, files the review's open findings as a follow-up item"
+
+[[fact]]
+id = "F-134"
+claim = "The writer node of the workflow that writes this site's pages: an agent node whose verdicts have edges — done to the designer, blocked and ask to person — and a limit of five visits, on failing."
+source = "hobsmith/kinds.toml"
+quote = """
+[kind.page.workflow.node.writer]
+role = "writer"
+profile = "writer"
+template = "templates/write.md"
+on = { done = "designer", failed = "writer", breach = "restart", unchanged = "designer", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 5, on = "failing" }
+"""
+
+[[fact]]
+id = "F-135"
+claim = "Hobsmith claims the item in the model with a commit and makes a workspace, a clone of the product at the base commit."
+source = "material/manual.md"
+quote = "It **claims** the item in the model (a commit), makes a **workspace** (a clone of the product at the base commit) and **walks the item's workflow graph**."
+
+[[fact]]
+id = "F-136"
+claim = "The arbiter is one more judge, with all the rounds in front of it; it accepts the result, or narrows, splits or drops the item."
+source = "material/manual.md"
+quote = "one more judge with all the rounds in front of it accepts the result (it is merged, and the open findings become a follow-up item), or narrows, splits or drops the item."
+
+[[fact]]
+id = "F-137"
+claim = "You write the workflow as a graph in kinds.toml; Hobsmith walks it, runs each node, reads the verdict and records every step."
+source = "material/manual.md"
+quote = "You write it as a graph in `kinds.toml`; Hobsmith walks it, runs each node, reads the verdict, follows the edge for that verdict, and records every step."
+
 # --- Added by PI-HS-014's second run: what checks a result without tests, and the install commands (material/) ---
 
 [[fact]]
@@ -793,4 +856,28 @@ source = "material/readme.md"
 quote = """
 cargo install --locked --git https://github.com/sjames/syscribe --rev df3df8ee syscribe
 cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
+"""
+
+# --- Added by PI-HS-005's second run: the how-it-works page read once more
+# (material/demo/results.txt, material/demo/PI-DM-002.md) ---
+
+[[fact]]
+id = "F-138"
+claim = "The review of the first result of PI-DM-002 saw that its tests would have passed with a program that crashes: they asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three."
+source = "material/demo/results.txt"
+quote = "the tests do not achieve the finding's purpose: they assert only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three."
+
+[[fact]]
+id = "F-139"
+claim = "The work item PI-DM-002 says where it came from: it is a follow-up of the review of PI-DM-001, made by Hobsmith's workflow."
+source = "material/demo/PI-DM-002.md"
+quote = "Follow-up of the review of PI-DM-001, by Hobsmith's workflow."
+
+[[fact]]
+id = "F-140"
+claim = "The work item PI-DM-002 belongs to a requirement: it achieves REQ-DM-001."
+source = "material/demo/PI-DM-002.md"
+quote = """
+achieves:
+- REQ-DM-001
 """
