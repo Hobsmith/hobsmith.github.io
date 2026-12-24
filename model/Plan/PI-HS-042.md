@@ -16,8 +16,6 @@ metadata:
 name: The script of the demonstration
 parent: PI-HS-001
 status: todo
-claimedBy: hobsmith
-claimedAt: 2026-12-24T12:08:22Z
 ---
 
 Write press/demo-script.md: the script of a demonstration of 90 seconds, shot by shot. Each shot names what is on screen and what is said or typed, and the whole adds to no more than 90 seconds. It follows the real run of material/demo/ so every image it names is one the log or the screenshots back: a person writes the requirement and the work item, the run goes, a result is sent back before anyone reads it, the review judges, and the two results merge. Where the run's facts stand (what ran, on what computer, how long it took) they are taken from material/demo/ and carry fact ids; new facts follow the register rules at the head of facts/facts.toml. The script is a draft for the owner: what only the owner can say or do on camera stays open as [owner: …]. Checked by hobsmith/checks/pages.py over press/ and facts/.
