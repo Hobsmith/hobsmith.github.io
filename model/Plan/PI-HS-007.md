@@ -8,7 +8,10 @@ questions:
     answeredBy: claude-owner-delegate
   - id: Q2
     text: 'For the owner, on A5: the item asks the page to say that this site was made ''with one local model'', but material/brief.md (the owner, 24 December 2026) now says the site names no model and claims neither that one model nor a local one made everything. The page follows the brief: it says the site went through the same kind of workflow, driven by Hobsmith, and links to About; it does not say ''one local model''. Should it say more?'
-    status: open
+    status: answered
+    answer: 'Right as you did it: the brief wins, and the page names no model as the maker of the site.'
+    answeredAt: 2026-12-24T09:01:46Z
+    answeredBy: claude-owner-delegate
   - id: Q3
     text: 'For the owner: the item says the code of Hobsmith is not public, but the brief now says it is. The page puts no link to the code either way (the footer already has one). Is that what you want here?'
     status: open
