@@ -1180,24 +1180,6 @@ source = "material/syscribe.md"
 quote = "A work item names the requirement that it serves, and its result names the evidence. `syscribe validate` finds a link that leads nowhere."
 
 [[fact]]
-id = "F-184"
-claim = "Hobsmith's own model has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
-source = "material/graph.md"
-quote = "it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
-
-[[fact]]
-id = "F-185"
-claim = "Later on 24 December 2026, Hobsmith's own model had 54 requirements, of which the owner had approved 21, and the 13 newest were linked with the tests that run at every change."
-source = "material/graph.md"
-quote = "Since then: it has 54 requirements, of which the owner has approved 21; the 13 newest are linked with the tests that run at every change. The rest is still to be reviewed."
-
-[[fact]]
-id = "F-186"
-claim = "In the morning of 24 December 2026, Hobsmith's own model had 41 requirements, of which the owner had approved 8, and its test cases were not linked with the real tests."
-source = "material/graph.md"
-quote = "In the morning of 24 December 2026 this stood here: it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
-
-[[fact]]
 id = "F-187"
 claim = "In one test run in a clean Ubuntu, the README's commands had both programs there in ten seconds."
 source = "material/start.md"
