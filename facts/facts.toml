@@ -1926,12 +1926,6 @@ cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
 """
 
 [[fact]]
-id = "F-317"
-claim = "The sandbox does not work on a standard Ubuntu; the two ways out are an AppArmor profile that grants userns to /usr/bin/bwrap, or sandbox = \"none\", with which the agents can do whatever the person can do on that machine."
-source = "material/start.md"
-quote = "The sandbox does not work on a standard Ubuntu. The two ways out: an AppArmor profile that grants `userns` to /usr/bin/bwrap, or `sandbox = \"none\"`, with which the agents can do whatever the person can do on that machine."
-
-[[fact]]
 id = "F-318"
 claim = "hobsmith drive refuses a repository without a commit, as agents begin from a commit."
 source = "material/start.md"
@@ -2042,12 +2036,6 @@ source = "material/state.md"
 quote = "Tried on 24 December 2026 with Claude Code and the published program: two work items done, reviewed and merged in 3 minutes, nothing filled in."
 
 [[fact]]
-id = "F-337"
-claim = "On Ubuntu, the sandbox (bwrap) needs an AppArmor profile that grants it userns; hobsmith check tells you."
-source = "material/readme.md"
-quote = "On Ubuntu, the sandbox (`bwrap`) needs an AppArmor profile that grants it `userns`; `hobsmith check` tells you."
-
-[[fact]]
 id = "F-338"
 claim = "In the demonstration, the first start stopped at once: OpenCode runs only inside bubblewrap, and bubblewrap did not work on that machine."
 source = "material/demo/history-1.txt"
@@ -2130,3 +2118,21 @@ id = "F-351"
 claim = "The review of the first result of PI-DM-002 found that it followed the finding's Check literally."
 source = "material/demo/results.txt"
 quote = "The result follows the finding's Check literally"
+
+[[fact]]
+id = "F-352"
+claim = "After hobsmith init, Claude Code and Copilot CLI write in their workspace only and have no shell; Hobsmith runs the checks."
+source = "material/state.md"
+quote = "Claude Code and Copilot CLI: they write in their workspace only and have no shell; Hobsmith runs the checks."
+
+[[fact]]
+id = "F-353"
+claim = "After hobsmith init, OpenCode, Pi, Antigravity and Muse Code run without a sandbox and can do whatever you can do on this machine."
+source = "material/state.md"
+quote = "OpenCode, Pi, Antigravity and Muse Code run without a sandbox: they can do whatever you can do on this machine."
+
+[[fact]]
+id = "F-354"
+claim = "A computer for AI work alone limits what an agent without a sandbox can reach, though not all of it."
+source = "material/state.md"
+quote = "**A computer for AI work alone** limits what an agent without a sandbox can reach, but not all"
