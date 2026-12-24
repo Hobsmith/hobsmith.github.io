@@ -18,8 +18,6 @@ acceptance:
   text: "The commands are word for word those of material/readme.md; the button says that it has copied; without a script the commands can be selected as before"
 - id: A3
   text: "On a phone the first screen shows that one can install it, and the page is no longer than before"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T04:31:25Z
 ---
 
 Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.
