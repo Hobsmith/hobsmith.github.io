@@ -19,32 +19,19 @@ Linux on x86-64, git 2.40 or newer, curl, and a coding agent that is set up with
 {% </fact> %}
 
 {% <fact id="F-013 F-331 F-067"> %}
-Syscribe is the program that keeps your requirements and work items, and Hobsmith takes its work from it. It must be version 0.67 or newer; the older 0.66.0 is not enough. This installs the newest:
+Syscribe is the program that keeps your requirements and work items, and Hobsmith takes its work from it. It must be version 0.67 or newer; the older 0.66.0 is not enough.
 {% </fact> %}
 
-```sh
-mkdir -p ~/.local/bin && cd ~/.local/bin
-curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
-chmod +x syscribe && cd -
-syscribe --version
-```
-
-{% <fact id="F-313 F-143 F-314 F-068"> %}
-If the shell says "not found", put `~/.local/bin` on your `PATH`, or log in anew. On a machine that is not x86-64, build it from its source with a current Rust and a C compiler:
-
-```sh
-cargo install --locked --git https://github.com/sjames/syscribe --tag v0.67.1 syscribe
-```
-
-Hobsmith has not been tried on Windows or macOS.
+{% <fact id="F-143 F-068"> %}
+On a machine that is not x86-64, build both from their source with a current Rust and a C compiler. Hobsmith has not been tried on Windows or macOS.
 {% </fact> %}
 
-[Getting started](@/getting-started.md) installs Hobsmith beside it and takes you to a first merged result.
+[Getting started](@/getting-started.md#install-the-two-programs) installs both, one command after the other, and takes you to a first merged result.
 
 ### On Ubuntu the sandbox does not start. What do I do?
 
 {% <fact id="F-359 F-360"> %}
-After `hobsmith init` nothing stops: `init` sets up no bubblewrap, so `hobsmith check` says nothing of a sandbox on Ubuntu. The stop comes only once you set `sandbox = "bwrap"`.
+After `hobsmith init` nothing stops: `init` sets up no bubblewrap, so <code class="keep">hobsmith check</code> says nothing of a sandbox on Ubuntu. The stop comes only once you set `sandbox = "bwrap"`.
 {% </fact> %}
 
 {% <fact id="F-352 F-353 F-361"> %}
@@ -52,7 +39,7 @@ After `hobsmith init` nothing stops: `init` sets up no bubblewrap, so `hobsmith 
 {% </fact> %}
 
 {% <fact id="F-039 F-357 F-358 F-322"> %}
-To confine OpenCode, set `sandbox = "bwrap"` and give bubblewrap (`bwrap`) an AppArmor profile that grants it `userns`. Without that profile, Ubuntu's AppArmor forbids what bubblewrap needs, so the run stops with "OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine", and `hobsmith check` names it.
+To confine OpenCode, set `sandbox = "bwrap"` and give bubblewrap (`bwrap`) an AppArmor profile that grants it `userns`. Without that profile, Ubuntu's AppArmor forbids what bubblewrap needs, so the run stops with "OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine", and <code class="keep">hobsmith check</code> names it.
 {% </fact> %}
 
 {% <fact id="F-357 F-039 F-041 F-326"> %}
@@ -120,7 +107,7 @@ Only what you send to a hosted model. Hobsmith is not a hosted service: there is
 {% </fact> %}
 
 {% <fact id="F-356 F-039 F-353 F-041 F-043"> %}
-In the sandbox (`sandbox = "bwrap"`), an agent reaches only the hosts you name in `hobsmith/profiles.toml`, such as your own model server. Without the sandbox it reaches whatever you can reach, and OpenCode, Pi, Antigravity and Muse Code run without one after `hobsmith init`. The page of `hobsmith web` decides in your name. It listens on this machine only, and its address holds a token: do not pass that address on.
+In the sandbox (`sandbox = "bwrap"`), an agent reaches only the hosts you name in `hobsmith/profiles.toml`, such as your own model server. Without the sandbox it reaches whatever you can reach. The page of `hobsmith web` decides in your name. It listens on this machine only, and its address holds a token: do not pass that address on.
 {% </fact> %}
 
 ### You let AI run commands on my machine. What stops one mistake from ruining my week?
@@ -182,8 +169,8 @@ The trace shows what was asked, done and checked. It is not a proof: people judg
 Not to make it; to keep it going. Making a page or an application in one go is a fine thing. Keeping it going is another kind of work: the twentieth change is made by a session that knows nothing of the first, and it has to know what was decided and why, what must not break, and somebody has to check it.
 {% </fact> %}
 
-{% <fact id="F-118"> %}
-Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, and when a person is asked.
+{% <fact id="F-118 F-299"> %}
+Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the work. Hobsmith is the process: who does what, what is checked, how often it may be tried again, and when a person is asked.
 {% </fact> %}
 
 ### How is it different from a chat with a coding agent?
