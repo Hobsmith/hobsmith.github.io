@@ -52,8 +52,8 @@ on = { pass = "look", fail = "designer" }
 </div>
 </div>
 
-{% <fact id="F-283"> %}
-A check runs as you, outside of an agent's sandbox. It can do what you can do on that machine, so commit only commands you would run yourself.
+{% <fact id="F-283 F-372"> %}
+A check runs as you, outside of an agent's sandbox, unless its environment has `confined = true` (Linux 6.7 or newer). Unconfined, it can do what you can do on that machine, so commit only commands you would run yourself.
 {% </fact> %}
 
 ## A script's last line chooses the next step

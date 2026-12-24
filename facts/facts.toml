@@ -2208,3 +2208,39 @@ id = "F-366"
 claim = "Contributions are under the Apache License 2.0."
 source = "material/contributing.md"
 quote = "Contributions are under the Apache License 2.0, like the rest."
+
+[[fact]]
+id = "F-367"
+claim = "hobsmith init writes reserved = [] under [owner]: from the start, the workflow approves a plan that passed its review and accepts the decisions of a result that was reviewed and merged."
+source = "material/state.md"
+quote = "`hobsmith init` writes `reserved = []` under `[owner]` in `hobsmith/project.toml`: from the start, the workflow approves a plan that passed its review, and accepts the decisions of a result that was reviewed and merged."
+
+[[fact]]
+id = "F-368"
+claim = "Whoever wants the last word on plans and decisions writes reserved = [\"plan.approve\", \"adr.accept\"]."
+source = "material/state.md"
+quote = "Whoever wants the last word writes `reserved = [\"plan.approve\", \"adr.accept\"]`."
+
+[[fact]]
+id = "F-369"
+claim = "Approving a requirement and answering a question that is put to a person are never delegated."
+source = "material/state.md"
+quote = "Approving a requirement and answering a question that is put to a person are never delegated."
+
+[[fact]]
+id = "F-370"
+claim = "hobsmith run does one item by the workflow, as hobsmith drive does; as init sets it up, a result that passed is merged into your branch."
+source = "material/state.md"
+quote = "`hobsmith run <item>` does one item and goes by the workflow, as `hobsmith drive` does; as `init` sets it up, a result that passed is merged into your branch."
+
+[[fact]]
+id = "F-371"
+claim = "To merge by hand, the last step is hobsmith:hold in place of hobsmith:merge; the result then waits on its branch for hobsmith accept <item>."
+source = "material/state.md"
+quote = "To merge by hand, let the last step be `hobsmith:hold` in place of `hobsmith:merge`: then the result waits on its branch for `hobsmith accept <item>`."
+
+[[fact]]
+id = "F-372"
+claim = "Your checks run as you unless the environment has confined = true (Linux 6.7 or newer); then they have their workspace and what you name, and none of your other files, keys or network."
+source = "material/state.md"
+quote = "Your checks run as you, unless the environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network."
