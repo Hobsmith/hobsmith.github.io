@@ -17,13 +17,13 @@ A hob is a household spirit of English folklore. It lives by the hearth and does
 
 ## How this site was made
 
-Every page, every text of the press and the design were made by Qwen, in OpenCode, driven by Hobsmith; no page was written or mended by hand.
+{% <fact id="F-134 F-149 F-120 F-148 F-144"> %}
+This site is made with Hobsmith, by roles in a workflow. A writer writes the words, and a designer gives them their form without changing what they say. Then the gate runs the checks, which are programs: each fact must stand word for word in its source, and every link must lead somewhere.
+{% </fact> %}
 
-It ran on the owner's own desktop computer with {{< fact id="F-059" text="two GeForce RTX 5070 Ti cards of 16 GB each" /> }}, served by llama.cpp. The same model wrote and judged, in separate sessions; the checks for facts, links and private names are programs and no model. A person said what the site is for and how it should be, and decides what is published.
-
-The office itself — the roles, their skills, the workflow, the checks — and the material were prepared with Claude, a hosted model, on the owner's instructions. Whoever reads "made by a local model" has a right to know that.
-
-The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read: [github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io](https://github.com/Hobsmith/hobsmith.github.io).
+{% <fact id="F-146 F-147 F-121 F-145 F-061 F-094 F-064"> %}
+After that, sessions that did not write judge the page: an art director, a fact-checker, a newcomer and the chief editor. Each can send it back, and none of them changes it. A person said what the site is for and decides what is published. The roles, the workflow and the checks are in [the site's own repository](https://github.com/Hobsmith/hobsmith.github.io), for everyone to read.
+{% </fact> %}
 
 ## How to take part
 

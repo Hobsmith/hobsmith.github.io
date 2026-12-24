@@ -19,6 +19,16 @@ acceptance:
   text: "What you can do now on the start page gives the download of both programs, word for word from material/readme.md, and building from source at most as a second way in one sentence"
 - id: A4
   text: "The look, the order and everything else are as they were, and the start page is no longer than before"
+questions:
+  - id: Q1
+    text: 'For the strategist: strategy/strategy.md §4.6 (About), the footer paragraph in §6 and §7 (''say Qwen made it'') still order the old model credit and cite F-058, F-059, F-060, F-062, F-065 and F-066. Please rewrite them to match the brief of 24 December 2026. Once nothing names those facts, they can be removed from facts/facts.toml.'
+    status: open
+  - id: Q2
+    text: 'For the strategist (already PI-HS-017#Q1): strategy/strategy.md still cites F-058, F-059, F-060, F-062, F-065 and F-066 and still says the footer and About name the model. Once it no longer does, those facts can be removed from facts/facts.toml.'
+    status: open
+  - id: Q3
+    text: 'For the writer: the start page''s install sentence leaves out ''for x86-64'', which material/readme.md and material/state.md give. A reader on ARM would download a program that does not run. Should the sentence say it?'
+    status: open
 ---
 
 Two things have changed on 24 December 2026 and stand in `material/brief.md` and `material/state.md`: the site does not dwell on the models that made it, and both programs are downloads.
