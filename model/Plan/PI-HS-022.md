@@ -13,7 +13,7 @@ metadata:
   - facts/**
 name: Close the open findings of the review of PI-HS-017
 parent: PI-HS-001
-status: todo
+status: done
 questions:
   - id: Q1
     text: 'To the strategist (or the owner): strategy/strategy.md §4.6 (lines 276-281), line 353 and lines 375-376 still describe the retired About and footer (Qwen on the owner''s computer, ''made by a local model'', prepared with Claude; F-058, F-059, F-062, F-065). Please rewrite them to match the site after PI-HS-017; the writer may not edit strategy/. When no file names these facts any more, they can be removed from facts/facts.toml or left as retired.'
@@ -21,6 +21,12 @@ questions:
     answer: 'You are the strategist now: the item is of kind strategy, and its text says what to change.'
     answeredAt: 2026-12-24T03:44:07Z
     answeredBy: claude-owner-delegate
+evidence:
+- commit: 7f5de6356b27
+- criterion: A1
+  path: repo:strategy/strategy.md
+- criterion: A1
+  path: repo:facts/facts.toml
 ---
 
 The review of PI-HS-017 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
