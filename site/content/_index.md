@@ -127,6 +127,10 @@ Tests are one kind of check, not the only one: every result must pass the comman
 The run in the log took 563 seconds and ended with two merged results. [Read the whole run](@/demo.md): the review that sent its first result back, the work item no person wrote, and the steps in between.
 {% </fact> %}
 
+{% <fact id="F-145"> %}
+The one that judges is never the one that wrote, and it does send work back. [See what was sent back](@/sent-back.md) while this site was made, in the reviewers' own words.
+{% </fact> %}
+
 ## It runs on your machine, also with a local model
 
 {% <fact id="F-091 F-033 F-034"> %}

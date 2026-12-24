@@ -98,14 +98,11 @@ words.
   On a computer the head reaches from the text's left edge to the window's right edge, so the eight
   stand in one quiet row, at 17 pixels with 24 between (about 730 pixels at 1280). Where the window
   is narrower, the row never wraps: it scrolls sideways.
-  On a phone the name stands on its row and the entries on the next, as with four: two rows, never
-  three. The entries are at 16 pixels with 16 between, each 44 pixels high for the thumb, about 640 pixels long, and the row runs from
-  the screen's left edge to its right and fades at both edges, so a cut entry says "more this way".
-  The row begins at its start, or at its end when the present entry reaches more than 46 characters
-  from the start (each gap counts 3) — the template counts this, and `direction: rtl` on the `nav`
-  starts it at the end. So the present entry is always wholly in sight, without a script, and every
-  other one is a swipe away. With other names or a ninth entry, count again: each entry must stand
-  wholly in the first 346 pixels of the row or in its last 366. The footer carries one short line, on every page: made with
+  On a phone the name stands on its row and the entries below it, at 16 pixels with 16 between,
+  each 44 pixels high for the thumb, beginning at the text's left edge and wrapping onto as many
+  rows as they need (two for six entries, three for eight). They no longer scroll sideways: an
+  entry cut at the screen's edge read as a fault in the look of the page, not as "more this way"
+  (PI-HS-021). So every entry, the present one too, is in sight without a swipe. The footer carries one short line, on every page: made with
   Hobsmith, with a link to the program and one to how the site is made on About. It names no
   model, no maker of one and no graphics card (the owner, 24 December 2026).
 - **Commands and logs**: a command in running text is monospace inline; a command or a piece of
@@ -168,6 +165,17 @@ words.
   italic, quiet, and what each gave under it. The section that a condition leaves out is a dashed
   outline in the quiet; on the second visit it is kept and drawn solid in red, as is the digest
   that says why: red only for what the send-back changed.
+- **A case sent back** (on Sent back): each case is an h2 that says in plain words what was
+  wrong, with its station; what stood there in a paragraph; the reviewer's log line as a
+  `.logline.back`, so the margin's red loop stands at every case; the finding as a `blockquote`,
+  shortened with "…" but not changed; then the outcome and the link to its record. Code that the
+  finding quotes is never split where the split would change what it shows: an address breaks only
+  after a slash (`<wbr>`), and `code.keep` stays whole.
+- **A picture of one of our pages as it was** (`.sent-back-shot`): the PNG set as it is, light in
+  both settings, never wider than the column, on a mat of the surface (16 pixels, 8 on a phone)
+  with a hairline of the edge, so it reads as a picture and not as the page; on the dark page the
+  mat is the step between the dark paper and the light picture. Its `alt` says what the picture
+  shows, the caption what to see in it.
 - **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
 - **A step of a procedure**: an ordered list with the step numbers in the monospace face at the
   left; each step a short instruction.
