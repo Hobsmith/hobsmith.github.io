@@ -233,6 +233,39 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 @media (min-width:641px){.ways tr:last-child td{border-top:2px solid var(--ink)}}
 .ways td code{white-space:normal;overflow-wrap:normal} /* breaks only at a space or after a slash (<wbr>), never inside a name */
 
+/* work it can be set up for (How it works): the examples, which are not cases
+   that were run. What the judges decide is short; what a program can check is
+   the longest, so it takes the most room */
+.examples th:nth-child(1),.examples td:nth-child(1){width:26%}
+.examples th:nth-child(2),.examples td:nth-child(2){width:40%}
+.examples th:nth-child(3),.examples td:nth-child(3){width:auto}
+
+/* ---------- the way of a page (How it works, PI-HS-029) ---------- */
+/* What a page of this site goes past before it is online, in order: the page's
+   own line, upright and small, inside the column; a filled point for each stop,
+   a larger one where it is online. A stop's name in bold (a program check in the
+   mono), who it is quiet beside it, its question under it. The four judges are
+   four points close together, under the words that say they are one group. No
+   red: nothing on it was sent back; the words say that each stop can. */
+.path,.path ol{list-style:none;margin:0;padding:0}
+.path{--path-x:calc(var(--dot)/2);--path-in:var(--s5);position:relative;margin:var(--s4) 0 var(--s5)}
+.path > li{position:relative;padding-left:var(--path-in)}
+.path > li + li{margin-top:var(--s4)}
+.path ol{margin:var(--s1) 0 var(--s2)}
+.path li p{margin:0}
+.path .stop{font-weight:700}
+.path .stop code{font-size:0.9em;font-weight:400} /* the mono has one weight; no false bold */
+.path .who{color:var(--quiet)}
+/* the line from the first point to the last, the points' centres on the first line's middle,
+   their left edge on the text's left edge */
+.path::before{content:"";position:absolute;left:calc(var(--path-x) - var(--line-w)/2);
+  top:calc(var(--lh-text) * 0.5em);bottom:calc(var(--lh-text) * 0.5em);width:var(--line-w);background:var(--ink)}
+.path li:not(.judges)::before{content:"";position:absolute;width:var(--dot);height:var(--dot);border-radius:50%;
+  background:var(--ink);top:calc(var(--lh-text) * 0.5em - var(--dot)/2);left:calc(var(--path-x) - var(--dot)/2)}
+.path ol li{position:relative}
+.path ol li:not(.judges)::before{left:calc(var(--path-x) - var(--path-in) - var(--dot)/2)}
+.path .end::before{--dot:17px}
+
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
 figure svg{display:block;width:100%;max-width:460px;height:auto}
@@ -429,13 +462,16 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   /* every way, on the phone: three columns would cut the file names inside a word,
      so each row is what one wants across the column, and under it what one writes
      beside where; the head says the same in the same places */
-  .ways table{display:block}
-  .ways :is(thead,tbody){display:block}
-  .ways tr{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3);
+  /* the examples of How it works are set the same way: the work across, under it
+     what a program checks beside what the judges decide */
+  :is(.ways,.examples) table{display:block}
+  :is(.ways,.examples) :is(thead,tbody){display:block}
+  :is(.ways,.examples) tr{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3);
     border-bottom:1px solid var(--edge);padding:var(--s2) 0}
-  .ways thead tr{border-bottom:2px solid var(--ink)}
-  .ways :is(th,td),.ways :is(th,td):nth-child(n){width:auto;border:0;padding:0}
-  .ways :is(th,td):nth-child(1){grid-column:1/-1}
-  .ways td:nth-child(1){font-weight:700}
+  :is(.ways,.examples) thead tr{border-bottom:2px solid var(--ink)}
+  :is(.ways,.examples) :is(th,td),:is(.ways,.examples) :is(th,td):nth-child(n){width:auto;border:0;padding:0}
+  :is(.ways,.examples) :is(th,td):nth-child(1){grid-column:1/-1}
+  :is(.ways,.examples) td:nth-child(1){font-weight:700}
+  .path{--path-in:var(--s4)}
   .ways tr:last-child{border-top:2px solid var(--ink)}
 }

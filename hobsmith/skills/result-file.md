@@ -28,3 +28,4 @@ Always, as the last step.
 - (PI-HS-020) When a blocking finding quotes a sentence by line number, grep both the source and the built page for it first: the provisional commit may already carry the fix the reviewer asks for, and the right answer is to show that it is gone, not to rewrite.
 - (PI-HS-018) When a finding is about a fact's claim, check whether any page still uses that fact; if not, still narrow the fact to its quote, since the next writer may reach for it.
 - (PI-HS-019) When a finding says the page claims a timing the script does not keep, list every added delay in the script (here SAME and DRAW) and make the page name each kind, not only the most common one.
+- (PI-HS-029) When a finding quotes a sentence about a coming release, grep both the source and a fresh Zola build for its key words (here text.md, complete kind) and check facts.toml for the facts that carried it; the provisional commit may already have cut both.

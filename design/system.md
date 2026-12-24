@@ -177,6 +177,22 @@ words.
   italic, quiet, and what each gave under it. The section that a condition leaves out is a dashed
   outline in the quiet; on the second visit it is kept and drawn solid in red, as is the digest
   that says why: red only for what the send-back changed.
+- **The way of a page** (on How it works, "When the work is not code", `.path`, PI-HS-029): what
+  a page of this site goes past before it is online, in order, so it is drawn as a way and not as
+  a table: an ordered list on a small upright line inside the column, the points' left edge on
+  the text's left edge, a filled point (the line's dot) for each stop and a larger one at
+  "online". The stop's name in bold — a program check in the mono, at its one weight — who it is
+  quiet beside it, its question under it; the text stands 40 pixels in (24 on the phone). The four
+  judges are four points close together under the quiet words that make them one group, and the
+  sentence they share follows them. No red: nothing on it was sent back; the words say each stop
+  can. Plain HTML, so a screen reader hears a list of four, one of them a list of four.
+- **Examples, not cases** (`.examples`, the table after the way): what one could set up is a
+  comparison, so a table, and the sentence above it says that none of it was run. The case is a
+  way and the examples are a table, so the form tells them apart too. Columns 26 %, 40 %, the
+  rest; on the phone each row restacks as `.ways` does: the work across in bold, what a program
+  checks beside what the judges decide.
+- The start page says it once, high up: one plain sentence under the name line, before "Read the
+  run", with its link to the section — no box, no second idea on the first screen.
 - **A case sent back** (on Sent back): each case is an h2 that says in plain words what was
   wrong, with its station; what stood there in a paragraph; the reviewer's log line as a
   `.logline.back`, so the margin's red loop stands at every case; the finding as a `blockquote`,

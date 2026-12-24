@@ -157,6 +157,59 @@ On the second work item of the demonstration, the first result's tests would hav
 Every step is saved, with its result, its review findings and its counts; `hobsmith history <item>` shows an item's runs: the nodes walked, the attempts, the checks and the reviews. The `hobsmith/` folder is protected: an agent cannot change it, so an agent cannot change its own rules, checks or skills.
 {% </fact> %}
 
+## When the work is not code
+
+{% <fact id="F-299 F-300"> %}
+Nothing in Hobsmith is made for code alone: a kind of work says which files may change, who does it and what is looked at. A check is any command, so it can count the sections of a report or compare a translation with a glossary. What no program can decide is judged by an agent or a person.
+{% </fact> %}
+
+{% <fact id="F-295 F-303"> %}
+The pages of this site are the real case. No page of this site is code in the usual sense, and Hobsmith makes them: the site's `kinds.toml` has kinds for a strategy, a design, a page and the texts for the press, and none for code. Before a page goes online, it goes past two programs and four judges:
+{% </fact> %}
+
+{% <fact id="F-296 F-297 F-298"> %}
+<ol class="path" aria-label="The way of a page of this site, before it goes online">
+<li><span class="stop"><code>pages</code></span> <span class="who">a program</span>
+<p>Does each claim name its fact, and is the fact quoted word for word from a source? Do the links lead somewhere? Does nothing load from elsewhere?</p></li>
+<li><span class="stop"><code>look</code></span> <span class="who">a program with a model that sees</span>
+<p>Is a text cut off, does something overlap, on a computer and a phone, light and dark?</p></li>
+<li class="judges"><span class="who">four judges, one after the other</span>
+<ol>
+<li><span class="stop">art director</span></li>
+<li><span class="stop">fact checker</span></li>
+<li><span class="stop">newcomer</span> <span class="who">reads the page for the first time</span></li>
+<li><span class="stop">chief editor</span></li>
+</ol>
+<p>Each has a question of its own. Each can send it back.</p></li>
+<li class="end"><span class="stop">online</span></li>
+</ol>
+{% </fact> %}
+
+[See what the judges sent back](@/sent-back.md) while this site was made, in their own words.
+
+{% <fact id="F-301"> %}
+A kind may also do without any command check: then its judges decide alone, and they always see the whole result.
+{% </fact> %}
+
+### Work it can be set up for
+
+{% <fact id="F-305 F-304"> %}
+These are examples of how a kind could be set up, not cases that we ran.
+
+<div class="examples">
+
+| Work | A program can check | Judges decide |
+|---|---|---|
+| Requirements and models | is it valid, is everything linked | is it right, does it contradict itself |
+| A translation | are all sections there, do the terms follow the glossary | tone and meaning |
+| A report | do the sums add up, are the parts there that have to be | argument, what is missing |
+| Answers to mail | nothing | an agent proposes, a person allows it |
+
+</div>
+
+An answer to a mail is no file, so it is set up as a task and not as a kind.
+{% </fact> %}
+
 ## The memory and the process
 
 {% <fact id="F-133 F-050"> %}
