@@ -361,7 +361,7 @@ on = { pass = "facts", fail = "writer" }
 
 [kind.press.workflow.node.facts]
 role = "fact-checker"
-profile = "checker"
+profile = "editor"
 template = "templates/fact-check.md"
 changes = false
 on = { pass = "editor", revise = "writer", owner = "hold" }
@@ -369,7 +369,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.press.workflow.node.editor]
 role = "chief-editor"
-profile = "checker"
+profile = "editor"
 template = "templates/edit.md"
 changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
@@ -404,7 +404,7 @@ on = { done = "writer" }
 
 [kind.press.workflow.node.arbiter]
 role = "chief-editor"
-profile = "checker"
+profile = "editor"
 template = "templates/arbiter.md"
 changes = false
 verdicts = ["accept", "split", "change", "drop"]
