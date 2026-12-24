@@ -24,3 +24,4 @@ You write the script of a demonstration.
 - The person who records it needs to ask nothing.
 
 ## Lessons
+- (PI-HS-042) Keep shell commands out of the Markdown shot table (a pipe in a cell is read as a column break and garbles grep patterns), and put recording sizes in code spans, since pages.py wants a fact for any bare digit in a press/ paragraph.

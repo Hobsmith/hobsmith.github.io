@@ -2305,3 +2305,68 @@ id = "F-388"
 claim = "In the demonstration run, the review of PI-DM-001 ran with the profile llamacpp/qwen4-35b."
 source = "material/demo/drive.log"
 quote = "PI-DM-001: reviewer 1 with reviewer (llamacpp/qwen4-35b)"
+
+# --- Added by PI-HS-042: the script of the demonstration film; the times of
+# PI-DM-001 in the run (material/demo/history-1.txt, material/demo/drive.log) ---
+
+[[fact]]
+id = "F-389"
+claim = "In history-1.txt of the demonstration run, the run of drive.log started at 10:01:23 on 23 December 2026."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 10:01:23  ── run started (code)"
+
+[[fact]]
+id = "F-390"
+claim = "In history-1.txt of the demonstration run, at 10:02:39 the author's result was found incomplete: its evidence for A1 named a test that is neither a file nor an element of the model."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 10:02:39  author       → incomplete A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an el"
+
+[[fact]]
+id = "F-391"
+claim = "In history-1.txt of the demonstration run, at 10:02:51 the next attempt of the author was done, the tests passed and the gate passed."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 10:02:51  author       → done       \n2026-12-23 10:02:51    check model-valid skipped\n2026-12-23 10:02:51    check tests pass\n2026-12-23 10:02:51  gate         → pass"
+
+[[fact]]
+id = "F-392"
+claim = "In history-1.txt of the demonstration run, the review of PI-DM-001 passed at 10:05:46 with one minor finding."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 10:05:46    review pass {\"minor\":1}"
+
+[[fact]]
+id = "F-393"
+claim = "In history-1.txt of the demonstration run, at 10:05:47 the result of PI-DM-001 had passed every gate check and the review and was merged by the workflow."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 10:05:47  ── passed every gate check passed, and the review passed; merged by the workflow"
+
+[[fact]]
+id = "F-394"
+claim = "In the demonstration run, the review sent the first result of PI-DM-002 back, in round 1."
+source = "material/demo/drive.log"
+quote = "PI-DM-002: the review sent the result back (round 1)"
+
+[[fact]]
+id = "F-395"
+claim = "The work item PI-DM-001 of the demonstration has three acceptance criteria: the output, a missing file, and unit tests for three cases."
+source = "material/demo/PI-DM-001.md"
+quote = """
+acceptance:
+  - id: A1
+    text: "`python3 src/count.py FILE` prints lines, words and characters, separated by one space"
+  - id: A2
+    text: "A file that does not exist gives a message on standard error and exit code 1"
+  - id: A3
+    text: "Unit tests cover an empty file, a file without a last newline, and non-ASCII text"
+"""
+
+[[fact]]
+id = "F-396"
+claim = "The finding that PI-DM-002 was made of: two error branches, the usage branch and the invalid-UTF-8 branch, had no test coverage."
+source = "material/demo/PI-DM-002.md"
+quote = "Two error branches the author added beyond the item's scope have no test coverage: the usage branch (wrong number of arguments) and the invalid-UTF-8 branch (UnicodeDecodeError)."
+
+[[fact]]
+id = "F-397"
+claim = "The requirement of the demonstration, REQ-DM-001: the tool shall count the lines, words and characters of a text file."
+source = "material/demo/REQ-DM-001.md"
+quote = "name: \"The tool shall count the lines, words and characters of a text file\""
