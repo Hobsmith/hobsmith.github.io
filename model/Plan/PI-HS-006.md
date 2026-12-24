@@ -34,8 +34,10 @@ metadata:
 name: Getting started
 parent: PI-HS-001
 status: todo
-claimedBy: hobsmith
-claimedAt: 2026-12-24T03:16:47Z
+questions:
+  - id: Q1
+    text: "PI-HS-006 needs the owner: Traceback (most recent call last):\n  File \"/home/sjames/.local/state/hobsmith/hobsmith-site/work/PI-HS-006/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: done → gate: pass → look: fail)"
+    status: open
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.
