@@ -35,3 +35,4 @@ quote = "Words that stand in that file exactly so."
 - (PI-HS-025) When you take a number out of a page, also look for older unused facts with the same number (here F-184 beside F-186) and remove them too, so that the next writer cannot use them.
 - (PI-HS-022) When a fact is marked retired 'only while strategy/ names it', remove the entry and note its number in the header comment in the same change that removes the last mention from strategy/.
 - (PI-HS-022) When a merge reports a fact 'there twice', renumber your own new facts to the next free ids and update their uses in strategy/ and site/, leaving the already-merged work's ids alone.
+- (PI-HS-039) When a sentence covers two programs ('both programs ... under licence X'), check that each fact cited covers both. If a fact only names one, narrow the sentence to that one.

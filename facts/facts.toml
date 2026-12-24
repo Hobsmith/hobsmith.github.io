@@ -2238,3 +2238,29 @@ id = "F-378"
 claim = "We recommend a computer that holds nothing else of value as the place for agents, because agents run commands."
 source = "material/brief.md"
 quote = "We recommend one: agents run commands, and a computer that holds nothing else of value is a good place for that."
+
+# --- Hacker News (PI-HS-039) ---
+
+[[fact]]
+id = "F-379"
+claim = "For Hacker News the office makes a sheet of facts and likely questions and no text to post, as its rules forbid generated text and the owner writes that post alone."
+source = "material/brief.md"
+quote = "for Hacker News a sheet of facts and likely questions and no text to post, as its rules forbid generated text and the owner writes that post alone"
+
+[[fact]]
+id = "F-380"
+claim = "This office's skill for launch posts quotes the guidelines of Hacker News: no generated or AI-edited text; HN is for conversation between humans."
+source = "hobsmith/skills/launch-posts.md"
+quote = "Its guidelines say: \"Don't post generated text or AI-edited text. HN is for conversation between humans.\""
+
+[[fact]]
+id = "F-381"
+claim = "This office's skill for launch posts lists what the rules of Hacker News ask: something people can try, one's own work, being there to talk, no asking for votes, a title that starts with Show HN and has no praise in it."
+source = "hobsmith/skills/launch-posts.md"
+quote = "what the rules ask (something that people can try, one's own work, being there to talk, no asking for votes, a title that starts with \"Show HN\" and has no praise in it)"
+
+[[fact]]
+id = "F-382"
+claim = "No promise of a release and no date."
+source = "material/brief.md"
+quote = "No promise of a release and no date."
