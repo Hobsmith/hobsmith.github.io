@@ -3,11 +3,9 @@ requires = { syscribe = ">=0.66.0", python3 = ">=3.11", google-chrome = ">=100",
 
 [component.model]
 paths = ["model/**"]
-rigour = "standard"
 
 [component.words]
 paths = ["site/**", "design/**", "press/**", "strategy/**", "facts/**"]
-rigour = "standard"
 
 [check.model-valid]
 sort = "command"
@@ -40,5 +38,3 @@ run = "test ! -f hobsmith/rules/known-mistakes.sh || sh hobsmith/rules/known-mis
 environment = "host"
 agent_may_run = true
 
-[rigour.standard]
-checks = ["model-valid", "pages"]
