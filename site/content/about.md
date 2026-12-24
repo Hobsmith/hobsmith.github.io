@@ -29,8 +29,8 @@ This site is made with Hobsmith, by roles in a workflow. A writer writes the wor
 After that, sessions that did not write judge the page: an art director, a fact-checker, a newcomer and the chief editor. Each can send it back, and none of them changes it.
 {% </fact> %}
 
-{% <fact id="F-061 F-094"> %}
-A person wrote [the brief](https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/brief.md), which says what the site is for and how it should be, and decides what is published. Nothing goes out from the workflow by itself.
+{% <fact id="F-061 F-375 F-094"> %}
+A person said what the site is for and how it should be, and an agent wrote it down as [the brief](https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/brief.md). Nothing goes online from the workflow by itself: each publication waits until the owner allows it, or an agent does so on their behalf.
 {% </fact> %}
 
 ## You can read every part of it

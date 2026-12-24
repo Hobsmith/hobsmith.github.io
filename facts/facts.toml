@@ -2214,3 +2214,9 @@ id = "F-372"
 claim = "Your checks run as you unless the environment has confined = true (Linux 6.7 or newer); then they have their workspace and what you name, and none of your other files, keys or network."
 source = "material/state.md"
 quote = "Your checks run as you, unless the environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network."
+
+[[fact]]
+id = "F-375"
+claim = "The brief was written down by an agent, from what the owner said."
+source = "material/state.md"
+quote = "The brief was written down by that agent too, from what the owner said."
