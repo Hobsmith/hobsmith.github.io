@@ -34,3 +34,4 @@ what the rules ask (something that people can try, one's own work, being there t
 - At the top stand: where it goes, what the owner checks first, what they fill in.
 
 ## Lessons
+- (PI-HS-040) When a text has to name a licence for more than one repository, check material/ for each one; only Hobsmith's (Apache License 2.0, F-123) is there, so name that one and ask the owner about the rest.

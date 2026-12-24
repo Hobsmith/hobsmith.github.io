@@ -2264,3 +2264,29 @@ id = "F-382"
 claim = "No promise of a release and no date."
 source = "material/brief.md"
 quote = "No promise of a release and no date."
+
+# --- The announcement and the start page of the organisation (PI-HS-040) ---
+
+[[fact]]
+id = "F-383"
+claim = "The first readers wanted are people who have a model running on their own machine and now want to give it real work."
+source = "material/brief.md"
+quote = "People who have a model running on their own machine** and now want to give it real work."
+
+[[fact]]
+id = "F-384"
+claim = "The second readers wanted are developers who use a coding agent every day and are tired of watching over it."
+source = "material/brief.md"
+quote = "Developers who use a coding agent every day and are tired of watching over it."
+
+[[fact]]
+id = "F-385"
+claim = "The third readers wanted are engineers in fields where one has to show why the code is as it is: which requirement, which decision, which test."
+source = "material/brief.md"
+quote = "Engineers in fields where one has to show why the code is as it is: which requirement, which decision, which test."
+
+[[fact]]
+id = "F-386"
+claim = "The owner has a computer that stands in the house for AI work alone."
+source = "material/brief.md"
+quote = "The hob of the tale lives in the house in just this way. The owner has such a computer."
