@@ -34,3 +34,4 @@ Always, as the last step.
 - (PI-HS-008) (PI-HS-008) Before mending a sent-back comparison with another tool, grep the source and a fresh build for the quoted phrase: the provisional commit may already hold the reviewer's exact wording.
 - (PI-HS-008) When a sandbox finding asks to say what runs unconfined by default, grep the source for the agent names from material/state.md (OpenCode, Pi, Antigravity, Muse Code) and check that the facts carrying them have source material/state.md: the provisional commit may already state it.
 - (PI-HS-034) When the owner sends a result back only because the other judges have not seen it yet, edit nothing: re-run pages.py and validate, and write the result.
+- (PI-HS-009) Evidence entries must be a file path or a model element id; fact ids like F-080 are neither, so cite facts/facts.toml (and the page) and name the fact ids in the note.

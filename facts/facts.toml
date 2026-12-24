@@ -2178,3 +2178,33 @@ id = "F-361"
 claim = "hobsmith init says so when it sets up an agent that runs without a sandbox."
 source = "material/state.md"
 quote = "`init` says so when it sets one up."
+
+[[fact]]
+id = "F-362"
+claim = "A bigger change starts with an issue; decisions are recorded in model/Decisions, and a change that goes against one needs a new decision."
+source = "material/contributing.md"
+quote = "Open an issue first. Decisions are recorded in `model/Decisions`, and a change that goes\n  against one needs a new decision."
+
+[[fact]]
+id = "F-363"
+claim = "Code that is sent must pass cargo test and cargo clippy --all-targets -- -D warnings."
+source = "material/contributing.md"
+quote = "`cargo test` and `cargo clippy --all-targets -- -D warnings` must pass."
+
+[[fact]]
+id = "F-364"
+claim = "The tests need git and syscribe on the PATH and use no model or network; a change comes with a test for it."
+source = "material/contributing.md"
+quote = "The tests need `git` and `syscribe`\n  on the PATH and use no model or network. Write a test for what you change."
+
+[[fact]]
+id = "F-365"
+claim = "Written with an AI is fine, as Hobsmith is too; you answer for what you send."
+source = "material/contributing.md"
+quote = "Fine; Hobsmith is too. You answer for what you send."
+
+[[fact]]
+id = "F-366"
+claim = "Contributions are under the Apache License 2.0."
+source = "material/contributing.md"
+quote = "Contributions are under the Apache License 2.0, like the rest."
