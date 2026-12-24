@@ -19,6 +19,8 @@ acceptance:
   text: "The first button on the start page leads to Getting started; Read the run is the second, and How it works stays within reach"
 - id: A4
   text: "Nothing else is changed on either page"
+claimedBy: hobsmith
+claimedAt: 2026-12-24T09:02:04Z
 ---
 
 **The run.** "Two starts failed before the run began" is the longest listing on the page and stands before the first thing that Hobsmith did well. It tells of a sandbox that `hobsmith init` does not set any more since 0.3.0 and of a setting that the person who made the test had hidden. That is no part of the run, and the brief says: no weaknesses told of our own accord. To hide it would be wrong as well; so one sentence, where the whole log is linked. This takes the place of the fourth criterion of PI-HS-007, which was written before the brief said so.
