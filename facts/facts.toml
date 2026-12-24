@@ -2046,3 +2046,87 @@ id = "F-337"
 claim = "On Ubuntu, the sandbox (bwrap) needs an AppArmor profile that grants it userns; hobsmith check tells you."
 source = "material/readme.md"
 quote = "On Ubuntu, the sandbox (`bwrap`) needs an AppArmor profile that grants it `userns`; `hobsmith check` tells you."
+
+[[fact]]
+id = "F-338"
+claim = "In the demonstration, the first start stopped at once: OpenCode runs only inside bubblewrap, and bubblewrap did not work on that machine."
+source = "material/demo/history-1.txt"
+quote = "error OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine"
+
+[[fact]]
+id = "F-339"
+claim = "In the history of the demonstration's repository, the owner made a commit named \"No sandbox\" before the run."
+source = "material/demo/git-log.txt"
+quote = "b73f18e the owner: No sandbox"
+
+[[fact]]
+id = "F-340"
+claim = "In the second failed start of the demonstration, four attempts of the author broke off, and the workflow judged that the agent or its service had failed, not the item."
+source = "material/demo/history-1.txt"
+quote = "2026-12-23 09:59:50  author       limit of 4 visit(s) → failing\n2026-12-23 09:59:50    check failure-rules go_on\n2026-12-23 09:59:50  failing      → go_on      every attempt broke off without a result: the agent or its service failed, not the item"
+
+[[fact]]
+id = "F-341"
+claim = "The run shown in the drive log of the demonstration begins at 10:01:23."
+source = "material/README.md"
+quote = "The run in `drive.log` begins at 10:01:23."
+
+[[fact]]
+id = "F-342"
+claim = "The review of the first work item of the demonstration passed it with one finding."
+source = "material/demo/drive.log"
+quote = "PI-DM-001: reviewer verdict `pass` with 1 finding(s)"
+
+[[fact]]
+id = "F-343"
+claim = "The review of the first work item ran the tests itself, and all nine passed."
+source = "material/demo/results.txt"
+quote = "All 9 tests pass (ran unittest discover myself)."
+
+[[fact]]
+id = "F-344"
+claim = "The review of the first work item broke copies of the code on purpose, and the tests caught every change to the core behaviour."
+source = "material/demo/results.txt"
+quote = "The test suite can fail: I mutation-tested a scratch copy and every mutation of core behaviour was caught"
+
+[[fact]]
+id = "F-345"
+claim = "The review of the first result of PI-DM-002 deleted the usage branch on a copy, and test_no_argument stayed green."
+source = "material/demo/results.txt"
+quote = "deleting the usage branch (src/count.py:26-28) leaves test_no_argument green (IndexError traceback)"
+
+[[fact]]
+id = "F-346"
+claim = "In the demonstration, PI-DM-001 passed and was merged by the workflow, and its open findings went into PI-DM-002."
+source = "material/demo/drive.log"
+quote = "PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow; its open findings are in PI-DM-002)"
+
+[[fact]]
+id = "F-347"
+claim = "In the demonstration, the second result of PI-DM-002 passed the review with no findings."
+source = "material/demo/drive.log"
+quote = "PI-DM-002: reviewer verdict `pass` with 0 finding(s)"
+
+[[fact]]
+id = "F-348"
+claim = "The screens/ folder holds pictures of `hobsmith web` during the run, among them the technical view of PI-DM-002 while its second review ran."
+source = "material/README.md"
+quote = "the technical view of `PI-DM-002` while its\n  second review ran."
+
+[[fact]]
+id = "F-349"
+claim = "The first result of PI-DM-001 was sent back because its evidence named tests that were neither files nor elements of the model."
+source = "material/demo/drive.log"
+quote = "A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an element of the model"
+
+[[fact]]
+id = "F-350"
+claim = "Attempt 6 of PI-DM-001 went on with the session of its last attempt."
+source = "material/demo/drive.log"
+quote = "PI-DM-001: attempt 6 with author (llamacpp/qwen4-35b)\nPI-DM-001: goes on with the session of its last attempt"
+
+[[fact]]
+id = "F-351"
+claim = "The review of the first result of PI-DM-002 found that it followed the finding's Check literally."
+source = "material/demo/results.txt"
+quote = "The result follows the finding's Check literally"

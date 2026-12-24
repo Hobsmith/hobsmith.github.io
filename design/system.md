@@ -124,6 +124,17 @@ words.
   outlined, because it acts on the page, and the one solid block under the headline stays the way to
   the run. It copies the commands while they are still folded, then says "Copied", and a status
   line tells a reader who hears the page.
+- **Output and files copied as they are** (a history, a log, a finding, a model file, code): a
+  `pre` whose fence names its kind, and the kind sets how a long line goes on — it wraps in the
+  column, its continuation set in so one sees where each real line begins: a history (`log`) past
+  its 21 characters of time stamp, a run's log (`run`) past the item's name, `yaml` deeper than
+  its own indents (8 ch), words (`text`) by 2 ch. Code (`python`) never wraps: a wrapped comment
+  reads as a line of code. On a computer it takes the room it needs to the right of the column,
+  as a command does. On the phone, output and words still wrap (the history by 2 ch); code and
+  model files keep their shape and scroll sideways.
+- **Screenshots**: real ones only, cropped to what they show (the room of the window around an app
+  goes), as wide as the column; one whose words are too small there is a plain link to its own
+  file, so a touch opens it whole. A `<picture>` gives the dark copy where there is one.
 - **Tables**: to compare, never as a list of cards; rules only under the head and between rows;
   numbers align. A **checklist** (`<div class="checklist">` around a table of what you need,
   the command that checks it and what you see) stays a table on a computer; on a phone, where

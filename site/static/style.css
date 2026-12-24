@@ -193,9 +193,24 @@ pre:has(> code[data-lang="sh"]){white-space:pre;overflow-x:auto}
     max-width:max(100%,min(var(--cmd-w),calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4))))}
   /* inside a note the block stays on the note: it breaks at spaces, an address stays whole */
   .note pre:has(> code[data-lang="sh"]){max-width:100%}
+  /* code keeps its lines: a wrapped comment or docstring reads as two lines of code. It takes
+     the room it needs to the right of the column, like a command, and scrolls past the window's edge */
+  pre:has(> code[data-lang="python"]){white-space:pre;overflow-x:auto;text-indent:0;
+    width:max-content;min-width:100%;
+    max-width:max(100%,calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4)))}
 }
 /* a block inside a note stands on the paper, so it is seen as a block */
 .note pre{background:var(--paper)}
+/* a piece of output or of a file, copied as it is, wraps in the column; where a line
+   goes on, its continuation is set in, so one sees where each real line begins. The
+   fence names the kind, and the kind the depth: a history (```log) hangs under its
+   message, past the 21 characters of its time stamp; a run's log (```run) under the
+   message, past the item's name; code and model files (```python, ```yaml) deeper than
+   any of their own indents; words (```text) by two characters. */
+pre:has(> code[data-lang="text"]){text-indent:2ch each-line hanging}
+pre:has(> code[data-lang="log"]){text-indent:21ch each-line hanging}
+pre:has(> code[data-lang="run"]){text-indent:11ch each-line hanging}
+pre:has(> code[data-lang="yaml"]){text-indent:8ch each-line hanging}
 /* one line of a run's log; a run is a sequence in time, so it is shown as lines.
    The text begins 22 pixels in, like the other blocks, with the same space above and below.
    The lines stand close: 1.5 times the size of the type. */
@@ -203,6 +218,8 @@ pre:has(> code[data-lang="sh"]){white-space:pre;overflow-x:auto}
   font-variant-numeric:tabular-nums;background:var(--surface);
   padding:var(--s2) var(--pad-block);border-radius:3px}
 .logline code{font-size:inherit}
+/* a log line may hold one long name; it breaks rather than widen the page */
+.logline code{overflow-wrap:anywhere}
 .logline+.logline{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
 .logline:has(+ .logline){border-bottom-left-radius:0;border-bottom-right-radius:0}
 /* a whole paragraph's distance to the text that follows the log */
@@ -275,6 +292,10 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
+/* a screenshot is as wide as the column, never wider */
+figure img{display:block;max-width:100%;height:auto}
+/* a screenshot whose words are too small in the column opens whole when touched: a plain link to the file */
+.shot-link{display:block}
 figure svg{display:block;width:100%;max-width:460px;height:auto}
 figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2);text-wrap:pretty}
 figcaption code{white-space:nowrap}
@@ -481,6 +502,10 @@ ol.steps>li>pre,ol.steps>li>.logline{margin-bottom:var(--s3)}
      instead of split mid-word; the log's own lines still wrap (they are not
      copied as commands) */
   pre{white-space:pre;overflow-x:auto}
+  /* output and words are read, not copied: they wrap on the phone too, the
+     history hanging by two characters, as its time stamp would leave no room */
+  pre:has(> code:is([data-lang="text"],[data-lang="log"],[data-lang="run"])){white-space:pre-wrap;overflow-x:visible}
+  pre:has(> code[data-lang="log"]){text-indent:2ch each-line hanging}
   /* a block of `text` is words to paste into an agent, not a command:
      it wraps between words like the sentence it is */
   pre:has(> code[data-lang="text"]){white-space:pre-wrap;overflow-wrap:normal}
