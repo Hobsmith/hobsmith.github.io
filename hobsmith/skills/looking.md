@@ -26,3 +26,4 @@ Keep `.hobsmith/shots/` out of the site; it is not part of the result.
 
 ## Lessons
 - (PI-HS-003) shoot.py's phone pictures are a 390 px iframe inside a 520 px window, so image pixels equal CSS pixels and the tone change at x=390 is the iframe's edge, not a fault of the page.
+- (PI-HS-023) To try a navigation with entries that do not exist yet, add throwaway pages under site/content/ with the planned extra.nav and weight, shoot the first, a middle and the last as the present page, then delete them before finishing.

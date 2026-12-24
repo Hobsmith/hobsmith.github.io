@@ -1,7 +1,7 @@
 +++
 title = "How it works"
 description = "What becomes of a work item: the workflow you can read and change, the checks and the review, the bounded loops, and the record."
-weight = 2
+weight = 20
 [extra]
 nav = "How it works"
 +++
