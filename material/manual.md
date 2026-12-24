@@ -1,4 +1,4 @@
-# Hobsmith manual (version 0.2.2)
+# Hobsmith manual (version 0.3.0)
 
 
 
@@ -66,7 +66,7 @@ the graph leads to the node `person`.
   model/                    the Syscribe model (path set in project.toml)
   hobsmith/
     project.toml            product name, model path, id prefix, references, drive and owner settings
-    components.toml         environments, components, checks, rigour levels
+    components.toml         environments, components, checks
     kinds.toml              task kinds, their workflows, roles that may be asked
     profiles.toml           containment, ecosystems, agent profiles
     templates/*.md          briefs
@@ -143,6 +143,18 @@ outage_wait = "12h"         # how long to wait for a dead model server or a rate
 reserved = []               # "plan.approve" and/or "adr.accept"
 ```
 
+- `[drive] workspace`: where the work is done. Hobsmith never works in your checkout.
+
+  | | `"clone"`, the default | `"worktree"` | `"tree"` |
+  |---|---|---|---|
+  | Where | a clone for each item and each judge | a git worktree for each | one folder for all, one after the other |
+  | Items at once | as many as `parallel` allows | the same | one, whatever `parallel` says |
+  | What the last item built | gone | gone | stays, so the next build is short |
+  | An agent without a sandbox can reach | its clone | your repository's `.git` too | the folder |
+  | The checks once more on a clean copy | yes | yes | no |
+
+  Take `tree` when building from the beginning takes long; a check may then pass for a file left from an earlier build. Take `worktree` when the repository is so large that a clone
+  takes long. Else leave it. The workspace of a finished item is removed; one that is stuck keeps its own. Planted faults, trials and the scripts of tasks have a clone of their own in every way.
 - `[review] other_model = true`: no step may judge with a model that an author of the same kind uses, in a variant neither. Hobsmith then runs
   nothing until that holds; without it, `hobsmith check` only warns. Models are compared by their names in `profiles.toml`: two names of one model look
   different to it, and so do two versions of one family.
@@ -164,37 +176,25 @@ Components, environments and checks: what the product is made of and how a resul
 # check: components
 [environment.host]
 requires = { syscribe = ">=0.67.0", cmake = ">=3.20" }   # each one `hobsmith check` runs `<tool> --version` for, and fails when it is missing or older
-setup = ""                  # optional: a command run in the workspace before the checks
 # confined = true           optional: what its checks may touch; see "Checks that run confined"
 
 [component.model]
 paths = ["model/**"]        # the files that belong to it
-rigour = "standard"         # which checks apply (a [rigour.*] table)
-# implements = "Qualified::Name"   optional: an architecture element it implements
-# repo = "..."                     optional: a component that lives in another repository
-# containment = ["local"]          optional: restrict agents that touch it to these containment levels
+# containment = ["local"]          optional: only agents under these containment levels may work on a kind that may change it. It is
+#                                  about changing: any agent can read what is in its workspace
 
-# A check judges a result. `sort` is "command", "agent" or "person".
+# A check judges a result: any command.
 [check.model-valid]
-sort = "command"
 component = "model"
 run = "syscribe -m model validate"   # exit status 0 passes, anything else fails
 environment = "host"
-agent_may_run = true        # the agent's brief lists it, so the agent can run it too
+timeout = "10m"             # optional: how long it may take, an hour if not given; then it is stopped, and has failed
 # reports = { "build/junit.xml" = "junit" }   optional: test reports the command writes, with their format: "junit", or
 #                             "libtest" with the file "-" for what `cargo test` prints
-
-[check.owner-review]
-sort = "person"             # waits for the owner
-
-[check.architecture-review]
-sort = "agent"
-profile = "reviewer"
-template = "templates/review.md"
-
-[rigour.standard]
-checks = ["model-valid"]
 ```
+
+Agents and people judge as steps of the workflow (topic `workflows`), and not as checks. Older files may have `rigour`, `setup`, `implements`, `agent_may_run`, and checks with `sort`, `profile` or `template`:
+they are read and do nothing, and `hobsmith check` says so.
 
 A check named by a node (`all = ["model-valid"]`, `command = "failure-rules"`, `evidence = [...]`)
 must exist here. Command checks run in a scratch clone of the result, so a check cannot change the
@@ -202,7 +202,7 @@ result. Put a check's script under `hobsmith/checks/` and call it from `run`.
 
 ### Checks that run confined
 
-A check runs what an agent wrote: its code, its tests, its build files. Unless you say otherwise it does so as you, outside of the agent's sandbox: it can read your
+A check runs what an agent wrote: its code, its tests, its build files. Without `confined` it does so as you, outside of the agent's sandbox: it can read your
 files, use your keys and reach your network. With `confined = true` the kernel confines every check of an environment (Landlock and seccomp; Linux 6.7 or newer, no
 privilege needed):
 
@@ -242,7 +242,7 @@ budget_time = "2h"                      # time its attempts may take in all (def
 plant_faults = 10                       # for `hobsmith:plant-faults`: faults planted in one result (default 10)
 # complete = ["requirement-without-testcase"]   optional: what every new element needs before the review
 plant_time = "15m"                      # and the time that may take (default 15m)
-# containment = ["local"]               optional: only local-containment profiles may work on this kind
+# containment = ["local"]               optional: only agents under these levels may work on this kind, judge it or be asked about it; else nothing runs
 
 [kind.model-work.workflow]
 start = "author"
@@ -708,7 +708,7 @@ program = "~/.local/bin/claude"
 
 [profile.author]
 ecosystem = "opencode"
-model = "llamacpp/qwen4-35b"      # what the tool names the model: `opencode models`, or `opus`/`sonnet` for Claude Code
+model = "llamacpp/qwen4-35b"      # what the tool names the model: `opencode models`, or `opus`/`sonnet` for Claude Code; "" for the one it is set to itself
 containment = "local"
 context_budget = 120000           # tokens the brief and work may use
 brief_share = 0.1                 # the share of that for the brief (skills may use half of it)
@@ -1664,6 +1664,9 @@ Each is an ordinary command, in any language. None links against Hobsmith.
 | alarm command | a title and a message as its last two arguments; `HOBSMITH_PRODUCT`, `HOBSMITH_EVENT`, `HOBSMITH_ITEM` | nothing |
 | plugin | one JSON request on its input | one JSON answer on its output |
 
+A check may take an hour, or as long as its `timeout` says; a script that decides whether an item starts, or what is missing, ten minutes. Then Hobsmith stops it with
+all that it started, and that is a failure.
+
 Checks and scripts run as you and outside of an agent's sandbox; the checks of an environment can be confined (`confined = true`, topic `files`). A plugin is confined to what its `plugin.toml` names, and does nothing before you have
 enabled it.
 
@@ -1741,7 +1744,9 @@ machine-readable output.
 | `hobsmith scout <goal>` | let the goal's scout look for work now |
 | `hobsmith reconcile` | bring the model up to date: release approved planned items, mark `done` the items whose branch has been merged |
 | `hobsmith status` | is a driver alive, what does it run, what waits on a person. Exit 0 well, 1 stalled, 2 something waits on a person |
+| `hobsmith status --usage` | time, tokens and cost by profile, model and kind of work, and how much went into attempts that did not finish; `--days 7` for the last week |
 | `hobsmith watch` | live view; `--json` a snapshot then every event as JSON lines; `--serve` a read-only HTTP server for a viewer; `--once` the snapshot only; `--item <id>` one item |
+| `hobsmith init` | set a project up, with the agent that is on this machine; `--agent`, `--name`, `--prefix` |
 | `hobsmith skills` | how often each skill and lesson was given, and how often the work made with it was done again |
 | `hobsmith brief <item> [<step>]` | the brief that an agent would get now, and why each skill and section is in it or not. Nothing runs |
 | `hobsmith log <item>` | what an agent did in an item's attempts (tools, text, tokens); `--follow` keeps following |
@@ -1876,7 +1881,7 @@ delegated in `[owner]`.
   `attempt_start`, `attempt_end`, `agent`, `check`, `review`, `waiting`, `alarm`, `outage`, `outage_end`.
 - `walks/<item>.json`: where an unfinished item is, for its next run; `inbox/`: decisions waiting to be applied;
   `control.json`: a pause or a stop.
-- `work/<item>/`: the item's workspace (a clone); `logs/`: each agent's own log; `heartbeat.json`.
+- `work/<item>/`: the item's workspace, removed when it is finished; `logs/`: each agent's own log; `heartbeat.json`.
 
 ## Outages
 
@@ -1954,12 +1959,12 @@ installed (`claude`, `opencode`, `pi`, `agy`, `muse`)? Is a local model server r
 
 ## 3. Write the configuration
 
-1. `hobsmith init --name <Name> --prefix <PFX>`; read what it wrote. `init` leaves every profile's `model` empty
-   and `hobsmith check` FAILs until you set them; its same-model warnings name an empty model until then.
+1. `hobsmith init --name <Name> --prefix <PFX>`; read what it wrote. It sets both profiles to the first agent it finds (`--agent` names another), with an empty
+   `model`: the agent then takes the model that it is set to itself. That works as it is. Go on with what the person wants otherwise.
 2. `profiles.toml`: one ecosystem per tool, with `adapter` `claude-code`, `opencode`, `pi`, `antigravity`, `muse` or `copilot`; one containment
    per trust level (`local` for a local model server with `network = ["127.0.0.1:<port>"]`, `vendor` for
    a hosted service); one profile per role of agent you will need (at least an author and a **different**
-   reviewer). Set `model` to a name the tool accepts (`opencode models`, `pi --list-models`, `agy models`, `claude --help`). Set
+   reviewer). Leave `model` empty for the tool's own, or set it to a name the tool accepts (`opencode models`, `pi --list-models`, `agy models`, `claude --help`). Set
    `attempt_time` and `silence` generously for a slow local model; a small model needs more.
    To use a tool `init` did not set up (for example Claude Code for the reviewer), add its `[ecosystem.*]`
    (`adapter = "claude-code"`, `signin = "claude-subscription"`; the sign-in name is only a label) and a
@@ -1967,7 +1972,7 @@ installed (`claude`, `opencode`, `pi`, `agy`, `muse`)? Is a local model server r
    point the profile at them. Hobsmith does not verify that a model name exists.
 3. `components.toml`: the environments (tools and versions in `requires`; `hobsmith check` runs
    `<tool> --version` for each and fails if it is missing or older), the components (paths), the command
-   checks (`run`), the rigour levels. Test each `run` command by hand first, on the product as it is
+   checks (`run`). Test each `run` command by hand first, on the product as it is
    **now**: it must exit 0 on good code and non-zero on bad, and a gate must pass on the starting state.
    A test runner that exits non-zero when it finds no tests (`pytest` exits 5) fails every first item:
    make sure a test exists, or make the command tolerate none. A tool the command needs that is not a
@@ -2040,7 +2045,7 @@ Plan and drive AI agents against a product's Syscribe model
 Usage: hobsmith [OPTIONS] <COMMAND>
 
 Commands:
-  init       Create the top-level repository layout here. Never overwrites a file
+  init       Set a project up here, with the coding agent that is on this machine. Never overwrites a file
   guide      Print the manual an LLM or a person can learn the tool from (ADR-SMT-032): the topics, one topic, or `all`; or write it as files with `--out`. Needs no product
   check      Check the layout, the configuration and the external tools
   graph      Print the workflow graph of a kind (ADR-SMT-028): its own, or the default built from its older settings, as TOML to put under `[kind.<kind>.workflow]`
@@ -2094,22 +2099,25 @@ Options:
 ## `hobsmith init`
 
 ```text
-Create the top-level repository layout here. Never overwrites a file
+Set a project up here, with the coding agent that is on this machine. Never overwrites a file
 
-Usage: hobsmith init [OPTIONS] --name <NAME> --prefix <PREFIX>
+Usage: hobsmith init [OPTIONS]
 
 Options:
       --json
           Report as JSON (versioned shape) instead of text
 
       --name <NAME>
-          Product name
+          The project's name; the folder's, if not given
 
   -C, --dir <DIR>
           Work in this folder instead of the current one
 
       --prefix <PREFIX>
-          Id prefix for model elements, such as EX
+          What the ids of model elements begin with, such as EX; made from the name, if not given
+
+      --agent <AGENT>
+          The coding agent: claude, opencode, copilot, pi, antigravity or muse. The first that is here, if not given
 
   -h, --help
           Print help
@@ -2635,6 +2643,12 @@ Options:
       --content
           Show instead, per workflow node and variant, how many visits led to each verdict (ADR-SMT-029)
 
+      --usage
+          Show instead what the attempts used: time, tokens and cost, by profile, model and kind of work
+
+      --days <DAYS>
+          With --usage: only the last so many days
+
   -h, --help
           Print help
 ```
@@ -3025,6 +3039,7 @@ id_prefix = "{{prefix}}"
 # How the one Hobsmith process drives items (ADR-SMT-022). Parallel runs also need `[machine]
 # parallel` in ~/.config/hobsmith/local.toml and `parallel` in each profile; all default to 1.
 [drive]
+# workspace = "clone"             # or "worktree", or "tree": one folder for all, where what was built stays
 parallel = 1
 shared = ["model/**"]
 
@@ -3045,35 +3060,27 @@ reserved = []
 ```toml
 [environment.host]
 requires = { syscribe = ">=0.67.0" }
+# confined = true               # keep the checks away from your other files, your keys and the network: `hobsmith guide files`
 
 [component.model]
 paths = ["model/**"]
-rigour = "standard"
 
 [check.model-valid]
-sort = "command"
 component = "model"
 run = "syscribe -m model validate"
 environment = "host"
-agent_may_run = true
 
 # Decides the clear case of a failing item (ADR-SMT-026): `go_on` when every attempt broke off
 # without a result, which points at the agent or its service rather than the item; otherwise
 # `defer` to the split agent.
 [check.failure-rules]
-sort = "command"
 run = "sh hobsmith/rules/failure-rules.sh"
 environment = "host"
 
 # Scripts against mistakes that reviews found more than once (ADR-SMT-042).
 [check.known-mistakes]
-sort = "command"
 run = "test ! -f hobsmith/rules/known-mistakes.sh || sh hobsmith/rules/known-mistakes.sh"
 environment = "host"
-agent_may_run = true
-
-[rigour.standard]
-checks = ["model-valid"]
 ```
 
 ## `hobsmith/kinds.toml`

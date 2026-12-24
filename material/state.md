@@ -73,3 +73,12 @@ Checked by hand on the day, for those who write about it.
 - `workspace = "clone"`, `"worktree"` or `"tree"`: where the work is done. The workspace of a finished item is removed.
 - A check is stopped after an hour, or after its `timeout`.
 - `hobsmith status --usage` shows time, tokens and cost.
+
+## What was so before and is not so now (checked against the program of 0.4.0)
+
+Where another file here says it differently, this holds.
+
+- **Decisions and plans.** `hobsmith init` writes `reserved = []` under `[owner]` in `hobsmith/project.toml`: from the start, the workflow approves a plan that passed its review, and accepts the decisions of a result that was reviewed and merged. Whoever wants the last word writes `reserved = ["plan.approve", "adr.accept"]`. Approving a requirement and answering a question that is put to a person are never delegated.
+- **Merging by hand.** `hobsmith run <item>` does one item and goes by the workflow, as `hobsmith drive` does; as `init` sets it up, a result that passed is merged into your branch. To merge by hand, let the last step be `hobsmith:hold` in place of `hobsmith:merge`: then the result waits on its branch for `hobsmith accept <item>`.
+- **Checks in a sandbox.** Your checks run as you, unless the environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network.
+- **The page on the run** no longer tells of the two starts that failed; one sentence links to the log.
