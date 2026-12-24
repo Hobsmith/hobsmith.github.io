@@ -1,7 +1,7 @@
 +++
 title = "About"
 description = "The name, how this site was made, and how to take part."
-weight = 5
+weight = 50
 [extra]
 nav = "About"
 +++

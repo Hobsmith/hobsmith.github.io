@@ -88,7 +88,24 @@ words.
 - **Links**: ink with an underline, known by the underline. A link that acts is a button.
 - **Buttons**: a solid ink block, bold, in the flow of the text — never two under a headline.
 - **Navigation**: in `templates/base.html`, once for all pages; entries come from each page's
-  `extra.nav`, so a new page adds itself. The footer carries one short line, on every page: made with
+  `extra.nav`, so a new page adds itself, in the order of `weight`. It is made for eight entries:
+  Getting started, How it works, The graph, Configuration, The run, Sent back, Questions, About
+  (the names the coming pages are meant to take; "The graph" is the owner's), with the weights
+  15, 20, 30, 35, 40, 42, 45, 50. The entries are a
+  list (`ul`) in a `nav` named "The site", so a screen reader says how many there are; the present
+  page is the entry with `aria-current="page"`, in ink and underlined, and every entry shows a
+  ring of ink when the keyboard is on it. No script.
+  On a computer the head reaches from the text's left edge to the window's right edge, so the eight
+  stand in one quiet row, at 17 pixels with 24 between (about 730 pixels at 1280). Where the window
+  is narrower, the row never wraps: it scrolls sideways.
+  On a phone the name stands on its row and the entries on the next, as with four: two rows, never
+  three. The entries are at 16 pixels with 16 between, each 44 pixels high for the thumb, about 640 pixels long, and the row runs from
+  the screen's left edge to its right and fades at both edges, so a cut entry says "more this way".
+  The row begins at its start, or at its end when the present entry reaches more than 46 characters
+  from the start (each gap counts 3) — the template counts this, and `direction: rtl` on the `nav`
+  starts it at the end. So the present entry is always wholly in sight, without a script, and every
+  other one is a swipe away. With other names or a ninth entry, count again: each entry must stand
+  wholly in the first 346 pixels of the row or in its last 366. The footer carries one short line, on every page: made with
   Hobsmith, with a link to the program and one to how the site is made on About. It names no
   model, no maker of one and no graphics card (the owner, 24 December 2026).
 - **Commands and logs**: a command in running text is monospace inline; a command or a piece of

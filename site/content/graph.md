@@ -1,7 +1,7 @@
 +++
 title = "A graph you write, and a program reads"
 description = "An agent starts every session with nothing. Syscribe keeps the project as a graph of files that a program reads: guidelines, path, handoff and trace."
-weight = 3
+weight = 30
 [extra]
 nav = "The graph"
 +++

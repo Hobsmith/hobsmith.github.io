@@ -37,3 +37,4 @@ You lay out a page or set its colours.
 - Point at each edge in the picture. Does it align with something?
 
 ## Lessons
+- (PI-HS-023) Do not rely on scroll-initial-target to bring the present entry of a sideways-scrolling row into sight: in shoot.py's browser it scrolled the first entry off its left padding; a server-side from-end class (direction:rtl on the scroller, ltr on the list) is dependable.
