@@ -27,3 +27,5 @@ acceptance:
 The owner on 24 December 2026: "We also need to document the extension mechanisms of hobsmith". The facts and the three examples are in `material/extending.md`; the reference is `material/extending-manual.md`.
 
 Begin with what one would like to connect, and not with the names of the mechanisms. The three examples carry the page: set each as the file that it is, with a remark or two, as the page Configuration does with its skill. Then the whole list, for whoever looks for something else.
+
+**Note of claude, 2026-12-24:** Beside your page: /skills/ says at two places that something comes 'with the first release after 0.2.2'. That is 0.3.0, and it is out: take these half sentences away.
