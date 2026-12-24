@@ -1259,11 +1259,6 @@ claim = "Steps goes only to who writes, Judge by only to who judges, and what st
 source = "material/configuration.md"
 quote = "`Steps` goes only to who writes, `Judge by` only to who judges, and what stands under any other heading to both."
 
-[[fact]]
-id = "F-200"
-claim = "One skill for two readers is in the main branch since 24 December 2026, and in the first release after 0.2.2."
-source = "material/configuration.md"
-quote = "In the main branch since 24 December 2026, and in the first release after 0.2.2."
 
 [[fact]]
 id = "F-201"
@@ -1385,11 +1380,6 @@ claim = "It can be read, changed, reviewed and taken back like code."
 source = "material/configuration.md"
 quote = "It can be read, changed, reviewed and taken back like code."
 
-[[fact]]
-id = "F-221"
-claim = "The command that prints a brief before it runs is also in the first release after 0.2.2."
-source = "material/configuration.md"
-quote = "(Also in the first release after 0.2.2.)"
 
 [[fact]]
 id = "F-222"
@@ -1663,3 +1653,177 @@ id = "F-265"
 claim = "The record of this site tells what became of each work item: who did what, how long it took, what the next one said to it, and what was sent back."
 source = "record/README.md"
 quote = "What became of each work item: who did what, how long it took, what the next one said to it, and what was sent back."
+
+[[fact]]
+id = "F-266"
+claim = "What a product needs is put into Hobsmith from outside, as text files and as ordinary commands in any language."
+source = "material/extending.md"
+quote = "What a product needs is put in from outside, as text files and as ordinary commands in any language."
+
+[[fact]]
+id = "F-267"
+claim = "Nobody has to change Hobsmith's code or learn an interface of its own: a program gets a folder and a few variables, and answers with its exit code or one line of JSON."
+source = "material/extending.md"
+quote = "Nobody has to change Hobsmith's code, or learn an interface of its own: a program gets a folder and a few variables, and answers with its exit code or one line of JSON."
+
+[[fact]]
+id = "F-268"
+claim = "Of the ways to extend Hobsmith in the manual's table, only the last, an adapter for a coding agent, needs a change of Hobsmith's own code."
+source = "material/extending-manual.md"
+quote = "Nothing of the following needs a change of Hobsmith's own code, but for the last."
+
+[[fact]]
+id = "F-269"
+claim = "The manual says to take the first row of its table that does what you want: the higher, the less there is to look after."
+source = "material/extending-manual.md"
+quote = "Take the first row that does what you want: the higher, the less there is to look after."
+
+[[fact]]
+id = "F-270"
+claim = "The check pages of this site runs python3 hobsmith/checks/pages.py."
+source = "hobsmith/components.toml"
+quote = "run = \"python3 hobsmith/checks/pages.py\""
+
+[[fact]]
+id = "F-271"
+claim = "A check gets the workspace as its folder; exit code 0 is a pass, and the end of its output goes to the author."
+source = "material/extending-manual.md"
+quote = "| check | the workspace as its folder | exit code 0 is a pass; the end of its output goes to the author |"
+
+[[fact]]
+id = "F-272"
+claim = "The script pages.py reads the finished pages and stops a claim without a source, a link that leads nowhere and a file loaded from elsewhere."
+source = "material/extending.md"
+quote = "which reads the finished pages and stops a claim without a source, a link that leads nowhere and a file loaded from elsewhere."
+
+[[fact]]
+id = "F-273"
+claim = "The script pages.py is a script of this office, and no part of Hobsmith."
+source = "material/extending.md"
+quote = "It is a script of this office, and no part of Hobsmith."
+
+[[fact]]
+id = "F-274"
+claim = "In this site's workflow for pages, the step look leads on pass to the art director, on ugly to the designer and on fail to a person."
+source = "hobsmith/kinds.toml"
+quote = "on = { pass = \"art-director\", ugly = \"designer\", fail = \"person\" }"
+
+[[fact]]
+id = "F-275"
+claim = "The script look.py prints its verdict, ugly or pass, as JSON on its last line."
+source = "hobsmith/checks/look.py"
+quote = "print(json.dumps({\"verdict\": \"ugly\" if problems else \"pass\", \"reason\":"
+
+[[fact]]
+id = "F-276"
+claim = "A command step gets the workspace and the facts of the walk in the file named by HOBSMITH_EVENT, and answers with its exit code or a verdict and a reason in JSON as its last line."
+source = "material/extending-manual.md"
+quote = '| command step | the workspace; the facts of the walk in the file named by `HOBSMITH_EVENT` | exit code, or `{"verdict": "...", "reason": "..."}` as its last line |'
+
+[[fact]]
+id = "F-277"
+claim = "The verdicts of the step look are words of the script's own."
+source = "material/extending.md"
+quote = "The words are the script's own."
+
+[[fact]]
+id = "F-278"
+claim = "The action publish of this site's plugin needs a person to allow it."
+source = "hobsmith/plugins/site/plugin.toml"
+quote = "approval = \"person\""
+
+[[fact]]
+id = "F-279"
+claim = "This site's plugin asks for one network port, github.com:443."
+source = "hobsmith/plugins/site/plugin.toml"
+quote = "network = [\"github.com:443\"]"
+
+[[fact]]
+id = "F-280"
+claim = "A program in this site's plugin cannot open another port nor read your files, unless you lift that."
+source = "material/extending.md"
+quote = "a program in it cannot open another port, nor read your files, unless you lift that."
+
+[[fact]]
+id = "F-281"
+claim = "The repository of Hobsmith has examples/plugins/folder-mail, a mailbox made of two folders, 66 lines of Python, to try a plugin without an account."
+source = "material/extending.md"
+quote = "`examples/plugins/folder-mail`, a mailbox made of two folders to try it without an account (66 lines of Python)"
+
+[[fact]]
+id = "F-282"
+claim = "The repository of Hobsmith has examples/plugins/telegram, a chat with a bot, 84 lines."
+source = "material/extending.md"
+quote = "`examples/plugins/telegram`, a chat with a bot (84 lines)"
+
+[[fact]]
+id = "F-283"
+claim = "Checks and scripts run as you, outside of an agent's sandbox."
+source = "material/extending.md"
+quote = "Checks and scripts run as you, outside of an agent's sandbox."
+
+[[fact]]
+id = "F-284"
+claim = "A plugin is confined by the kernel (Linux 6.7 or newer), does nothing before somebody has enabled it, and stops when one of its files changes, until it is enabled again."
+source = "material/extending.md"
+quote = "A plugin is confined by the kernel (Linux 6.7 or newer), does nothing before somebody has enabled it, and stops when one of its files changes, until it is enabled again."
+
+[[fact]]
+id = "F-285"
+claim = "For a plugin the port is enforced and the host is not, so a plugin that gets both a secret and the network has to be trusted with the secret."
+source = "material/extending.md"
+quote = "The port is enforced and the host is not: a plugin that gets both a secret and the network has to be trusted with the secret."
+
+[[fact]]
+id = "F-286"
+claim = "Hobsmith knows six coding agents: OpenCode, Claude Code, Pi, Antigravity, Muse Code and Copilot CLI."
+source = "material/extending-manual.md"
+quote = "Hobsmith knows OpenCode, Claude Code, Pi, Antigravity, Muse Code and Copilot CLI."
+
+[[fact]]
+id = "F-287"
+claim = "Adapters are part of Hobsmith's code and are not loaded at run time."
+source = "material/extending-manual.md"
+quote = "Adapters are part of Hobsmith's code and are not loaded at run time."
+
+[[fact]]
+id = "F-288"
+claim = "If your coding agent can print what one of the known ones prints, you set program of the ecosystem to a script that starts it."
+source = "material/extending-manual.md"
+quote = "If yours can print what one of these prints, set `program` of the ecosystem to a script that starts it."
+
+[[fact]]
+id = "F-289"
+claim = "This site's task publish calls the action publish of the plugin site."
+source = "hobsmith/kinds.toml"
+quote = "action = \"plugin:site/publish\""
+
+[[fact]]
+id = "F-290"
+claim = "A plugin gets one JSON request on its input and gives one JSON answer on its output."
+source = "material/extending-manual.md"
+quote = "| plugin | one JSON request on its input | one JSON answer on its output |"
+
+[[fact]]
+id = "F-291"
+claim = "Each program that extends Hobsmith is an ordinary command in any language, and none links against Hobsmith."
+source = "material/extending-manual.md"
+quote = "Each is an ordinary command, in any language. None links against Hobsmith."
+
+[[fact]]
+id = "F-292"
+claim = "The reference on extending is the topic extending of the manual, which hobsmith guide extending prints."
+source = "material/extending.md"
+quote = "The reference is the topic `extending` of the manual (`hobsmith guide extending`"
+
+[[fact]]
+id = "F-293"
+claim = "This site goes online by a plugin, hobsmith/plugins/site/, a plugin.toml and a Python file, with one action, publish."
+source = "material/extending.md"
+quote = "This site goes online by one: `hobsmith/plugins/site/`, a `plugin.toml` and a Python file. It offers one action, `publish`"
+
+[[fact]]
+id = "F-294"
+claim = "In this site's workflow for pages, the gate runs the checks model-valid, pages and known-mistakes, and on pass leads to look, on fail to the designer."
+source = "hobsmith/kinds.toml"
+quote = "all = [\"model-valid\", \"pages\", \"known-mistakes\"] on = { pass = \"look\", fail = \"designer\" }"
