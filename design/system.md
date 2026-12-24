@@ -125,7 +125,10 @@ words.
   the run. It copies the commands while they are still folded, then says "Copied", and a status
   line tells a reader who hears the page.
 - **Tables**: to compare, never as a list of cards; rules only under the head and between rows;
-  numbers align.
+  numbers align. A **checklist** (`<div class="checklist">` around a table of what you need,
+  the command that checks it and what you see) stays a table on a computer; on a phone, where
+  three columns would run into each other, each row becomes one entry: the thing in bold, then
+  "Check with:" and "You should see:" before their cells, the head kept for a screen reader.
 - **Figures with captions**: a figure explains one thing and says so in its caption; labels sit
   directly on the drawing, no legend, each word exactly over the point it names; no text in a
   figure is smaller than the caption, which is 16 pixels.
@@ -205,8 +208,28 @@ words.
   mat is the step between the dark paper and the light picture. Its `alt` says what the picture
   shows, the caption what to see in it.
 - **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
-- **A step of a procedure**: an ordered list with the step numbers in the monospace face at the
-  left; each step a short instruction.
+- **A step of a procedure**: an ordered list (`ol.steps`) with the step numbers in the monospace
+  face at the left, quiet, at the small size (16 px) and on the baseline of the step's first line;
+  each step a short instruction that begins with its verb. The words of a step stand right of its
+  number (`--step-in`: 64 px, 32 on a phone); the command to copy, or the output one should see,
+  stands under it on the step's own left edge (the words' edge, not the column's), 8 px below the
+  instruction, and every block of the steps has one width, the step's: one step has one left edge
+  and one right edge, and only the number stands out (PI-HS-006). A line longer than the step wraps
+  at a space on a computer, set in by two characters; on the phone it scrolls sideways, since
+  Chrome would break `--prefix` after its hyphens. A command with a long address belongs outside
+  the steps, where it may take the room to the right of the column. What one should see after it
+  follows in the step's words, 16 px under the block; a line of output the program prints is a `.logline`. Between steps 40 px (24 on a phone,
+  where sections also stand 40 px apart and not 64: a procedure is read while one types, and must
+  not be longer than it is). Words the reader pastes into a coding agent are a block of `text`: on
+  the phone it wraps between words like the sentence it is, while a command scrolls sideways.
+  A command, a file or a path in running text is code, also inside a fact's sentence (the `fact`
+  component reads its `text` as inline Markdown). One procedure
+  that headings cut into parts keeps one count: the later lists are `ol.steps.cont` with `start=`,
+  so the reader sees 1 to 7 and not 1, 1, 1. A step only some readers need (a way out of a
+  trouble) is no numbered step: it stands under its own "If ..." heading as text and a command.
+- **Commands to copy are short where they are short**: the block is as wide as its longest line,
+  at least the column, and at most the room described under commands; inside a note it stays on the
+  note (and breaks only at spaces), on the paper colour, so it is seen as a block.
 - **The line itself**: `.page` draws it and its filled end point; `h2::before` draws the stations;
   `.logline.back .loop` draws the loop: one stroke of the line's weight — 3 pixels, the line and
   the loop together, so both carry at the size a whole page is looked at in — in the form the owner

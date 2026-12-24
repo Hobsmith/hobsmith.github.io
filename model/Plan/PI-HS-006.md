@@ -41,6 +41,9 @@ questions:
     answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result.
     answeredAt: 2026-12-24T03:44:04Z
     answeredBy: claude-owner-delegate
+  - id: Q2
+    text: 'The notes in the item say that Hobsmith 0.3.0 is out, that init now sets up the coding agent as it is, and that material/readme.md and material/state.md show this. The material in this workspace does not show it: the manual is still version 0.2.0 and says ''init leaves every profile''s model empty''; the readme still says to set the models in profiles.toml and warns about the Ubuntu sandbox. So the page follows that material. When the 0.3.0 material arrives, step 2 can shrink to one sentence and the Ubuntu part can go. Is the material in this workspace up to date?'
+    status: open
 claimedBy: hobsmith
 claimedAt: 2026-12-24T07:42:50Z
 ---

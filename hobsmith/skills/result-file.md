@@ -29,3 +29,4 @@ Always, as the last step.
 - (PI-HS-018) When a finding is about a fact's claim, check whether any page still uses that fact; if not, still narrow the fact to its quote, since the next writer may reach for it.
 - (PI-HS-019) When a finding says the page claims a timing the script does not keep, list every added delay in the script (here SAME and DRAW) and make the page name each kind, not only the most common one.
 - (PI-HS-029) When a finding quotes a sentence about a coming release, grep both the source and a fresh Zola build for its key words (here text.md, complete kind) and check facts.toml for the facts that carried it; the provisional commit may already have cut both.
+- (PI-HS-006) When a sent-back finding asks for wording that keeps to the material, also take out your own judgements (for example 'the one we recommend') in the same sentence, since the reviewer will hold those to the source too.

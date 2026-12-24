@@ -1894,3 +1894,155 @@ quote = """## Other work it can be set up for (examples, not cases that we ran)
 | A translation | are all sections there, do the terms follow the glossary | tone and meaning |
 | A report | do the sums add up, are the parts there that have to be | argument, what is missing |
 | Answers to mail | nothing | an agent proposes, a person allows it |"""
+
+# --- Added by PI-HS-006: getting started (material/start.md, material/readme.md,
+# material/manual.md, material/contributing.md, material/demo/) ---
+
+[[fact]]
+id = "F-310"
+claim = "In a clean Ubuntu, the README's commands had both programs there in ten seconds."
+source = "material/start.md"
+quote = "in the same clean Ubuntu, the README's commands had both programs there in ten seconds."
+
+[[fact]]
+id = "F-311"
+claim = "Needed before the download are git and curl, and an agent that is set up with a model; no Rust and no compiler."
+source = "material/start.md"
+quote = "Needed before are git and curl, and an agent that is set up with a model; no Rust and no compiler."
+
+[[fact]]
+id = "F-313"
+claim = "If the shell says \"not found\", put ~/.local/bin on your PATH, or log in anew."
+source = "material/readme.md"
+quote = "\"not found\"? Put ~/.local/bin on your PATH, or log in anew"
+
+[[fact]]
+id = "F-314"
+claim = "Built from the source, Syscribe is installed from its git at the tag v0.67.1, and Hobsmith from its git."
+source = "material/readme.md"
+quote = """
+cargo install --locked --git https://github.com/sjames/syscribe --tag v0.67.1 syscribe
+cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
+"""
+
+[[fact]]
+id = "F-317"
+claim = "The sandbox does not work on a standard Ubuntu; the two ways out are an AppArmor profile that grants userns to /usr/bin/bwrap, or sandbox = \"none\", with which the agents can do whatever the person can do on that machine."
+source = "material/start.md"
+quote = "The sandbox does not work on a standard Ubuntu. The two ways out: an AppArmor profile that grants `userns` to /usr/bin/bwrap, or `sandbox = \"none\"`, with which the agents can do whatever the person can do on that machine."
+
+[[fact]]
+id = "F-318"
+claim = "hobsmith drive refuses a repository without a commit, as agents begin from a commit."
+source = "material/start.md"
+quote = "A repository without a commit is refused by `hobsmith drive`: agents begin from a commit."
+
+[[fact]]
+id = "F-319"
+claim = "A work item without a parent needs achieves, a requirement that it serves."
+source = "material/start.md"
+quote = "A work item without a parent needs `achieves`, a requirement that it serves."
+
+[[fact]]
+id = "F-320"
+claim = "At the end hobsmith drive prints that PI-DM-001 passed and was merged by the workflow, and git log shows the merge."
+source = "material/start.md"
+quote = "What one sees at the end: \"PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow)\", and `git log` shows \"Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)\"."
+
+[[fact]]
+id = "F-322"
+claim = "Where the sandbox does not work, the run stops with the error that OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine."
+source = "material/demo/history-1.txt"
+quote = "error OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine"
+
+[[fact]]
+id = "F-323"
+claim = "A new project has the kind model-work, for work on the model itself; for code, you add a kind with your build and your tests (step 3 of hobsmith guide setup)."
+source = "material/readme.md"
+quote = "A new project has the kind `model-work`, for work on the model itself; for code, you add a kind with your build and your tests (`hobsmith guide setup`, step 3)."
+
+[[fact]]
+id = "F-325"
+claim = "The sandbox is set in profiles.toml for a containment: \"bwrap\" (Hobsmith confines the agent), \"ecosystem\" (the tool's own sandbox) or \"none\"."
+source = "material/manual.md"
+quote = "sandbox = \"bwrap\"                 # \"bwrap\" (Hobsmith confines the agent), \"ecosystem\" (the tool's own sandbox), \"none\""
+
+[[fact]]
+id = "F-326"
+claim = "sandbox = \"none\" runs the agent unconfined, and hobsmith check warns about it."
+source = "material/manual.md"
+quote = "`sandbox = \"none\"` runs the agent unconfined; `hobsmith check` warns about it."
+
+[[fact]]
+id = "F-327"
+claim = "The setup procedure tells the agent not to guess but to ask, to make one change at a time, to run hobsmith check after each, and to show the person what it changed."
+source = "material/manual.md"
+quote = "Do not guess what the person has or wants: ask. Make one change at a time, run `hobsmith check` after each, and show the person what you changed."
+
+[[fact]]
+id = "F-329"
+claim = "Found a fault: open an issue with what you did, what you expected and what happened; take private paths and names out of logs first."
+source = "material/contributing.md"
+quote = "Open an issue with what you did, what you expected and what happened. `hobsmith check` and `hobsmith history <item>` usually show the cause. Take private paths and names out of logs before you post them."
+
+[[fact]]
+id = "F-330"
+claim = "hobsmith init --name Demo --prefix DM writes hobsmith/ and model/, and never overwrites a file."
+source = "material/readme.md"
+quote = "hobsmith init --name Demo --prefix DM   # writes hobsmith/ and model/, and never overwrites a file"
+
+[[fact]]
+id = "F-331"
+claim = "Hobsmith needs Syscribe 0.67.0 or newer; no compiler is needed for the downloads."
+source = "material/state.md"
+quote = "Hobsmith needs Syscribe 0.67.0 or newer. No compiler is needed."
+
+[[fact]]
+id = "F-306"
+claim = "Pi has no sandbox of its own and does not run in Hobsmith's yet, so it runs with sandbox = \"none\" and can do whatever you can do on that machine."
+source = "material/manual.md"
+quote = "sandbox = \"none\"                 # Pi has none of its own and does not run in Hobsmith's yet: it can do whatever you can do here"
+
+[[fact]]
+id = "F-307"
+claim = "Antigravity does not run in Hobsmith's sandbox yet, so it runs with sandbox = \"none\" and can do whatever you can do on that machine."
+source = "material/manual.md"
+quote = "sandbox = \"none\"                 # it does not run in Hobsmith's sandbox yet: it can do whatever you can do here"
+
+# --- Added by PI-HS-006 for Hobsmith 0.3.0 (material/readme.md, material/state.md) ---
+
+[[fact]]
+id = "F-332"
+claim = "hobsmith init takes the coding agent that is on your machine: Claude Code, OpenCode, Copilot CLI, Pi, Antigravity or Muse Code, and it works as it is, with the model that the agent itself is set to."
+source = "material/readme.md"
+quote = "`init` takes the coding agent that is on your machine: Claude Code, OpenCode, Copilot CLI, Pi, Antigravity or Muse Code, in this order (`--agent` names another). It works as it is, with the model that the agent itself is set to."
+
+[[fact]]
+id = "F-333"
+claim = "How the agent is confined stands in hobsmith/profiles.toml, and init tells you."
+source = "material/readme.md"
+quote = "How the agent is confined stands in `hobsmith/profiles.toml`, and `init` tells you."
+
+[[fact]]
+id = "F-334"
+claim = "hobsmith check says \"configuration ok\", or what is missing."
+source = "material/readme.md"
+quote = "hobsmith check                          # says \"configuration ok\", or what is missing"
+
+[[fact]]
+id = "F-335"
+claim = "All else that can be set is in hobsmith guide setup, written so that an AI assistant can do it with you."
+source = "material/readme.md"
+quote = "All else that can be set: `hobsmith guide setup`, written so that an AI assistant can do it with you."
+
+[[fact]]
+id = "F-336"
+claim = "In one run on 24 December 2026, with Claude Code and the published program, two work items were done, reviewed and merged in 3 minutes, with nothing filled in."
+source = "material/state.md"
+quote = "Tried on 24 December 2026 with Claude Code and the published program: two work items done, reviewed and merged in 3 minutes, nothing filled in."
+
+[[fact]]
+id = "F-337"
+claim = "On Ubuntu, the sandbox (bwrap) needs an AppArmor profile that grants it userns; hobsmith check tells you."
+source = "material/readme.md"
+quote = "On Ubuntu, the sandbox (`bwrap`) needs an AppArmor profile that grants it `userns`; `hobsmith check` tells you."
