@@ -22,10 +22,10 @@ checks their results and merges them.
 
 | Term | Meaning |
 |---|---|
-| **Product** | the repository Hobsmith serves: code, the Syscribe model and a `hobsmith/` folder of configuration |
+| **Product** | the repository Hobsmith serves: its files (code, texts, whatever is made there), the Syscribe model and a `hobsmith/` folder of configuration |
 | **Work item** | a Syscribe `PlanningItem` that carries the stereotype `Hobsmith::WorkItem` with a `kind` |
 | **Goal** | a work item of kind `goal`: it is planned, not driven. Hobsmith asks an agent to propose the items that achieve it |
-| **Kind** | a type of work (`code`, `model-work`, ...) with the paths it may write, and a workflow |
+| **Kind** | a type of work (`code`, `text`, `model-work`, ...) with the paths it may write, and a workflow |
 | **Workflow** | a graph of nodes the product writes for each kind. Hobsmith walks it and decides nothing itself |
 | **Node** | one step of a workflow: an agent, a command, a group of commands, a built-in action or a person |
 | **Verdict** | the word a node answers with (`pass`, `revise`, `done`, ...). An edge of the graph follows each verdict |
@@ -146,6 +146,9 @@ reserved = []               # "plan.approve" and/or "adr.accept"
 - `[review] other_model = true`: no step may judge with a model that an author of the same kind uses, in a variant neither. Hobsmith then runs
   nothing until that holds; without it, `hobsmith check` only warns. Models are compared by their names in `profiles.toml`: two names of one model look
   different to it, and so do two versions of one family.
+- `[review] every_change_checked = true`: a result that changes files which none of its checks looks at goes back to its author, who takes them back
+  or gives a reason in `left_out`, for the reviewer to judge. Without it these files are named to the reviewer, and in the commit as `Hobsmith-Unchecked`. A check looks at the paths of its
+  component; one without a component looks at everything. Work without any command check, such as a text that agents or people judge, has nothing to report.
 - `[owner] reserved`: with `plan.approve` reserved, a plan whose review passes still waits for the
   owner; with `adr.accept` reserved, ADRs a merged result proposed stay `proposed`. A delegated
   `adr.accept` requires the model's `.syscribe.toml` not to list `ADR = ["accepted"]` under
@@ -162,6 +165,7 @@ Components, environments and checks: what the product is made of and how a resul
 [environment.host]
 requires = { syscribe = ">=0.67.0", cmake = ">=3.20" }   # each one `hobsmith check` runs `<tool> --version` for, and fails when it is missing or older
 setup = ""                  # optional: a command run in the workspace before the checks
+# confined = true           optional: what its checks may touch; see "Checks that run confined"
 
 [component.model]
 paths = ["model/**"]        # the files that belong to it
@@ -195,6 +199,31 @@ checks = ["model-valid"]
 A check named by a node (`all = ["model-valid"]`, `command = "failure-rules"`, `evidence = [...]`)
 must exist here. Command checks run in a scratch clone of the result, so a check cannot change the
 result. Put a check's script under `hobsmith/checks/` and call it from `run`.
+
+### Checks that run confined
+
+A check runs what an agent wrote: its code, its tests, its build files. Unless you say otherwise it does so as you, outside of the agent's sandbox: it can read your
+files, use your keys and reach your network. With `confined = true` the kernel confines every check of an environment (Landlock and seccomp; Linux 6.7 or newer, no
+privilege needed):
+
+```toml
+[environment.build]
+confined = true
+read = ["~/.cargo", "~/.rustup"]    # what the build needs beside the system: to read and to run
+write = []                          # folders it may write to as well, such as the store of a package manager
+ports = []                          # TCP ports it may connect to; without any it has no network
+```
+
+- It has its workspace, where it may build and run; `/usr`, `/etc` and the like; the folders on your `PATH`; and `read`, `write` and `ports`. It has none of
+  your variables but `PATH`, `HOME`, `USER`, the language and the time zone, and a `TMPDIR` of its own. It cannot see the rest of your home, nor Hobsmith's state folder.
+- A link leads nowhere if its target is not allowed: a program in `~/.local/bin` that points to somewhere else needs that place in `read`.
+- `~/.cargo` may hold a key for publishing. Name what is needed below it (`~/.cargo/bin`, `~/.cargo/registry`) if yours does.
+- It cannot listen on a port: tests that start a server do not run confined. It cannot talk to Docker or another program of the machine either.
+- What is not enforced is the host behind a port.
+- Where the machine cannot confine, the check is not run and the item stops with that word; `hobsmith check` says so before.
+
+It holds for the checks of this environment wherever Hobsmith runs them: in a group, on the clean copy, at the merge, as evidence for a review and with planted faults.
+A `run` of a task that names no check, entry scripts and the scripts of gap rules are your own, and run as you.
 
 ## kinds.toml
 
@@ -345,6 +374,60 @@ agent of this kind must know), make sure the checks it names exist, and run `hob
 `[kind.X.review]` (`role`, `profile`, `template`, `checks`, `rounds`, `verdicts`). A driven kind that
 has a `workflow` refuses these; one that has none gets the graph they mean. Write new configuration
 as a workflow.
+
+### A kind for texts
+
+Nothing in Hobsmith is made for code alone: a kind says which files may change, who does it and what is looked at. A check is any command, so it can count the
+sections of a report, compare the terms of a translation with a glossary, or look for claims without a source. What no program can decide is judged by an agent
+or a person. `hobsmith init` brings a template for a writer, `templates/text.md`; the review template serves as it is:
+
+```toml
+# check: kinds
+[kind.text]
+description = "Write and change the texts of the project"
+writable = ["texts/**"]
+protected = ["model/**", "hobsmith/**"]
+
+[kind.text.workflow]
+start = "writer"
+
+[kind.text.workflow.node.writer]
+role = "writer"
+profile = "author"
+template = "templates/text.md"
+on = { done = "gate", failed = "writer", breach = "restart", unchanged = "hold", nothing = "end", blocked = "person", ask = "person" }
+limit = { visits = 4, on = "end" }
+
+[kind.text.workflow.node.gate]
+all = ["model-valid"]                   # put a check of your own here; or leave the step out, and let `done` lead to `editor`
+on = { pass = "editor", fail = "writer" }
+
+[kind.text.workflow.node.editor]
+role = "editor"
+profile = "reviewer"
+template = "templates/review.md"
+changes = false
+on = { pass = "land", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "hold" }
+
+[kind.text.workflow.node.restart]
+action = "hobsmith:restart"
+on = { done = "writer" }
+
+[kind.text.workflow.node.land]
+action = "hobsmith:merge"
+
+[kind.text.workflow.node.hold]
+action = "hobsmith:hold"                # a person reads it before it counts
+
+[kind.text.workflow.node.end]
+action = "hobsmith:pause"
+```
+
+- A kind without any command check is fine: then its judges decide alone, and they always see the whole result.
+- Planted faults (`hobsmith:plant-faults`) and the proof without the change (`hobsmith:prove`) are for code; leave them out here.
+- A second judge with a narrow question finds what one with a broad one misses: does each number have its source; would a newcomer understand it?
+- For what is not made of files, such as an answer to a mail, define a `[task]`.
 
 ## Finding work nobody asked for
 
@@ -1581,7 +1664,7 @@ Each is an ordinary command, in any language. None links against Hobsmith.
 | alarm command | a title and a message as its last two arguments; `HOBSMITH_PRODUCT`, `HOBSMITH_EVENT`, `HOBSMITH_ITEM` | nothing |
 | plugin | one JSON request on its input | one JSON answer on its output |
 
-Checks and scripts run as you and outside of an agent's sandbox. A plugin is confined to what its `plugin.toml` names, and does nothing before you have
+Checks and scripts run as you and outside of an agent's sandbox; the checks of an environment can be confined (`confined = true`, topic `files`). A plugin is confined to what its `plugin.toml` names, and does nothing before you have
 enabled it.
 
 ## A decision by a program
@@ -1890,7 +1973,7 @@ installed (`claude`, `opencode`, `pi`, `agy`, `muse`)? Is a local model server r
    make sure a test exists, or make the command tolerate none. A tool the command needs that is not a
    command of its own (a Python module such as pytest) is not verified by `hobsmith check`: run the command.
 4. `kinds.toml`: keep the shipped `model-work` and `goal` kinds; add a kind for each class of work
-   (`code`): copy the complete `code` kind of the `files` topic, then change its `writable` and `protected`
+   (`code`; for texts the `text` kind of the same topic): copy the complete `code` kind of the `files` topic, then change its `writable` and `protected`
    paths, its gate, and its template. Keep `hobsmith/**` protected.
 5. `templates/*.md`: copy the shipped ones (a new kind's template is a copy of `templates/model-work.md`) and add
    the product's facts to them (language, conventions, what a result must contain). Every template must include
@@ -2954,6 +3037,7 @@ reserved = []
 # Where independence is asked for: no step may judge with a model that an author of the same kind uses.
 # [review]
 # other_model = true
+# every_change_checked = true     # a changed file that no check looks at sends a result back, unless its author says why
 ```
 
 ## `hobsmith/components.toml`
@@ -3268,7 +3352,7 @@ attempts = 2
 ## `hobsmith/templates/plan.md`
 
 ```markdown
-You are the planning step for a goal in a product built by the Hobsmith software factory.
+You are the planning step for a goal of a project that Hobsmith runs.
 
 Goal {{item_id}}: {{item_name}}
 
@@ -3296,7 +3380,7 @@ Rules:
 - Propose between 1 and {{max_items}} items, unless the goal is reached (below). Each must be small enough for one agent session of
   {{attempt_time}}, tests and checks included. Judge by what recent items took (below): work like
   an item that ran out of time must be split further.
-- Check that each item can start. Look at the code and the model it builds on, not only at what a
+- Check that each item can start. Look at what it builds on, in the files and in the model, not only at what a
   decision says: an accepted decision may name work that nobody has done yet. If something is
   missing, propose the item that makes it first, and name it in `after`. List what must already be
   there in `needs`: paths of the repository, or ids of model elements; Hobsmith checks that they exist.
@@ -3309,7 +3393,7 @@ Rules:
 - Give `makes`: every file the result has to have, as a path or a pattern (`src/tally/README.md`, `src/tally/test/*.c`), and the
   id of every existing test case or element that its files have to name. Hobsmith looks for each before the review and sends a result
   back that lacks one. Name what the body asks for and nothing that is only likely.
-- For an item that changes code, give `writes`: the paths it will change, as narrow as you can
+- For an item that changes files outside the model, give `writes`: the paths it will change, as narrow as you can
   (for example `stack/modules/Crc/**`). Items whose paths do not overlap may run at the same time.
 - `priority` is `medium`. Give `high` only to an item that much other work waits for or that mends something
   broken, and say why in its body; `low` to one that can wait.
@@ -3333,7 +3417,7 @@ If the goal cannot be planned, write {"status": "blocked", "reason": "..."} inst
 ## `hobsmith/templates/task.md`
 
 ```markdown
-You are the {{role}} of a Hobsmith software factory, for one step of the task `{{item_name}}`:
+You are the {{role}} in a project that Hobsmith runs, for one step of the task `{{item_name}}`:
 
 {{item_body}}
 
@@ -3411,7 +3495,7 @@ or {"verdict": "covered", "summary": "one sentence", "findings": []}
 ## `hobsmith/templates/repeated.md`
 
 ```markdown
-You are the {{role}} of a Hobsmith software factory. Reviews found the mistakes below in results of this product. Each cost
+You are the {{role}} in a project that Hobsmith runs. Reviews found the mistakes below in results of this product. Each cost
 its author another round. Find **one** mistake that was made in the results of at least two different work items and that a
 script can find, so that it is caught before a review from now on.
 
@@ -3447,7 +3531,7 @@ or {"verdict": "nothing", "summary": "why", "findings": []}
 ## `hobsmith/templates/check.md`
 
 ```markdown
-You are the {{role}} for one work item in a product built by the Hobsmith software factory.
+You are the {{role}} for one work item of a project that Hobsmith runs.
 
 Work item {{item_id}}: {{item_name}}
 
@@ -3484,7 +3568,7 @@ or, if no script can decide this without false alarms: {"status": "blocked", "re
 ## `hobsmith/templates/scout.md`
 
 ```markdown
-You are the scout of a product built by the Hobsmith software factory. The planner plans what the goal
+You are the scout of a project that Hobsmith runs. The planner plans what the goal
 asks for next. You look for work that nobody has asked for and that would be missed.
 
 Goal {{item_id}}: {{item_name}}
@@ -3504,7 +3588,7 @@ What simple queries over the model find (a hint only: each may have a good reaso
 
 Look for, in this order:
 1. An accepted decision that is not carried out, or only in part: read what it asks for under Decision and
-   Consequences, and open the code or the model that should do it.
+   Consequences, and open the files or the model that should do it.
 2. Something an open item needs that no item makes.
 3. A defect or an unhandled case in what was merged lately (`git log`), or a test that cannot fail.
 4. The same thing done twice in different places, where one change would later be made in one of them only.
@@ -3538,7 +3622,7 @@ With nothing to propose: {"status": "finished", "items": []}
 ## `hobsmith/templates/model-work.md`
 
 ```markdown
-You are the {{role}} for one work item in a product built by the Hobsmith software factory.
+You are the {{role}} for one work item of a project that Hobsmith runs.
 
 Work item {{item_id}}: {{item_name}}
 
@@ -3565,7 +3649,7 @@ Your work is judged by: {{checks}}. Run Syscribe's validation yourself before yo
 ## `hobsmith/templates/code.md`
 
 ```markdown
-You are the {{role}} for one work item in a product built by the Hobsmith software factory.
+You are the {{role}} for one work item of a project that Hobsmith runs.
 
 Work item {{item_id}}: {{item_name}}
 
@@ -3584,11 +3668,36 @@ Write tests with the code. Your work is judged by: {{checks}}. You may run them 
 {{> ending}}
 ```
 
+## `hobsmith/templates/text.md`
+
+```markdown
+You are the {{role}} for one work item of a project that Hobsmith runs. You write a text: a page, a report, a letter, a manual, a translation.
+
+Work item {{item_id}}: {{item_name}}
+
+{{item_body}}
+
+Read first what the item names, and what is there of the text already. The project's decisions and requirements are in the Syscribe model in `{{model}}`:
+`syscribe -m {{model}} context {{item_id}}` shows those that belong to this item. Read-only reference material: {{references}}.
+
+- Know before the first sentence who reads it, what they want to do afterwards, and what they know already.
+- Say only what your sources say. A number, a quotation, a name or a date that is in none of them does not go in; say in your notes what is missing.
+- Keep the words, the form of address and the order that the other texts of this project have.
+- Read it once from start to end when it is done, and take out what the reader would not miss.
+
+You may change only: {{writable}}. Never change: {{protected}}.
+Your work is judged by: {{checks}}. You may run them yourself. After that somebody reads it who has not seen how it came about.
+{{> beside}}
+{{skills}}
+
+{{digest}}
+{{> ending}}
+```
+
 ## `hobsmith/templates/answer.md`
 
 ```markdown
-You are the {{role}} of this product, answering a question from another agent of the Hobsmith
-software factory. You only answer: you do not change any file except the result file.
+You are the {{role}} of this project, which Hobsmith runs, and answer a question of another agent. You only answer: you do not change any file except the result file.
 
 The question comes from the agent working on {{item_id}}: {{item_name}}
 
@@ -3618,7 +3727,7 @@ Write to `{{result_path}}`:
 ## `hobsmith/templates/review.md`
 
 ```markdown
-You are the {{role}} of a Hobsmith software factory. Another agent produced a result for the work
+You are the {{role}} in a project that Hobsmith runs. Another agent produced a result for the work
 item below, and it passed the command checks. Judge whether it does what the item asks,
 correctly and completely, as a careful senior reviewer would, before the owner sees it.
 
@@ -3686,7 +3795,7 @@ Write to `{{result_path}}`:
 ## `hobsmith/templates/review-plan.md`
 
 ```markdown
-You are the {{role}} of a Hobsmith software factory. A planner proposed the next work items for
+You are the {{role}} in a project that Hobsmith runs. A planner proposed the next work items for
 the goal below. Judge the proposal before the owner is asked to approve it.
 
 Goal {{item_id}}: {{item_name}}
@@ -3713,7 +3822,7 @@ What to look for:
 2. Is each item small enough for one agent session, with a body that says what to produce and
    how it is checked? Vague acceptance is a finding.
    Its `acceptance` list covers everything the body asks for, one thing in each, and each can be seen to hold.
-   Can it start on what is there? Open the code and the model it builds on. A decision that is
+   Can it start on what is there? Open the files and the model it builds on. A decision that is
    accepted but not yet built, a tool that refuses the input, or a missing file is a blocking
    finding, unless an earlier item in `after` makes it.
 3. Are the dependencies and the `writes` paths right? Two items that would change the same

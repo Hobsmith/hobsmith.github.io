@@ -18,3 +18,4 @@
   second review ran.
 - `planning.md`: where the work items come from, with the plan of this very site and how often it was sent back.
 - `extending.md`, `extending-manual.md`: the ways to extend Hobsmith, with three real examples, and the topic of the manual on it.
+- `not-only-code.md`: how it works for work that is not software, with this site as the case.
