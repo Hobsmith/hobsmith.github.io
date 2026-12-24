@@ -52,8 +52,8 @@ attempt_time = "40m"
 silence = "20m"
 attempts = 3
 
-# Judges: fact checker, newcomer, chief editor. The same model, a session of its own.
-[profile.editor]
+# Checks the facts, judges plans and strategy, and publishes, on this machine.
+[profile.checker]
 ecosystem = "opencode"
 model = "llamacpp/qwen4-35b-vision"
 containment = "local"
@@ -64,7 +64,7 @@ silence = "20m"
 attempts = 3
 
 # Judges pages, quickly: a review took the local model six to eleven minutes. Another model than the writer's.
-[profile.reader]
+[profile.editor]
 ecosystem = "claude"
 model = "sonnet"
 containment = "hosted"

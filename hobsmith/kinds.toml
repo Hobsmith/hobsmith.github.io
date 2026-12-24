@@ -39,7 +39,7 @@ limit = { visits = 7, on = "stuck" }
 
 [kind.goal.workflow.node.review]
 role = "reviewer"
-profile = "editor"
+profile = "checker"
 template = "templates/review-plan.md"
 changes = false
 on = { pass = "approve", revise = "plan", owner = "ask" }
@@ -47,7 +47,7 @@ limit = { visits = 2, on = "arbiter" }
 
 [kind.goal.workflow.node.arbiter]
 role = "arbiter"
-profile = "editor"
+profile = "checker"
 template = "templates/plan-arbiter.md"
 changes = false
 verdicts = ["accept", "drop"]
@@ -87,7 +87,7 @@ on = { pass = "facts", fail = "writer" }
 
 [kind.strategy.workflow.node.facts]
 role = "fact-checker"
-profile = "editor"
+profile = "checker"
 template = "templates/fact-check.md"
 changes = false
 on = { pass = "editor", revise = "writer", owner = "hold" }
@@ -95,7 +95,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.strategy.workflow.node.editor]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/edit.md"
 changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
@@ -108,7 +108,7 @@ on = { go_on = "end", defer = "split" }
 
 [kind.strategy.workflow.node.split]
 role = "managing-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/split.md"
 changes = false
 verdicts = ["split", "change", "drop"]
@@ -130,7 +130,7 @@ on = { done = "writer" }
 
 [kind.strategy.workflow.node.arbiter]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/arbiter.md"
 changes = false
 verdicts = ["accept", "split", "change", "drop"]
@@ -174,7 +174,7 @@ limit = { visits = 3, on = "art-director" }
 # The art director looks at the pictures and judges the design.
 [kind.design.workflow.node.art-director]
 role = "art-director"
-profile = "editor"
+profile = "checker"
 template = "templates/art-direct.md"
 changes = false
 on = { pass = "land", revise = "designer", owner = "hold" }
@@ -187,7 +187,7 @@ on = { go_on = "end", defer = "split" }
 
 [kind.design.workflow.node.split]
 role = "managing-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/split.md"
 changes = false
 verdicts = ["split", "change", "drop"]
@@ -209,7 +209,7 @@ on = { done = "designer" }
 
 [kind.design.workflow.node.arbiter]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/arbiter.md"
 changes = false
 verdicts = ["accept", "split", "change", "drop"]
@@ -264,7 +264,7 @@ limit = { visits = 3, on = "art-director" }
 # The art director looks at the pictures and judges the design.
 [kind.page.workflow.node.art-director]
 role = "art-director"
-profile = "reader"
+profile = "editor"
 template = "templates/art-direct.md"
 changes = false
 on = { pass = "facts", revise = "designer", owner = "hold" }
@@ -272,7 +272,7 @@ limit = { visits = 3, on = "facts" }
 
 [kind.page.workflow.node.facts]
 role = "fact-checker"
-profile = "editor"
+profile = "checker"
 template = "templates/fact-check.md"
 changes = false
 on = { pass = "newcomer", revise = "writer", owner = "hold" }
@@ -280,7 +280,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.page.workflow.node.newcomer]
 role = "newcomer"
-profile = "reader"
+profile = "editor"
 template = "templates/newcomer.md"
 changes = false
 on = { pass = "editor", revise = "writer", owner = "hold" }
@@ -288,7 +288,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.page.workflow.node.editor]
 role = "chief-editor"
-profile = "reader"
+profile = "editor"
 template = "templates/edit.md"
 changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
@@ -301,7 +301,7 @@ on = { go_on = "end", defer = "split" }
 
 [kind.page.workflow.node.split]
 role = "managing-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/split.md"
 changes = false
 verdicts = ["split", "change", "drop"]
@@ -323,7 +323,7 @@ on = { done = "writer" }
 
 [kind.page.workflow.node.arbiter]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/arbiter.md"
 changes = false
 verdicts = ["accept", "split", "change", "drop"]
@@ -361,7 +361,7 @@ on = { pass = "facts", fail = "writer" }
 
 [kind.press.workflow.node.facts]
 role = "fact-checker"
-profile = "editor"
+profile = "checker"
 template = "templates/fact-check.md"
 changes = false
 on = { pass = "editor", revise = "writer", owner = "hold" }
@@ -369,7 +369,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.press.workflow.node.editor]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/edit.md"
 changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
@@ -382,7 +382,7 @@ on = { go_on = "end", defer = "split" }
 
 [kind.press.workflow.node.split]
 role = "managing-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/split.md"
 changes = false
 verdicts = ["split", "change", "drop"]
@@ -404,7 +404,7 @@ on = { done = "writer" }
 
 [kind.press.workflow.node.arbiter]
 role = "chief-editor"
-profile = "editor"
+profile = "checker"
 template = "templates/arbiter.md"
 changes = false
 verdicts = ["accept", "split", "change", "drop"]
@@ -446,7 +446,7 @@ on = { pass = "review", fail = "author" }
 
 [kind.known-mistake.workflow.node.review]
 role = "reviewer"
-profile = "editor"
+profile = "checker"
 template = "templates/review.md"
 changes = false
 on = { pass = "land", revise = "author", owner = "hold" }
@@ -482,7 +482,7 @@ on = { done = "look" }
 
 [task.learn-from-reviews.workflow.node.look]
 role = "analyst"
-profile = "editor"
+profile = "checker"
 template = "templates/repeated.md"
 changes = false
 verdicts = ["found", "nothing"]
@@ -515,7 +515,7 @@ on = { changed = "publisher", faulty = "tell", failed = "tell" }     # `nothing`
 
 [task.publish.workflow.node.publisher]
 role = "publisher"
-profile = "editor"
+profile = "checker"
 template = "templates/publish.md"
 changes = false
 verdicts = ["publish", "hold"]
