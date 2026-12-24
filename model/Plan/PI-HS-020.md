@@ -1,27 +1,37 @@
 ---
 type: PlanningItem
 id: PI-HS-020
-name: "A section on why Syscribe carries it"
+name: "A page: the graph under it"
 status: todo
 itemType: task
 parent: PI-HS-001
 priority: high
-blockedBy: [PI-HS-019]
+blockedBy: [PI-HS-017]
 metadata:
 - type: Hobsmith::WorkItem
   kind: page
   writes: ["site/content/**", "site/templates/**", "site/static/**", "facts/**", "design/system.md"]
 acceptance:
 - id: A1
-  text: "The start page has one section on why Syscribe is what makes this work, at the place where it now has one paragraph; a reader who does not know Syscribe can say afterwards what it is for"
+  text: "A page with its own place in the navigation, after How it works, explains the idea: agents need structure and not a heap of text, the project is a graph, and a program reads it; somebody who has never heard of Syscribe can say afterwards what the four things are that it does here"
 - id: A2
-  text: "It shows one thing instead of claiming it: the case of 24 December 2026, or a short piece of a real item with its criterion and its evidence"
+  text: "It has one figure of a real part of a graph, from a requirement to the test and the commit, on which one can see the four things: guidelines, path, handoff, trace"
 - id: A3
-  text: "Of what is new in 0.67 it names at most three things, each by what a reader has of it: criteria that need their proof, work that comes back, types of one's own"
+  text: "It shows one real question with its real answer, word for word, and says what it takes in time and that no model is asked"
 - id: A4
-  text: "It says for whom it is too much"
+  text: "It places itself among its neighbours fairly, with links to at least three of them, and says in one sentence what is different; no paper is said to prove anything about Hobsmith"
+- id: A5
+  text: "It says what it means for regulated work, cars as the example, and says plainly what is not claimed; it says for whom a model like this is too much"
+- id: A6
+  text: "The start page has at most three sentences on it in The work after the first page, with the link, and nothing is told twice"
 ---
 
-The owner on 24 December 2026: "I also think one section why syscribe is a powerful mechanism for this. Also consider the latest features of syscribe". The facts are in `material/syscribe.md`.
+The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
 
-The thought to begin with: an agent begins every session with nothing. What was decided and what must hold has to stand where the next one can read it, and where a program can check it. Not a list of features: one thought, one thing to see, three things that are new, and the link. The section "The work after the first page" already has the beginning of it; join them, so that nothing is said twice. "How it works" keeps "The memory and the process" and links to this.
+The facts are in `material/graph.md` and `material/syscribe.md`; read both whole. A name for the tab that a visitor understands in the row of the others: short, and no jargon (not "ontology", not "knowledge layer").
+
+An order that carries: an agent begins every session with nothing; so what counts has to stand outside it, and in a form in which things hang together. That is a graph. Others give agents one as well. Here it is written and not derived, and that is why it can say what is wanted and not only what is there. A program reads it: the question and its answer. The four things, on the figure. What it means where a trace is asked for. For whom it is too much.
+
+The figure is the heart of the page. The line down the margin is the path already; here one sees what it runs through. Few points, real ids and names from Hobsmith's own model (https://github.com/Hobsmith/hobsmith/tree/main/model), upright on a phone. Red stays for what is sent back.
+
+Of what is new in Syscribe 0.67, name at most three things where they belong: criteria that need their proof, work that comes back, types of one's own. The case of 24 December 2026 in `material/syscribe.md`, where a check of the graph stopped a release that all tests had passed, is the best proof that we have for "keeps the books".
