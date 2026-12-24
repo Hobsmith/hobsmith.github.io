@@ -25,6 +25,8 @@ status: todo
 evidence:
   - path: repo:strategy/strategy.md
     rationale: The strategy names no model any more; the sentence on the hours stays, as F-092 carries it
+claimedBy: hobsmith
+claimedAt: 2026-12-24T10:43:10Z
 ---
 
 The review of PI-HS-009 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
