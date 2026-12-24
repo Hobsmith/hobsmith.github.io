@@ -105,8 +105,12 @@ The time is no loss when you are not waiting for it. Hobsmith is meant for work 
 It adds two folders, works on clones, and merges into your branch only what passed. `hobsmith init` writes `hobsmith/` and `model/` and never overwrites a file. For each work item, Hobsmith records in the model with a commit that it took the item, and the agent works in a clone of your repository, never in your own checkout. Its result travels on a branch named `hobsmith/<id>`.
 {% </fact> %}
 
-{% <fact id="F-355 F-008 F-028 F-007"> %}
-A result that passed your checks and the review is merged into your branch, on your machine; Hobsmith never pushes to a shared remote on its own. If you want to merge by hand, `hobsmith run <item>` leaves the passed result on its branch and stops there. No agent can change the `hobsmith/` folder, so no agent can change its own rules or checks.
+{% <fact id="F-370 F-008 F-007"> %}
+As `hobsmith init` sets it up, a result that passed your checks and the review is merged into your branch, on your machine; Hobsmith never pushes to a shared remote on its own. No agent can change the `hobsmith/` folder, so no agent can change its own rules or checks.
+{% </fact> %}
+
+{% <fact id="F-371 F-028"> %}
+To keep the merge for yourself, make the last step of the workflow `hobsmith:hold` in place of `hobsmith:merge`. A result that passed then waits on its branch `hobsmith/<id>` until you run `hobsmith accept <item>`.
 {% </fact> %}
 
 ### Does anything leave my computer?
@@ -125,8 +129,8 @@ In the sandbox (`sandbox = "bwrap"`), an agent reaches only the hosts you name i
 Claude Code and Copilot CLI write in their workspace only and have no shell. OpenCode with `sandbox = "bwrap"` is confined to its workspace and to the hosts you name. The workspace is a clone, so a bad result stays on its branch. The agent cannot change the rules that judge it, and Hobsmith pushes nothing to a shared remote on its own.
 {% </fact> %}
 
-{% <fact id="F-353 F-039 F-283 F-042 F-041"> %}
-**What is not confined:** after `hobsmith init`, OpenCode, Pi, Antigravity and Muse Code run without a sandbox, and so does any agent with `sandbox = "none"`: it can do whatever you can do on that computer. Your own checks and scripts always run as you, outside any sandbox, so write them as you would for your own shell. We recommend a computer that holds nothing else of value, because agents run commands. That is no sandbox: an agent there can still reach your network at home and use every sign-in and key stored on it, so keep only what the work needs there.
+{% <fact id="F-353 F-039 F-372 F-042 F-041"> %}
+**What is not confined:** after `hobsmith init`, OpenCode, Pi, Antigravity and Muse Code run without a sandbox, and so does any agent with `sandbox = "none"`: it can do whatever you can do on that computer. Your checks run as you, unless their environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network. We recommend a computer that holds nothing else of value, because agents run commands. That is no sandbox: an agent there can still reach your network at home and use every sign-in and key stored on it, so keep only what the work needs there.
 {% </fact> %}
 
 ## Why trust the result
@@ -137,7 +141,7 @@ Claude Code and Copilot CLI write in their workspace only and have no shell. Ope
 Do not believe it; read the log. `hobsmith history <item>` shows every attempt, every check and every review of an item. In the demonstration, the review sent a result back because its tests would have passed with a program that crashes. The final review deleted a branch of the author's code on a copy and saw the matching test fail.
 {% </fact> %}
 
-[Read the run](@/demo.md), from the first start that failed to the last merge.
+[Read the run](@/demo.md), from the work item a person wrote to the last merge.
 
 ### An LLM reviewing an LLM is a coin flip. Why trust the review?
 
@@ -151,8 +155,19 @@ The reviews do not always find the mistakes, so put what matters into a command:
 
 ### My work has to show why the code is as it is. Will an AI in my model make the trail worse?
 
-{% <fact id="F-008 F-151 F-181 F-171"> %}
-It cannot decide for you: Hobsmith never accepts a decision or approves a plan in your name unless you have delegated it. Every change to the model is a commit. A work item names the requirement it serves, its result names its evidence, and `syscribe validate` finds a link that leads nowhere. An item set done with an acceptance criterion unmet is an error.
+{% <fact id="F-151 F-181 F-171"> %}
+Every change to the model is a commit. A work item names the requirement it serves, its result names its evidence, and `syscribe validate` finds a link that leads nowhere. An item set done with an acceptance criterion unmet is an error.
+{% </fact> %}
+
+{% <fact id="F-367 F-368 F-369"> %}
+Know what is decided without you. As `hobsmith init` sets it up, the workflow approves a plan that passed its review, and accepts the decisions of a result that was reviewed and merged. To keep the last word on both, write under `[owner]` in `hobsmith/project.toml`:
+
+```
+[owner]
+reserved = ["plan.approve", "adr.accept"]
+```
+
+Approving a requirement and answering a question that is put to a person are never delegated: those always wait for you.
 {% </fact> %}
 
 {% <fact id="F-176 F-074"> %}
