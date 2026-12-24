@@ -139,8 +139,8 @@ what one sees; heading, hob and text then belong together.
 One hob on a page is enough, and the start page carries no large hob: its log with the red loop is
 what one sees first.
 
-The tip of the hob's cap runs out into a red loop, and that loop is where the site's red sign comes
-from: the logo is the one drawing on the pages with a red that is no send-back.
+The loop at the cap's tip is where the site's red sign comes from: the logo is the one drawing on
+the pages with a red that is no send-back.
 
 ## How we draw
 
