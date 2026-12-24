@@ -14,8 +14,8 @@
 # F-124 and F-128 are retired on 24 December 2026 (PI-HS-017): both programs are
 # downloads now, and their quotes left material/. F-058, F-059, F-060, F-062,
 # F-063, F-065 and F-066 are retired the same day: the site does not dwell on the
-# models that made it. They carry `retired` and stay only while strategy/ names
-# them; no page or template may use them.
+# models that made it. Their entries were removed by PI-HS-022, once strategy/
+# no longer named them; their numbers are never used again.
 
 # --- What it is and how it works (material/manual.md) ---
 
@@ -388,25 +388,16 @@ quote = "pictures of `hobsmith web` during that run, 1200 pixels wide"
 # --- How this site was made (material/state.md, material/brief.md) ---
 
 [[fact]]
-id = "F-058"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "Every page, every text in press/ and the design were made by Qwen (Qwen4 35B-A3B, quantised to 4 bits, Q4_K_M, in the variant that can see pictures, with a context of 256K tokens), in OpenCode, driven by Hobsmith; no page was written or mended by hand."
-source = "material/state.md"
-quote = "Every page, every text in `press/` and the design were made by Qwen (`Qwen4 35B-A3B`, quantised to 4 bits, Q4_K_M, in the variant that can see pictures, with a context of 256K tokens), in OpenCode, driven by Hobsmith. No page was written or mended by hand."
+id = "F-373"
+claim = "The footer says in a short line that the site is made with Hobsmith, with a link to how."
+source = "material/brief.md"
+quote = "The footer says in a short line that the site is made with Hobsmith, with a link to how."
 
 [[fact]]
-id = "F-059"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "It ran on the owner's own desktop computer with two GeForce RTX 5070 Ti cards of 16 GB each, served by llama.cpp; the model fills most of both cards: 14.2 and 13.2 GB; one request at a time."
-source = "material/state.md"
-quote = "It ran on the owner's own desktop computer with two GeForce RTX 5070 Ti cards of 16 GB each, served by llama.cpp. The model fills most of both cards: 14.2 and 13.2 GB. One request at a time."
-
-[[fact]]
-id = "F-060"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "The same model wrote and judged, in separate sessions; the checks for facts, links and private names are programs and no model."
-source = "material/state.md"
-quote = "The same model wrote and judged, in separate sessions. The checks for facts, links and private names are programs and no model."
+id = "F-374"
+claim = "About tells how the site is made: roles, a workflow, checks by programs, reviews by a session that did not write, a person who decides."
+source = "material/brief.md"
+quote = "\"About\" tells how: roles, a workflow, checks by programs, reviews by a session that did not write, a person who decides."
 
 [[fact]]
 id = "F-061"
@@ -415,31 +406,10 @@ source = "material/state.md"
 quote = "a person said what the site is for and how it should be, and decides what is published."
 
 [[fact]]
-id = "F-062"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's instructions."
-source = "material/state.md"
-quote = "The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's instructions."
-
-[[fact]]
 id = "F-064"
 claim = "The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read."
 source = "material/brief.md"
 quote = "The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read."
-
-[[fact]]
-id = "F-065"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards."
-source = "material/brief.md"
-quote = "This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards."
-
-[[fact]]
-id = "F-066"
-retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
-claim = "Say where it is seen: in the footer of every page, in a short line with a link to the part of \"About\" that tells how it was done."
-source = "material/brief.md"
-quote = "Say so where it is seen: in the footer of every page, in a short line with a link to the part of \"About\" that tells how it was done"
 
 # --- What does not work yet, or not everywhere (material/state.md) ---
 
