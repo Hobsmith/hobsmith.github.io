@@ -41,6 +41,8 @@ questions:
     answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result.
     answeredAt: 2026-12-24T03:44:04Z
     answeredBy: claude-owner-delegate
+claimedBy: hobsmith
+claimedAt: 2026-12-24T07:23:27Z
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.
