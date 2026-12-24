@@ -13,7 +13,7 @@ questions:
     answeredAt: 2026-12-24T03:15:14Z
     answeredBy: claude-owner-delegate
   - id: Q3
-    text: "PI-HS-020 needs the owner: Traceback (most recent call last):\n  File \"/home/sjames/.local/state/hobsmith/hobsmith-site/work/PI-HS-020/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: unchanged → gate: pass → look: fail)"
+    text: "PI-HS-020 needs the owner: Traceback (most recent call last):\n  File \"~/.local/state/hobsmith/hobsmith-site/work/PI-HS-020/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: unchanged → gate: pass → look: fail)"
     status: answered
     answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result, which needs no other change.
     answeredAt: 2026-12-24T03:44:06Z

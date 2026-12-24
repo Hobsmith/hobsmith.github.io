@@ -34,7 +34,7 @@ parent: PI-HS-001
 status: todo
 questions:
   - id: Q1
-    text: "PI-HS-007 needs the owner: Traceback (most recent call last):\n  File \"/home/sjames/.local/state/hobsmith/hobsmith-site/work/PI-HS-007/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: done → gate: pass → look: fail)"
+    text: "PI-HS-007 needs the owner: Traceback (most recent call last):\n  File \"~/.local/state/hobsmith/hobsmith-site/work/PI-HS-007/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: done → gate: pass → look: fail)"
     status: answered
     answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result.
     answeredAt: 2026-12-24T03:44:05Z

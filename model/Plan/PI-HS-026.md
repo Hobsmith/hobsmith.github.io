@@ -1,29 +1,33 @@
 ---
 type: PlanningItem
-id: PI-HS-026
-name: "The graph: where the work items come from"
-status: todo
-itemType: task
-parent: PI-HS-001
-priority: high
-blockedBy: [PI-HS-025]
-metadata:
-- type: Hobsmith::WorkItem
-  kind: page
-  writes: ["site/content/**", "site/templates/**", "site/static/**", "facts/**", "design/system.md"]
 acceptance:
 - id: A1
-  text: "The page The graph has a section that shows where work items come from: written by you, planned from a goal, found by a query, by a scout, left by a review; and which of these need no agent"
+  text: The finding at site/templates/base.html:31 is closed, or the note says why it stays
 - id: A2
-  text: "It says what a program refuses in a plan before anybody judges it, and that nothing starts before the plan is approved, by you or by the workflow"
+  text: The finding at design/system.md:107 is closed, or the note says why it stays
 - id: A3
-  text: "It tells the plan of this site as it happened: one goal, sent back, once refused by the program in its own words, then eight items; short, and as a case, not as an apology"
-- id: A4
-  text: "The page is not longer than before by more than a screen and a half on a computer, and says nothing twice that How it works says"
+  text: The finding at site/content/specimen.md:4 is closed, or the note says why it stays
+id: PI-HS-026
+itemType: task
+metadata:
+- kind: page
+  type: Hobsmith::WorkItem
+  writes:
+  - site/templates/**
+  - site/static/**
+  - site/zola.toml
+  - design/system.md
+  - facts/**
+name: Close the open findings of the review of PI-HS-023
+parent: PI-HS-001
+status: todo
 ---
 
-The owner on 24 December 2026: "About the graph, we should also write about how planning items get created". The facts and the case are in `material/planning.md`.
+The review of PI-HS-023 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
 
-The thought of the section: the work goes along the graph, and much of the work comes out of it. It belongs beside "The path: what comes next", which says in what order the items are taken; this says how they get there.
+- [minor] site/templates/base.html:31: The 46-character threshold and the 3-per-gap count are tied to the present names and a 390 px phone. A narrower phone (360) or a larger system font could leave the present entry cut at the edge. Because: The row still scrolls and focus scrolls natively, so nothing is hidden, but 'always wholly in sight' is only true at about 390 px. Check: Shoot Configuration and The graph as the present page at 360 px once the pages exist.
+- [minor] design/system.md:107: The Navigation bullet has become one very long item with an over-long line, and the footer sentence is glued to the end of the nav rule. Because: The footer rule is hard to find. Move it to its own bullet. Check: Read the Navigation bullet in design/system.md.
+- [minor] site/content/specimen.md:4: The specimen page has weight 99 and no nav, so it stays out of the row. This is correct, but the design's eight-entry order does not mention it. Because: A later reader might wonder if it is a ninth entry. Check: One clause in design/system.md.
 
-Look for the form that lets one see it at a glance. The ways could be a table of three columns, or drawn as what they are: several springs that run into one line, on which the program and the review stand before the first item. If it is a drawing, it belongs to the figure that the page has, in the same hand; and the case of this site can stand in it in place of made-up names.
+Follow-up of the review of PI-HS-023, by Hobsmith's workflow.
+
