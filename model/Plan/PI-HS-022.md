@@ -21,8 +21,6 @@ questions:
     answer: 'You are the strategist now: the item is of kind strategy, and its text says what to change.'
     answeredAt: 2026-12-24T03:44:07Z
     answeredBy: claude-owner-delegate
-claimedBy: hobsmith
-claimedAt: 2026-12-24T09:57:57Z
 ---
 
 The review of PI-HS-017 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
