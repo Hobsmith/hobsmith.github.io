@@ -58,7 +58,8 @@ class Page(html.parser.HTMLParser):
         if t == "html" and not a.get("lang"): fault(at, "<html> has no lang")
         if t == "meta" and a.get("name"): s.has[a["name"]] = a.get("content", "")
         if t == "img" and "alt" not in a: fault(at, "an image without alt")
-        if t == "script": fault(at, "scripts are not used here")
+        # One script of our own, which the page does without: the copy button (allowed for PI-HS-018 on 24 December 2026).
+        if t == "script" and not (re.fullmatch(re.escape(BASE) + r"/copy\.js(\?h=\w+)?", a.get("src") or "") and "defer" in a): fault(at, "scripts are not used here, but for site/static/copy.js, loaded with `defer`")
         for k in ("src", "href", "poster", "srcset"):
             v = a.get(k)
             if v is None: continue
