@@ -16,6 +16,8 @@ metadata:
 name: The site read as one
 parent: PI-HS-001
 status: todo
+claimedBy: hobsmith
+claimedAt: 2026-12-24T12:14:45Z
 ---
 
 Read the whole public site as one site and mend what does not fit together: the same thing said twice or in two ways, a page that nobody is led to, a statement that material/state.md has overtaken. Walk every page of site/content/ in turn, then the press texts of press/ (they lead to the site and must not contradict it or tell a page over again in their own words), and check that each statement a reader may doubt still stands on its fact in facts/facts.toml and on material/. Mend each finding where it stands (a page, a template, or a fact claim only where the claim itself is overtaken), keeping the design of PI-HS-003 and the voice of strategy/strategy.md. Then build the site and run hobsmith/checks/pages.py. The record of the item says, for each kind of finding — said twice or in two ways, unreachable page, overtaken statement — what was found and mended, or that the pass found none.
