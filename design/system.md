@@ -205,6 +205,12 @@ words.
   way and the examples are a table, so the form tells them apart too. Columns 26 %, 40 %, the
   rest; on the phone each row restacks as `.ways` does: the work across in bold, what a program
   checks beside what the judges decide.
+- **The folders of a repository** (on About, `.folders`, PI-HS-009): folders the reader is asked
+  to open are a listing, as `ls` shows them, and not a bulleted list: a `dl`, each folder's name
+  in the mono, a link, down the text's left edge, and what it holds beside it on one shared edge
+  (a grid of `max-content` and the rest, 24 between, on the baseline). On the phone the name
+  stands above what it holds, its link 44 pixels high for the thumb. About does not draw the way
+  of a page again: How it works has it, and About links there.
 - The start page says it once, high up: one plain sentence under the name line, before "Read the
   run", with its link to the section — no box, no second idea on the first screen.
 - **A case sent back** (on Sent back): each case is an h2 that says in plain words what was

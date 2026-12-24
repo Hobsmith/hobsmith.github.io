@@ -291,6 +291,21 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 .path ol li:not(.judges)::before{left:calc(var(--path-x) - var(--path-in) - var(--dot)/2)}
 .path .end::before{--dot:17px}
 
+/* ---------- the folders of a repository (About, PI-HS-009) ---------- */
+/* Folders one is asked to open are a listing, as ls shows them: the names in the
+   mono down one edge, the text's left edge, what each holds beside it on a shared
+   left edge. On the phone the name stands above what it holds, 44 px to touch. */
+.folders{display:grid;grid-template-columns:max-content 1fr;align-items:baseline;
+  column-gap:var(--s4);row-gap:var(--s3);margin:var(--s4) 0}
+.folders dt{grid-column:1}
+.folders dd{grid-column:2;margin:0;text-wrap:pretty}
+@media (max-width:640px){
+  .folders{display:block;margin-top:var(--s3)} /* the touch box adds its own room above a name */
+  .folders dt + dd{margin-top:0}
+  .folders dd + dt{margin-top:var(--s2)}
+  .folders dt a{display:inline-flex;align-items:center;min-height:var(--touch)}
+}
+
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
 /* a screenshot is as wide as the column, never wider */
