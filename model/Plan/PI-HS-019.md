@@ -12,7 +12,7 @@ questions:
 type: PlanningItem
 id: PI-HS-019
 name: "The run plays, when one asks it to"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -30,6 +30,20 @@ acceptance:
   text: "It says that it is a real run, how long the whole run took, and which part of it plays in how many seconds; each number is true"
 - id: A4
   text: "Without a script the page is as it is now"
+evidence:
+  - commit: 45e247c7223a
+  - criterion:
+    - A1
+    - A2
+    - A3
+    - A4
+    path: repo:site/content/_index.md
+  - criterion:
+    - A1
+    - A2
+    path: repo:design/system.md
+  - criterion: A3
+    path: repo:facts/facts.toml
 ---
 
 A visitor should see within seconds what Hobsmith does: an agent works, a review judges, it goes back, it is mended, it is merged. The log on the start page has all of it and is read by few.
