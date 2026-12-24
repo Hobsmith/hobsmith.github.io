@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-017
 name: "The pages say how they are made, and how to install"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -29,6 +29,24 @@ questions:
   - id: Q3
     text: 'For the writer: the start page''s install sentence leaves out ''for x86-64'', which material/readme.md and material/state.md give. A reader on ARM would download a program that does not run. Should the sentence say it?'
     status: open
+evidence:
+- commit: 03cc3545cc2d
+- criterion: A1
+  path: repo:site/templates/base.html
+- criterion:
+  - A1
+  - A3
+  path: repo:site/content/_index.md
+- criterion:
+  - A1
+  - A2
+  path: repo:site/content/about.md
+- criterion: A3
+  path: repo:material/readme.md
+- criterion: A4
+  path: repo:site/static/style.css
+- criterion: A4
+  path: repo:design/system.md
 ---
 
 Two things have changed on 24 December 2026 and stand in `material/brief.md` and `material/state.md`: the site does not dwell on the models that made it, and both programs are downloads.
