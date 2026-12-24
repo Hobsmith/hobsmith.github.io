@@ -2232,3 +2232,9 @@ id = "F-377"
 claim = "With confined = true the kernel confines every check of an environment, on Linux 6.7 or newer."
 source = "material/manual.md"
 quote = "With `confined = true` the kernel confines every check of an environment (Landlock and seccomp; Linux 6.7 or newer, no"
+
+[[fact]]
+id = "F-378"
+claim = "We recommend a computer that holds nothing else of value as the place for agents, because agents run commands."
+source = "material/brief.md"
+quote = "We recommend one: agents run commands, and a computer that holds nothing else of value is a good place for that."

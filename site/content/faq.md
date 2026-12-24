@@ -129,8 +129,8 @@ In the sandbox (`sandbox = "bwrap"`), an agent reaches only the hosts you name i
 Claude Code and Copilot CLI write in their workspace only and have no shell. OpenCode with `sandbox = "bwrap"` is confined to its workspace and to the hosts you name. The workspace is a clone, so a bad result stays on its branch. The agent cannot change the rules that judge it, and Hobsmith pushes nothing to a shared remote on its own.
 {% </fact> %}
 
-{% <fact id="F-353 F-039 F-372 F-042 F-041"> %}
-**What is not confined:** after `hobsmith init`, OpenCode, Pi, Antigravity and Muse Code run without a sandbox, and so does any agent with `sandbox = "none"`: it can do whatever you can do on that computer. Your checks run as you, unless their environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network. We recommend a computer that holds nothing else of value, because agents run commands. That is no sandbox: an agent there can still reach your network at home and use every sign-in and key stored on it, so keep only what the work needs there.
+{% <fact id="F-353 F-039 F-372 F-378 F-041"> %}
+**What is not confined:** after `hobsmith init`, OpenCode, Pi, Antigravity and Muse Code run without a sandbox, and so does any agent with `sandbox = "none"`: it can do whatever you can do on that computer. Your checks run as you, unless their environment has `confined = true` (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network. Agents run commands, so we recommend a computer for AI work alone, one that holds nothing else of value. That is no sandbox: an agent there can still reach your network at home and use every sign-in and key stored on it, so keep only what the work needs there.
 {% </fact> %}
 
 ## Why trust the result

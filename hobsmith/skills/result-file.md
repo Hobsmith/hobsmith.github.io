@@ -36,3 +36,4 @@ Always, as the last step.
 - (PI-HS-034) When the owner sends a result back only because the other judges have not seen it yet, edit nothing: re-run pages.py and validate, and write the result.
 - (PI-HS-009) Evidence entries must be a file path or a model element id; fact ids like F-080 are neither, so cite facts/facts.toml (and the page) and name the fact ids in the note.
 - (PI-HS-031) When a merge round names a conflicting file but the workspace is clean and has no markers, check git diff against main and origin/main, and grep the other branches for the fact ids you added; if nothing clashes, change nothing and re-run the checks.
+- (PI-HS-035) When a finding says a recommendation is 'not in the material in that form', grep material/brief.md as well as the file the finding names: the owner's own recommendation may stand there, and a fact sourced to brief.md closes the finding.
