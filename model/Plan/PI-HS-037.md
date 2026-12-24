@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-037
 name: "Questions: four answers that are not so any more"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: urgent
@@ -21,6 +21,26 @@ acceptance:
   text: "The link to the run does not promise the starts that failed"
 - id: A5
   text: "Every other answer is compared with the end of material/state.md and changed only where it says something else"
+evidence:
+- commit: 226262a16e94
+- criterion:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  path: repo:site/content/faq.md
+- criterion:
+  - A1
+  - A2
+  - A3
+  path: repo:facts/facts.toml
+- criterion: A3
+  path: repo:site/content/extending.md
+- criterion: A4
+  path: repo:site/content/demo.md
+- criterion: A5
+  path: repo:material/state.md
 ---
 
 `site/content/faq.md` was written from material that the program has overtaken. The end of `material/state.md`, "What was so before and is not so now", has how it is. Two of these concern what happens without the reader's word, so they have to be exact.
