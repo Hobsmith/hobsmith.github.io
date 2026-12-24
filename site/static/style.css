@@ -322,7 +322,8 @@ figure img{display:block;max-width:100%;height:auto}
    dark paper and the light picture */
 .sent-back-shot img{box-sizing:border-box;padding:var(--s3);background:var(--surface);
   border:1px solid var(--edge);border-radius:3px}
-/* code quoted from a finding, kept whole: a break inside it would change what it shows */
+/* code kept whole: a quote from a finding, or a setting such as confined = true; a break
+   inside it would change what it shows */
 code.keep{white-space:nowrap}
 /* the two loops of the start page: one line from the left to the right, in the
    language of the line in the margin. The upright one stands where the wide

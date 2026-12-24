@@ -45,3 +45,4 @@ only the files needed (together at most 250 kB), `preload` for the one that is s
 - (PI-HS-018) text-wrap:balance does nothing on an inline span; give the span display:block when a summary line must not end on one word.
 - (PI-HS-028) The `sh` command block took width max(100%, cap), so even a one-word command stretched to the window edge at 1280; width:max-content with min-width:100% and the cap as max-width keeps short commands in the column.
 - (PI-HS-037) A TOML setting the reader must write into a file (here reserved = [...] under [owner]) breaks after '=' as inline code at 1280; set it as a plain fenced block with its table header, as the site's other file pieces are.
+- (PI-HS-031) An inline setting with spaces such as `confined = true` breaks after its name on a 390 px phone; mark it <code class="keep"> in the content instead of making all inline code nowrap.
