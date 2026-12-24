@@ -14,7 +14,7 @@ nav = "Start"
 
 The work need not be software: {{< fact id="F-295 F-296 F-297 F-298" text="this page went past two programs and four judges before it was online, and none of it is code" /> }}. [See what each one checks](@/how-it-works.md#when-the-work-is-not-code).
 
-{{< button href="@/demo.md" text="Read the run" /> }} [How it works](@/how-it-works.md)
+{{< button href="@/getting-started.md" text="Get your first merged result" /> }} {{< button href="@/demo.md" text="Read the run" /> }} [How it works](@/how-it-works.md)
 
 <div class="install">
 <details id="install">
