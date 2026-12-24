@@ -35,3 +35,5 @@ An order that carries: an agent begins every session with nothing; so what count
 The figure is the heart of the page. The line down the margin is the path already; here one sees what it runs through. Few points, real ids and names from Hobsmith's own model (https://github.com/Hobsmith/hobsmith/tree/main/model), upright on a phone. Red stays for what is sent back.
 
 Of what is new in Syscribe 0.67, name at most three things where they belong: criteria that need their proof, work that comes back, types of one's own. The case of 24 December 2026 in `material/syscribe.md`, where a check of the graph stopped a release that all tests had passed, is the best proof that we have for "keeps the books".
+
+**Note of owner, 2026-12-24:** The tab is called "The graph"; the owner chose it. The file is site/content/graph.md.
