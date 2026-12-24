@@ -1,3 +1,6 @@
 __pycache__/
 .hobsmith/
 public/
+
+# Drafts of posts and announcements: they stay on the computer of the owner until they are posted.
+press/

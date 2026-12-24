@@ -7,7 +7,7 @@ This site was written and designed by [Hobsmith](https://github.com/Hobsmith/hob
 - `model/`: the work items, with what became of each
 - `design/`: how the look was found
 - `facts/`: every claim on the pages, with the words that prove it
-- `site/`: the pages, for [Zola](https://www.getzola.org) (`zola --root site serve` shows them); `press/`: texts for other places
+- `site/`: the pages, for [Zola](https://www.getzola.org) (`zola --root site serve` shows them)
 - `record/`: what became of each work item, step by step, with every review in full: what was sent back, by whom and why
 - `publish/`: how the site gets online
 

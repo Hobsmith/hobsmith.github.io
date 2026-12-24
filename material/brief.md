@@ -123,6 +123,7 @@ Free fonts that may be used on the pages are in `material/fonts/`, each with its
   for Hacker News a sheet of facts and likely questions and no text to post, as its rules forbid generated text and the owner writes that post alone; answers to the ten hardest questions that will be asked there; the script of a demonstration of 90 seconds, shot by shot.
 
 **For the texts in `press/`** (24 December 2026):
+They are drafts and are not in this repository (the owner, 24 December 2026): `press/` is a folder on the owner's computer, which git leaves out.
 
 - The site is there: a text leads to a page and does not tell it over again.
 - **Models.** No text says which model made the site or the texts. The run of the demonstration is another thing: which model it was, on what computer and how long it took are facts of that run, in `material/demo/`. Whoever reads r/LocalLLaMA wants to know them, so that post names them, once. The others need not.
