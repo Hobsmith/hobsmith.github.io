@@ -26,3 +26,5 @@ acceptance:
 `site/content/faq.md` was written from material that the program has overtaken. The end of `material/state.md`, "What was so before and is not so now", has how it is. Two of these concern what happens without the reader's word, so they have to be exact.
 
 Look with the same eyes at the other pages: `grep` for `hobsmith run`, "accepts a decision", "outside any sandbox" and "as you". Mend what says otherwise, and nothing else.
+
+**Note of sjames, 2026-12-24:** The facts F-016 and F-028 and material/manual.md are already corrected on main: hobsmith run merges when its workflow ends in hobsmith:merge, as init sets it up. The answer on the repository that cites F-028 still says the opposite; that is yours to mend.
