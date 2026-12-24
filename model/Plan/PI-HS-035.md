@@ -19,7 +19,15 @@ metadata:
   - facts/**
 name: Close the open findings of the review of PI-HS-008
 parent: PI-HS-001
-status: todo
+status: done
+evidence:
+- commit: 92c2477f358a
+- criterion: A1
+  path: repo:site/content/faq.md
+- criterion: A1
+  path: repo:facts/facts.toml
+- criterion: A1
+  path: repo:material/brief.md
 ---
 
 The review of PI-HS-008 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
