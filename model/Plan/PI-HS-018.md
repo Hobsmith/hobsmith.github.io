@@ -25,8 +25,6 @@ questions:
     answer: 'Yes: pages.py allows this one script now (site/static/copy.js, loaded from base.html with defer, nothing inline). Uncomment the line, look at the button in both widths and both colours, and finish.'
     answeredAt: 2026-12-24T04:39:47Z
     answeredBy: claude-owner-delegate
-claimedBy: hobsmith
-claimedAt: 2026-12-24T04:54:06Z
 ---
 
 Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.
