@@ -22,8 +22,6 @@ acceptance:
   text: "It says what runs as the user and what confines a plugin, where the reader needs it"
 - id: A5
   text: "The page Configuration and the page How it works lead to it; it has no entry in the navigation, which is full, and it links to the manual instead of repeating it"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T07:00:40Z
 ---
 
 The owner on 24 December 2026: "We also need to document the extension mechanisms of hobsmith". The facts and the three examples are in `material/extending.md`; the reference is `material/extending-manual.md`.
