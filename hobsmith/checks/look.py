@@ -19,7 +19,7 @@ if content and os.path.isfile("site/templates/404.html"): pages.append("/404.htm
 ASK = """This is a screenshot of a web page ({where}), on a {device}, {w} pixels wide, in its {scheme} colours.{strip} Look at it as a strict art director. List only what a visitor would really see as broken or ugly:
 text over text, text cut off, contrast too weak to read, content wider than the screen, large holes where nothing is meant, uneven gaps, things that nearly align, tiny text, a broken image, a picture that has the wrong ground for these colours.
 Meant so, and no fault: everything is ink blue; a line runs down the left margin with a small ring at each section and a filled point at its end; where the text tells that work was sent back, the line turns red and makes one loop; the text column stands left of the middle with room at its right.
-Say something of these only if a part is cut off by the edge, runs over text, is broken or is badly drawn. A command that wraps in a narrow block is no fault either, unless a word is cut.
+Say something of these only if a part is cut off by the edge, runs over text, is broken or is badly drawn. A command that wraps in a narrow block is no fault either. In a block of code, of a file or of output, lines may run on past the right edge of the block: it scrolls sideways there, so what is cut at that edge is no fault, and is not to be listed.
 The picture may end before the page does; that is no fault. Do not invent faults; an empty list is a good answer.
 Answer only with JSON: {{"problems": [{{"severity": "serious" or "minor", "where": "...", "what": "..."}}]}}"""
 problems, said_so = [], []
