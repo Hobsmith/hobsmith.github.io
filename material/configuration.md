@@ -25,12 +25,24 @@ An agent knows only its brief. Hobsmith puts it together for each step from thre
 - **Steps have variants**: from the third visit on another model, or another template for a small model. Two variants can take turns, so that one can compare them.
 - Placeholders are filled in templates only, and not in skills. Say it so; do not write that a skill is a template with blanks.
 
+**One can look at it before it runs**: `hobsmith brief <item> <step>` prints the brief that the step would get now, and above it why each skill is in it. (Also in the first release after 0.2.2.) Real output, for this very page, shortened:
+
+```
+PI-HS-024: the brief of `writer` (role writer, profile writer), as it would be now
+  situation   visit 1, came from nowhere yet, verdict start
+  template    templates/write.md (no variant applies)
+  skill       facts, in full: for the role `writer`
+  skill       page-copy, in full: for the role `writer`; without `## Judge by`, which is for who judges
+  skill       result-file, in full: for every kind of work
+```
+
 ## A skill has a form
 
 A Markdown file with a head that a program reads and a body that an agent reads.
 
 - **The head says who gets it and when**: `for` names kinds of work, roles or paths, `when` a situation. Nobody has to remember to hand it out, and nobody gets all of them.
-- **The body has the same four parts each time**: Use when, Steps, Check before finishing, Lessons.
+- **The body has the same parts each time**: Use when, Steps, Check before finishing, Lessons; and Judge by, where a judge needs other words than an author.
+- **One skill, two readers.** `Steps` goes only to who writes, `Judge by` only to who judges, and what stands under any other heading to both. So the rule by which a page is sent back is known to the one who writes it. Example: `hobsmith/skills/page-copy.md`, with the heading "What sends a page back". (In the main branch since 24 December 2026, and in the first release after 0.2.2. Say it as something one has only once that release is out.)
 - **It fits the room there is**: what does not fit into the brief is listed by name, and the agent can read it when it needs it.
 - **It names its sources** in the model. When a decision changes after the skill that rests on it, `hobsmith check` says so.
 - **It learns.** An author proposes a lesson, the reviewer keeps or drops it, and with the merge Hobsmith writes the kept one into the skill, with the item that it came from. No agent can write into it by itself.
