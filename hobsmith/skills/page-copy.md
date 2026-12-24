@@ -14,6 +14,8 @@ You write or judge a page of the site.
 
 - **Before the first word**, answer in your notes: who arrives, from where, what they believe now, what they should believe after, what they do next. One answer to each.
 - Try at least eight headlines in your notes, of different kinds: what it does; what you no longer do; the moment when you come back in the morning; what is odd about it. Throw away the first three; everyone has those.
+- Leave `hobsmith/checks/look.py` alone: it takes minutes, and it runs by itself after the designer. `pages.py` is yours.
+- Evidence in your result file is a file or an element of this repository. For something in the model of Hobsmith itself, name the entry in `facts/facts.toml` that holds it, and not its id.
 - When the page is written, go through "What sends a page back" with it, section by section, and mend what you find.
 
 ## Judge by
