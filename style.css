@@ -40,6 +40,8 @@
   --fs-small:1rem; /* the foot and the captions: never smaller than the text's floor */
   --fs-nav:1.0625rem;
   --fs-log:0.85rem;
+  --fs-cmd:0.78rem; /* commands to copy on a computer: a step under the log, so "curl -fL" and its whole address (112 characters) stand on one line at 1280 */
+  --cmd-w:calc(116ch + 2 * var(--pad-block)); /* the longest command up to its pipe, its continuation indent and its padding */
   --fs-h2:1.45rem;
   --lh-text:1.6;
   --lh-head:1.2;
@@ -154,6 +156,18 @@ pre{font-family:var(--mono);font-size:var(--fs-log);line-height:1.5;font-variant
   background:var(--surface);border-radius:3px;padding:var(--s3) var(--pad-block);margin:var(--s4) 0;
   white-space:pre-wrap;overflow-wrap:break-word}
 pre code{font-size:inherit}
+/* commands to copy (a fence marked ```sh) never split a word of an address. On a
+   computer the block takes the room it needs to the right of the text column, up to
+   the window's edge less the scale's 24, in a mono a step smaller, so each address
+   is seen whole; a command longer than that goes on in a line of its own, only at a
+   space, set in by two characters, so one sees that it continues — copied, it is the
+   one line it was. On the phone it scrolls sideways (below). */
+pre:has(> code[data-lang="sh"]){white-space:pre;overflow-x:auto}
+@media (min-width:641px){
+  pre:has(> code[data-lang="sh"]){font-size:var(--fs-cmd);white-space:pre-wrap;overflow-wrap:normal;
+    text-indent:2ch each-line hanging;
+    width:max(100%,min(var(--cmd-w),calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4))))}
+}
 /* one line of a run's log; a run is a sequence in time, so it is shown as lines.
    The text begins 22 pixels in, like the other blocks, with the same space above and below.
    The lines stand close: 1.5 times the size of the type. */
