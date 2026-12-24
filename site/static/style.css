@@ -197,11 +197,16 @@ th:nth-child(2),td:nth-child(2){width:27%}
 th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:var(--s2) var(--s3) var(--s2) 0}
 td{border-bottom:1px solid var(--edge);padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
 td code{white-space:nowrap}
+/* a table of two columns (a question and its command) has no third column to
+   share with: the question takes the room, the command what it needs */
+table:not(:has(th:nth-child(3))) :is(th,td):nth-child(1){width:auto}
+table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
 figure svg{display:block;width:100%;max-width:460px;height:auto}
 figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
+figcaption code{white-space:nowrap}
 /* the two loops of the start page: one line from the left to the right, in the
    language of the line in the margin. The upright one stands where the wide
    one's words would fall under 15 pixels — below 680 pixels of window — and is
@@ -210,6 +215,17 @@ figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
 .loops .tall{display:none;max-width:340px}
 .loops text{font-family:var(--sans);fill:var(--ink)}
 .loops text.back{fill:var(--back)}
+/* the graph of The graph: one upright figure for both widths. Its viewBox is
+   340 wide, so on a 390 phone (330 of column) a unit is about a pixel and the
+   no word stands under 16 pixels; on a computer it is held to 380 pixels, so
+   they stand near the body's size. The ids in the mono, their state quiet; the
+   four things it shows (guidelines, path, handoff, trace) in the serif's
+   italic, quiet, beside what they name. */
+.graph svg{max-width:380px}
+.graph text{font-size:17px}
+.graph .id text{font-family:var(--mono);font-size:16.5px}
+.graph .id tspan{font-family:var(--sans);font-size:17px;fill:var(--quiet)}
+.graph .role text{font-size:16.5px;font-family:var(--serif);font-style:italic;fill:var(--quiet)}
 @media (max-width:679px){
   .loops .wide{display:none}
   .loops .tall{display:block}
@@ -254,4 +270,7 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   th:nth-child(1),td:nth-child(1){width:24%}
   th:nth-child(2),td:nth-child(2){width:26%}
   th:nth-child(n+2),td:nth-child(n+2){padding-left:var(--s3)}
+  table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:50%}
+  /* a command in a cell may go on below at a space, never past the cell */
+  td code{white-space:normal}
 }

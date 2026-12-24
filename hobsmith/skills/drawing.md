@@ -32,3 +32,4 @@ You draw the mark, a picture or a figure.
 
 ## Lessons
 - (PI-HS-003) When the owner quotes an exact SVG path as decided, restore it verbatim in its own viewBox; rescaling its control points to a taller box distorts the curve and reads as a redraw.
+- (PI-HS-020) For a figure that has to serve both a 390 phone and a computer, make the viewBox about as wide as the phone's text column (around 340 units) and cap the SVG's max-width on the computer; then one upright drawing keeps its words at 16 px or more on both, and you need no second version.
