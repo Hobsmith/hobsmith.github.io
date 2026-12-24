@@ -60,3 +60,16 @@ Checked by hand on the day, for those who write about it.
 - The downloads are of 0.3.0 now. What other files here call "the first release after 0.2.2" is this one: `hobsmith brief`, one skill for two readers, shared parts, `{{facts.name}}`, `hobsmith skills`, checks that a skill brings, the template and the kind for texts.
 - **`hobsmith init` needs no settings**: it takes the coding agent that is on the machine and sets it up with the model that the agent itself is set to. Tried on 24 December 2026 with Claude Code and the published program: two work items done, reviewed and merged in 3 minutes, nothing filled in.
 - It can take Claude Code, OpenCode, Copilot CLI, Pi, Antigravity and Muse Code.
+
+## How the agent is confined after `hobsmith init` (0.3.0 and 0.4.0)
+
+- `hobsmith init` asks for no bubblewrap any more, so `hobsmith check` says nothing of a sandbox on Ubuntu after a fresh start. That comes up only for whoever sets `sandbox = "bwrap"`.
+- Claude Code and Copilot CLI: they write in their workspace only and have no shell; Hobsmith runs the checks.
+- OpenCode, Pi, Antigravity and Muse Code run without a sandbox: they can do whatever you can do on this machine. `init` says so when it sets one up.
+- OpenCode can be confined with a model on the same machine; the manual says how (`hobsmith guide files`).
+
+## Hobsmith 0.4.0 (24 December 2026)
+
+- `workspace = "clone"`, `"worktree"` or `"tree"`: where the work is done. The workspace of a finished item is removed.
+- A check is stopped after an hour, or after its `timeout`.
+- `hobsmith status --usage` shows time, tokens and cost.
