@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Getting started: your first merged result — Hobsmith</title>
+<meta name="description" content="Install Hobsmith and Syscribe on Linux, make one project with the coding agent you already have, and watch a first work item get done, reviewed and merged.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hobsmith">
+<meta property="og:title" content="Getting started: your first merged result — Hobsmith">
+<meta property="og:description" content="Install Hobsmith and Syscribe on Linux, make one project with the coding agent you already have, and watch a first work item get done, reviewed and merged.">
+<meta property="og:url" content="https://hobsmith.work/getting-started/">
+<meta property="og:image" content="https://hobsmith.work/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The hob, the logo, a household spirit with a red loop at the tip of its cap, beside the words Hobsmith — a workshop you give work to.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="https://hobsmith.work/mark.svg">
+<link rel="apple-touch-icon" href="https://hobsmith.work/touch-icon.png">
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://hobsmith.work/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <a class="brand" href="https://hobsmith.work/"><img class="brand-hob" src="https://hobsmith.work/mark.svg" alt="">Hobsmith</a>
+  
+  <nav aria-label="The site">
+    <ul>
+    <li><a href="https://hobsmith.work/getting-started/" aria-current="page">Getting started</a></li>
+    <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
+    <li><a href="https://hobsmith.work/graph/">The graph</a></li>
+    <li><a href="https://hobsmith.work/skills/">Configuration</a></li>
+    <li><a href="https://hobsmith.work/demo/">The run</a></li>
+    <li><a href="https://hobsmith.work/sent-back/">Sent back</a></li>
+    <li><a href="https://hobsmith.work/faq/">Questions</a></li>
+    <li><a href="https://hobsmith.work/about/">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="page" id="main">
+
+<h1>Getting started: your first merged result</h1>
+<p class="lede"><span data-fact="F-320">At the end you have a git repository where an agent did one work item, it was checked and reviewed, and Hobsmith merged it.</span> <span data-fact="F-310">Installing took ten seconds in a clean Ubuntu.</span> <span data-fact="F-336">In one run with Claude Code, two work items were done, reviewed and merged in 3 minutes, with no setting changed;</span> your model sets the pace.</p>
+<h2 id="what-you-need-before-you-begin">What you need before you begin</h2>
+<div data-fact="F-142 F-311 F-068"><p>Hobsmith runs on Linux only; it has not been tried on Windows or macOS.</p>
+<div class="checklist">
+<ul>
+<li>Linux on x86-64: <code>uname -sm</code> prints <code>Linux x86_64</code>.</li>
+<li>git 2.40 or newer: <code>git --version</code> prints 2.40 or higher.</li>
+<li>curl: <code>curl --version</code> prints a version, not “not found”.</li>
+<li>A coding agent, set up with a model. <code>claude --version</code> (or the same for your agent) prints a version when it is installed; it is set up when it answers you in a terminal.</li>
+</ul>
+</div>
+</div>
+<h2 id="install-the-two-programs">Install the two programs</h2>
+<p><span data-fact="F-141">Hobsmith takes its work from a Syscribe model, so you install both, one file each, into <code>~/.local/bin</code>:</span></p>
+<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe &amp;&amp; cd -
+syscribe --version &amp;&amp; hobsmith --version
+</code></pre>
+<div data-fact="F-331 F-067 F-313"><p>The last line prints both versions. Syscribe must be 0.67 or newer; the older 0.66.0 is not enough. “not found” means <code>~/.local/bin</code> is not on your <code>PATH</code> yet: add it, or log in anew.</p>
+</div>
+<p><span data-fact="F-141 F-143">There are downloads for x86-64 only; on other machines, build both from their source with a current Rust and a C compiler,</span> as the <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">README</a> shows.</p>
+<h2 id="make-a-project">Make a project</h2>
+<ol class="steps">
+<li id="init">
+<p>Create a git repository and Hobsmith’s layout in it.</p>
+<div data-fact="F-352 F-353 F-354"><p>Know first what the agent may touch. Claude Code and Copilot CLI write only in their workspace and have no shell; Hobsmith runs the checks for them. OpenCode, Pi, Antigravity and Muse Code run without a sandbox and can do whatever you can do on this machine, so give them a computer that holds nothing else of value.</p>
+</div>
+<pre><code data-lang="sh">git init demo &amp;&amp; cd demo
+hobsmith init --name Demo --prefix DM
+</code></pre>
+<div data-fact="F-330 F-332 F-333"><p><code>hobsmith init</code> writes <code>hobsmith/</code> and <code>model/</code>, and never overwrites a file. It takes the coding agent on your machine (Claude Code, OpenCode, Copilot CLI, Pi, Antigravity or Muse Code) with the model that agent is set to, and tells you how the agent is confined.</p>
+</div>
+</li>
+<li id="check">
+<p>Check the settings.</p>
+<pre><code data-lang="sh">hobsmith check
+</code></pre>
+<p><span data-fact="F-334">It says “configuration ok”, or what is missing.</span></p>
+<div data-fact="F-069 F-335 F-093"><p>Everything else that can be set lives in text files, and there are many. You need none of them now. When you do, start your coding agent in <code>demo</code> and tell it to run <code>hobsmith guide setup</code> and set up the project with you; doing it by hand means reading the same text and writing the files yourself.</p>
+</div>
+</li>
+</ol>
+<h2 id="give-it-one-piece-of-work">Give it one piece of work</h2>
+<p>A requirement says what you want; a work item, what is to be done for it.</p>
+<ol class="steps cont" start="3">
+<li id="requirement">
+<p>Write the requirement.</p>
+<pre><code data-lang="sh">cat &gt; model/Requirements/REQ-DM-001.md &lt;&lt;&#39;END&#39;
+---
+type: Requirement
+id: REQ-DM-001
+name: &quot;Counting a text file&quot;
+status: draft
+reqDomain: software
+---
+
+The program shall count the lines, the words and the characters of a text file.
+END
+</code></pre>
+</li>
+<li id="work-item">
+<p>Write the work item.</p>
+<pre><code data-lang="sh">cat &gt; model/Plan/PI-DM-001.md &lt;&lt;'END'
+---
+type: PlanningItem
+id: PI-DM-001
+name: "Say exactly what is counted"
+status: to<wbr>do
+itemType: task
+achieves: [REQ-DM-001]
+acceptance:
+  - id: A1
+    text: "Requirements say what is printed, what a word is, and what happens when the file does not exist"
+metadata:
+  - type: Hobsmith::WorkItem
+    kind: model-work
+---
+
+Break REQ-DM-001 down into three or four requirements that can be tested.
+END
+</code></pre>
+<p><span data-fact="F-319">A work item without a parent needs <code>achieves</code>, the requirement it serves.</span></p>
+</li>
+<li id="commit">
+<p>Commit both.</p>
+<pre><code data-lang="sh">git add -A &amp;&amp; git commit -m &quot;Begin&quot;
+</code></pre>
+<p><span data-fact="F-318">Agents begin from a commit; without one, <code>hobsmith drive</code> refuses the repository.</span></p>
+</li>
+</ol>
+<h2 id="let-it-run">Let it run</h2>
+<div data-fact="F-006 F-013 F-333"><p>From here on, agents write files and run commands, confined as <code>hobsmith/profiles.toml</code> says. Each works in a workspace, never in your own checkout, and Hobsmith merges only a result that passed your checks and the review.</p>
+</div>
+<div data-fact="F-039 F-041 F-326"><p><strong>Read this first.</strong> If <code>hobsmith/profiles.toml</code> says <code>sandbox = "none"</code>, nothing confines the agent: it can do whatever you can do on this machine, use every sign-in and key stored here, and reach your network at home. <code>hobsmith check</code> warns about it.</p>
+</div>
+<ol class="steps cont" start="6">
+<li id="drive">
+<p>Start the drive.</p>
+<pre><code data-lang="sh">hobsmith drive
+</code></pre>
+<p><span data-fact="F-320">It works until everything is done or waits for you. For this item it ends with the line:</span></p>
+<div class="logline"><code>PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow)</code></div>
+</li>
+<li id="merged">
+<p>See the merge in your history.</p>
+<pre><code data-lang="sh">git log --oneline
+</code></pre>
+<p><span data-fact="F-320">Among the newest lines stands “Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)”: the agent’s requirements are in <code>model/Requirements</code>.</span></p>
+</li>
+</ol>
+<h2 id="next">Next</h2>
+<p><span data-fact="F-323">Give it work on your code: add a kind with your build and your tests, as step 3 of <code>hobsmith guide setup</code> says, and write one small work item of that kind.</span> To see what happened to your item on its way, read <a href="https://hobsmith.work/how-it-works/">how a work item goes through the workflow</a>.</p>
+<p><span data-fact="F-329">Stuck? Open an issue with what you did, what you expected and what happened; take private paths and names out of logs first.</span> <a rel="external" href="https://github.com/Hobsmith/hobsmith/issues">Ask in an issue</a>.</p>
+
+
+</main>
+<footer class="site-foot">
+  <p data-fact="F-125">Made with <a href="https://github.com/Hobsmith/hobsmith">Hobsmith</a> — <a href="https://hobsmith.work/about/#how-this-site-was-made">how this site is made</a>.</p>
+</footer><script src="https://hobsmith.work/copy.js" defer></script>
+</body>
+</html>

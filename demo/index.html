@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>The run — Hobsmith</title>
-<meta name="description" content="A real run of the demonstration, with its log: what was done, what was sent back, and what was merged.">
+<title>A real run: sent back twice, then merged — Hobsmith</title>
+<meta name="description" content="One evening&#39;s run from its own log: what a person wrote, what the agents did alone, what the review sent back, and the code that was merged.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hobsmith">
-<meta property="og:title" content="The run — Hobsmith">
-<meta property="og:description" content="A real run of the demonstration, with its log: what was done, what was sent back, and what was merged.">
+<meta property="og:title" content="A real run: sent back twice, then merged — Hobsmith">
+<meta property="og:description" content="One evening&#39;s run from its own log: what a person wrote, what the agents did alone, what the review sent back, and the code that was merged.">
 <meta property="og:url" content="https://hobsmith.work/demo/">
 <meta property="og:image" content="https://hobsmith.work/share.png">
 <meta property="og:image:width" content="1200">
@@ -29,32 +29,180 @@
   
   <nav aria-label="The site" class="from-end">
     <ul>
+    <li><a href="https://hobsmith.work/getting-started/">Getting started</a></li>
     <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
     <li><a href="https://hobsmith.work/graph/">The graph</a></li>
     <li><a href="https://hobsmith.work/skills/">Configuration</a></li>
     <li><a href="https://hobsmith.work/demo/" aria-current="page">The run</a></li>
     <li><a href="https://hobsmith.work/sent-back/">Sent back</a></li>
+    <li><a href="https://hobsmith.work/faq/">Questions</a></li>
     <li><a href="https://hobsmith.work/about/">About</a></li>
     </ul>
   </nav>
 </header>
 <main class="page" id="main">
 
-<h1>The run</h1>
-<p>The demonstration is a real run, with nothing changed but private paths and the name of a person. One person wrote the requirement and the first work item; everything after that was done without them, by one local model on a desktop computer. From the first line to the last, the run took <span data-fact="F-049">563 seconds</span> and ended with two merged results.</p>
-<p>The first work item was sent back once, as something was missing: <span data-fact="F-056">attempt 5 of the first work item was sent back, as something was missing</span> — five of its tests were neither files in the result nor elements of the model. The second work item was made by the workflow, of a remark the review of the first one had left open; <span data-fact="F-050">no person wrote it; its first result was sent back by the review, and the second was merged</span>.</p>
-<p>The second work item shows the send-back:</p>
+<h1>A real run: sent back twice, then merged</h1>
+<p><span data-fact="F-013">Hobsmith takes work items from a Syscribe model, has AI agents do them, checks and reviews every result, and merges what passes.</span> This page follows one such run from its own log; <a href="https://hobsmith.work/how-it-works/">How it works</a> tells the path of a work item in general.</p>
+<div data-fact="F-047 F-048 F-049"><p>On 23 December 2026 a person wrote one requirement and one work item for a small Python tool, and started Hobsmith. Everything after that was done without them, by one local model on a desktop computer. The run took 563 seconds and ended with two merged results. Nothing on this page is changed but private paths and the name of a person.</p>
+</div>
+<figure data-fact="F-057"><a class="shot-link" href="/img/run-web-light.png"><picture><source srcset="/img/run-web-dark.png" media="(prefers-color-scheme: dark)"><img src="/img/run-web-light.png" alt="The page of hobsmith web during the run. Running now: PI-DM-002, Close the open findings of the review of PI-DM-001, at its review for 3 minutes. Below it the steps Author, Automatic checks, Review and Merge, with a line from Review back to Author marked changes needed. Under Finished lately: PI-DM-001, Count lines, words and characters of a file, done." width="720" height="1240"></picture></a><figcaption><code>hobsmith web</code> during the run. The second work item is at its review; the line from Review back up to Author is the way its first result had already gone. The first item stands under “Finished lately”.</figcaption></figure>
+<p><a href="https://hobsmith.work/demo/#the-whole-log">Read the whole log</a>, or follow it below, step by step.</p>
+<div data-fact="F-054"><p>Two starts before this run did not get going, for the settings of that computer; <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/demo/history-1.txt">the whole log of the first work item</a> has them.</p>
+</div>
+<h2 id="the-person-wrote-two-files">The person wrote two files</h2>
+<div data-fact="F-048 F-012"><p>Both are plain text files in the project’s Syscribe model, which keeps requirements and work items in a git repository. The requirement says what the tool shall do:</p>
+</div>
+<pre><code data-lang="text">When it is given the path of a text file, the tool shall print the number of lines, words and characters of that file, in this order,
+separated by one space.
+</code></pre>
+<p>The work item says how the result will be checked, and which files the agent may write:</p>
+<pre><code data-lang="yaml">acceptance:
+  - id: A1
+    text: &quot;`python3 src/count.py FILE` prints lines, words and characters, separated by one space&quot;
+  - id: A2
+    text: &quot;A file that does not exist gives a message on standard error and exit code 1&quot;
+  - id: A3
+    text: &quot;Unit tests cover an empty file, a file without a last newline, and non-ASCII text&quot;
+metadata:
+- type: Hobsmith::WorkItem
+  kind: code
+  writes: [&quot;src/count.py&quot;, &quot;tests/test_count.py&quot;]
+</code></pre>
+<h2 id="the-first-result-was-sent-back-before-anyone-read-it">The first result was sent back before anyone read it</h2>
+<div data-fact="F-341 F-056 F-349"><p>The run in the log begins at 10:01:23. The agent’s first result named its tests as Python names, and the evidence for an acceptance criterion must be a file or an element of the model. Hobsmith checked that itself and sent the result back:</p>
+</div>
+<div class="logline"><code>PI-DM-001: attempt 5 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-001: attempt 5 is sent back, as something is missing: A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an element of the model; …</code></div>
+<div class="logline"><code>PI-DM-001: attempt 6 with author (llamacpp/qwen4-35b)</code></div>
+<div class="logline"><code>PI-DM-001: goes on with the session of its last attempt</code></div>
+<div data-fact="F-350 F-099"><p>The next attempt went on in the same session, and named the files. The merged result carries that evidence, one line for each acceptance criterion:</p>
+</div>
+<pre><code data-lang="text">Hobsmith-Evidence: A1 | src/count.py | tests/test_count.py
+Hobsmith-Evidence: A2 | src/count.py | tests/test_count.py
+Hobsmith-Evidence: A3 | tests/test_count.py
+</code></pre>
+<h2 id="the-review-ran-the-code-instead-of-reading-the-report">The review ran the code instead of reading the report</h2>
+<div data-fact="F-132 F-343 F-344 F-342"><p>The tests passed in the gate, and then a reviewer took the result, in a session of its own. It ran all 9 tests itself, and broke copies of the code on purpose: the tests caught every change to the core behaviour. It passed the result, with one finding that did not block it:</p>
+</div>
+<pre><code data-lang="text">- [minor] src/count.py:26-28 and src/count.py:36-39: Two error branches the author added beyond the item&#39;s scope have no test coverage: the usage branch (wrong number of arguments) and the invalid-UTF-8 branch (UnicodeDecodeError). Both work correctly at this commit (verified by hand: usage message and &#39;not valid UTF-8 text&#39; message on stderr, exit code 1 each), but a refactor could break them silently — e.g. dropping the UnicodeDecodeError handler would replace the friendly message with a traceback.
+</code></pre>
+<h2 id="a-remark-of-the-review-became-a-work-item">A remark of the review became a work item</h2>
+<div data-fact="F-346 F-050 F-139"><p>No person wrote the second work item. The workflow merged the first result and made its open finding a work item of its own, which says where it came from:</p>
+</div>
+<pre><code data-lang="yaml">name: Close the open findings of the review of PI-DM-001
+acceptance:
+- id: A1
+  text: The finding at src/count.py:26-28 and src/count.py:36-39 is closed, or the note says why it stays
+
+Follow-up of the review of PI-DM-001, by Hobsmith&#39;s workflow.
+</code></pre>
+<h2 id="the-tests-passed-with-the-code-broken-so-the-review-sent-them-back">The tests passed with the code broken, so the review sent them back</h2>
+<div data-fact="F-351 F-345 F-138"><p>The agent added the two tests, following the finding’s Check to the letter. The reviewer deleted the usage branch on a copy of the code, and the new test stayed green: the tests asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three.</p>
+</div>
 <div class="logline"><code>PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)</code></div>
 <div class="logline"><code>PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)</code></div>
 <div class="logline"><code>PI-DM-002: reviewer verdict `revise` with 1 finding(s)</code></div>
 <div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-002: the review sent the result back (round 1)</code></div>
 <div class="logline"><code>PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)</code></div>
-<div class="logline"><code>PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)</code></div>
-<div class="logline"><code>PI-DM-002: reviewer verdict `pass` with 0 finding(s)</code></div>
-<div class="logline"><code>PI-DM-002: passed; result on branch hobsmith/PI-DM-002</code></div>
-<p><span data-fact="F-051">The tests of the first result asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three</span>. The review said so, and sent the result back; the second attempt fixed the tests. <span data-fact="F-052">The final review verified independently on the checkout (11 tests pass) and by mutation on a copy that deleting a branch of the author’s code fails the matching test, and the restored copy is green again</span>.</p>
-<p><span data-fact="F-054">The failed starts are in the history too: the sandbox did not work on this Ubuntu, and then a test had hidden the settings of the agent, so that it did not know the model</span>. A run that shows its failures is worth more than one that shows only its wins.</p>
-<p><a class="btn" href="https://hobsmith.work/how-it-works/">How it works</a></p>
+<p>The finding that blocked it ends with what to do:</p>
+<pre><code data-lang="text">Check: Strengthen the assertions so a traceback fails: e.g. assertIn(&#39;usage&#39;, result.stderr) in test_no_argument and assertIn(&#39;not valid UTF-8&#39;, result.stderr) in test_invalid_utf8_file (or assertNotIn(&#39;Traceback&#39;, result.stderr) in both). Then repeat the mutation: delete each branch from src/count.py and confirm the corresponding test fails.
+</code></pre>
+<figure data-fact="F-348"><a class="shot-link" href="/img/run-technical.png"><img src="/img/run-technical.png" alt="The technical view of PI-DM-002 in hobsmith web, dark. At the top: reviewer #2, model qwen4-35b, running. In the middle the workflow as a graph: Author, try 2 of 4; Gate, ran ×2; Review, live, try 2 of 3; an orange line from the revise diamond back up to Author, marked revise ×1. At the bottom the trace: author done, gate pass, review revise with its reason, author done, gate pass." width="1200" height="1000"></a><figcaption>The technical view of <code>PI-DM-002</code> while its second review ran. Look at the orange line on the left: the way back from the review to the author, taken once (<code>revise ×1</code>). The trace below gives the reason, in the reviewer's own words.</figcaption></figure>
+<h2 id="the-second-attempt-held-when-the-reviewer-broke-the-code">The second attempt held when the reviewer broke the code</h2>
+<p>The agent made both tests ask for the message itself, and for no traceback:</p>
+<pre><code data-lang="python">    def test_no_argument(self):
+        result = subprocess.run([sys.executable, SRC],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        # A traceback would also exit 1 with stderr output, so require the
+        # friendly usage message and no traceback (the usage branch).
+        self.assertIn(&quot;usage&quot;, result.stderr)
+        self.assertNotIn(&quot;Traceback&quot;, result.stderr)
+        self.assertEqual(result.stdout, &quot;&quot;)
+</code></pre>
+<div data-fact="F-052 F-347"><p>The second reviewer did not take that on trust. It ran the tests on the checkout, deleted each error branch on a copy, saw the matching test fail, and passed the result with no findings:</p>
+</div>
+<pre><code data-lang="text">Verified independently on the checkout (11 tests pass) and by mutation on a copy in (a temporary folder) deleting the &#39;if len(argv) != 2&#39; branch fails test_no_argument, deleting the &#39;except UnicodeDecodeError&#39; handler fails test_invalid_utf8_file, and the restored copy is green again.
+</code></pre>
+<div data-fact="F-053"><p>In this run, on that checkout, all 11 tests of the project pass: 10 that the agent wrote in <code>test_count.py</code>, and 1 in <code>test_start.py</code> that stood there before.</p>
+</div>
+<h2 id="the-code-that-was-merged">The code that was merged</h2>
+<p>This is <code>src/count.py</code> as the agent wrote it. The two error branches that the second work item was about are <code>if len(argv) != 2</code> and <code>except UnicodeDecodeError</code>.</p>
+<pre><code data-lang="python">#!/usr/bin/env python3
+&quot;&quot;&quot;Count the lines, words and characters of a UTF-8 text file.
+
+Usage: python3 src/count.py FILE
+
+Prints three numbers separated by one space: the number of lines, words
+and characters. A line is a piece of text that ends in a newline, as
+`wc -l` counts it, so a last line without a newline is not counted.
+Words are maximal runs of non-whitespace characters, as `wc -w` counts
+them. Characters are Unicode characters of the UTF-8 text, not bytes.
+&quot;&quot;&quot;
+
+import sys
+
+
+def count(text):
+    &quot;&quot;&quot;Return the (lines, words, characters) of the given text.&quot;&quot;&quot;
+    lines = text.count(&quot;\n&quot;)
+    words = len(text.split())
+    characters = len(text)
+    return lines, words, characters
+
+
+def main(argv):
+    &quot;&quot;&quot;Print the counts of the file named in argv[1]; return an exit code.&quot;&quot;&quot;
+    if len(argv) != 2:
+        print(&quot;usage: count.py FILE&quot;, file=sys.stderr)
+        return 1
+    path = argv[1]
+    try:
+        with open(path, encoding=&quot;utf-8&quot;) as handle:
+            text = handle.read()
+    except OSError as exc:
+        print(&quot;count.py: {}: {}&quot;.format(path, exc.strerror), file=sys.stderr)
+        return 1
+    except UnicodeDecodeError:
+        print(&quot;count.py: {}: not valid UTF-8 text&quot;.format(path),
+              file=sys.stderr)
+        return 1
+    lines, words, characters = count(text)
+    print(&quot;{} {} {}&quot;.format(lines, words, characters))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main(sys.argv))
+</code></pre>
+<h2 id="the-whole-log">The whole log</h2>
+<div data-fact="F-049"><p>This is what <code>hobsmith drive</code> printed, from the start to the end: 563 seconds, two merged results.</p>
+</div>
+<pre><code data-lang="run">PI-DM-001: attempt 5 with author (llamacpp/qwen4-35b)
+PI-DM-001: attempt 5 is sent back, as something is missing: A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an element of the model; A2: `tests.test_count.CountTest.test_missing_file` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_empty_file` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_no_last_newline` is neither a file here nor an element of the model; A3: `tests.test_count.CountTest.test_non_ascii_characters_not_bytes` is neither a file here nor an element of the model
+PI-DM-001: attempt 6 with author (llamacpp/qwen4-35b)
+PI-DM-001: goes on with the session of its last attempt
+PI-DM-001: reviewer 1 with reviewer (llamacpp/qwen4-35b)
+PI-DM-001: reviewer verdict `pass` with 1 finding(s)
+PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow; its open findings are in PI-DM-002)
+PI-DM-001: done (its review branch is merged)
+PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)
+PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)
+PI-DM-002: reviewer verdict `revise` with 1 finding(s)
+PI-DM-002: the review sent the result back (round 1)
+PI-DM-002: attempt 2 with author (llamacpp/qwen4-35b)
+PI-DM-002: reviewer 2 with reviewer (llamacpp/qwen4-35b)
+PI-DM-002: reviewer verdict `pass` with 0 finding(s)
+PI-DM-002: passed; result on branch hobsmith/PI-DM-002 (every gate check passed, and the review passed; merged by the workflow)
+PI-DM-002: done (its review branch is merged)
+passed     PI-DM-001  hobsmith/PI-DM-001
+passed     PI-DM-002  hobsmith/PI-DM-002
+</code></pre>
+<h2 id="this-site-was-made-the-same-way">This site was made the same way</h2>
+<div data-fact="F-125 F-134 F-149 F-120 F-146 F-147"><p>The page you are reading went through a workflow like the one above: a writer, a designer, checks that are programs, and reviews by sessions that did not write it, each of which could send it back. The <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">repository of this site</a> shows the whole project, driven by Hobsmith; <a href="https://hobsmith.work/about/#how-this-site-was-made">About</a> tells how.</p>
+</div>
+<p><a class="btn" href="https://hobsmith.work/how-it-works/">See how a work item goes through Hobsmith</a></p>
 
 
 </main>

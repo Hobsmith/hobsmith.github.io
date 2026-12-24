@@ -29,11 +29,13 @@
   
   <nav aria-label="The site">
     <ul>
+    <li><a href="https://hobsmith.work/getting-started/">Getting started</a></li>
     <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
     <li><a href="https://hobsmith.work/graph/">The graph</a></li>
     <li><a href="https://hobsmith.work/skills/">Configuration</a></li>
     <li><a href="https://hobsmith.work/demo/">The run</a></li>
     <li><a href="https://hobsmith.work/sent-back/">Sent back</a></li>
+    <li><a href="https://hobsmith.work/faq/">Questions</a></li>
     <li><a href="https://hobsmith.work/about/">About</a></li>
     </ul>
   </nav>
@@ -71,7 +73,7 @@ on = { pass = &quot;look&quot;, fail = &quot;designer&quot; }
 </div>
 </div>
 </div>
-<div data-fact="F-283"><p>A check runs as you, outside of an agent’s sandbox. It can do what you can do on that machine, so commit only commands you would run yourself.</p>
+<div data-fact="F-283 F-372"><p>A check runs as you, outside of an agent’s sandbox, unless its environment has <code>confined = true</code> (Linux 6.7 or newer). Unconfined, it can do what you can do on that machine, so commit only commands you would run yourself.</p>
 </div>
 <h2 id="a-script-s-last-line-chooses-the-next-step">A script’s last line chooses the next step</h2>
 <div data-fact="F-275 F-277"><p>A check says pass or fail. A command step can say more, in words of its own. The visual check of this office, <code>look</code>, takes pictures of a changed page and has a model look at them. It ends with one of two answers, <code>pass</code> or <code>ugly</code>, and the workflow sends the page on or back by that word.</p>

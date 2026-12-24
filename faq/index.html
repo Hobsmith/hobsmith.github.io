@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Questions and answers — Hobsmith</title>
+<meta name="description" content="What Hobsmith needs, what it does to your repository and your machine, which models it takes, and whom it is not for. Short, true answers.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hobsmith">
+<meta property="og:title" content="Questions and answers — Hobsmith">
+<meta property="og:description" content="What Hobsmith needs, what it does to your repository and your machine, which models it takes, and whom it is not for. Short, true answers.">
+<meta property="og:url" content="https://hobsmith.work/faq/">
+<meta property="og:image" content="https://hobsmith.work/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The hob, the logo, a household spirit with a red loop at the tip of its cap, beside the words Hobsmith — a workshop you give work to.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="https://hobsmith.work/mark.svg">
+<link rel="apple-touch-icon" href="https://hobsmith.work/touch-icon.png">
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://hobsmith.work/fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://hobsmith.work/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="site-head">
+  <a class="brand" href="https://hobsmith.work/"><img class="brand-hob" src="https://hobsmith.work/mark.svg" alt="">Hobsmith</a>
+  
+  <nav aria-label="The site" class="from-end">
+    <ul>
+    <li><a href="https://hobsmith.work/getting-started/">Getting started</a></li>
+    <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
+    <li><a href="https://hobsmith.work/graph/">The graph</a></li>
+    <li><a href="https://hobsmith.work/skills/">Configuration</a></li>
+    <li><a href="https://hobsmith.work/demo/">The run</a></li>
+    <li><a href="https://hobsmith.work/sent-back/">Sent back</a></li>
+    <li><a href="https://hobsmith.work/faq/" aria-current="page">Questions</a></li>
+    <li><a href="https://hobsmith.work/about/">About</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="page" id="main">
+
+<h1>Questions and answers</h1><p class="lede">What Hobsmith needs, what it does to your repository and your machine, why to trust a result, and whom it is not for. The first sentence of each answer is the answer.</p>
+<nav class="contents" aria-label="The questions on this page">
+  <ul>
+    <li><span class="contents-group">Before you begin</span>
+      <ul>
+        <li><a href="#what-do-i-need">What do I need?</a></li>
+        <li><a href="#on-ubuntu-the-sandbox-does-not-start-what-do-i-do">On Ubuntu the sandbox does not start. What do I do?</a></li>
+        <li><a href="#which-models-work-can-i-use-my-own">Which models work? Can I use my own?</a></li>
+        <li><a href="#can-the-author-and-the-reviewer-be-different-models">Can the author and the reviewer be different models?</a></li>
+        <li><a href="#do-i-have-to-give-up-opencode-or-claude-code">Do I have to give up OpenCode or Claude Code?</a></li>
+        <li><a href="#how-long-does-it-take">How long does it take?</a></li>
+      </ul>
+    </li>
+    <li><span class="contents-group">Your repository and your machine</span>
+      <ul>
+        <li><a href="#what-does-it-do-to-my-repository">What does it do to my repository?</a></li>
+        <li><a href="#does-anything-leave-my-computer">Does anything leave my computer?</a></li>
+        <li><a href="#you-let-ai-run-commands-on-my-machine-what-stops-one-mistake-from-ruining-my-week">You let AI run commands on my machine. What stops one mistake from ruining my week?</a></li>
+      </ul>
+    </li>
+    <li><span class="contents-group">Why trust the result</span>
+      <ul>
+        <li><a href="#this-is-a-prompt-wrapper-with-a-git-log-why-should-i-believe-yours">This is a prompt wrapper with a git log. Why should I believe yours?</a></li>
+        <li><a href="#an-llm-reviewing-an-llm-is-a-coin-flip-why-trust-the-review">An LLM reviewing an LLM is a coin flip. Why trust the review?</a></li>
+        <li><a href="#my-work-has-to-show-why-the-code-is-as-it-is-will-an-ai-in-my-model-make-the-trail-worse">My work has to show why the code is as it is. Will an AI in my model make the trail worse?</a></li>
+      </ul>
+    </li>
+    <li><span class="contents-group">Why this, and not what you have</span>
+      <ul>
+        <li><a href="#my-agent-makes-an-app-in-one-go-why-would-i-need-this">My agent makes an app in one go. Why would I need this?</a></li>
+        <li><a href="#how-is-it-different-from-a-chat-with-a-coding-agent">How is it different from a chat with a coding agent?</a></li>
+        <li><a href="#how-is-it-different-from-openclaw">How is it different from OpenClaw?</a></li>
+        <li><a href="#the-settings-are-a-pile-of-text-files-do-i-have-to-learn-them-first">The settings are a pile of text files. Do I have to learn them first?</a></li>
+        <li><a href="#whom-is-it-not-for">Whom is it not for?</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<span id="continue-reading"></span><h2 id="before-you-begin">Before you begin</h2>
+<h3 id="what-do-i-need">What do I need?</h3>
+<div data-fact="F-142 F-311 F-188"><p>Linux on x86-64, git 2.40 or newer, curl, and a coding agent that is set up with a model. You need no Rust and no compiler: Hobsmith and Syscribe are one downloaded file each.</p>
+</div>
+<div data-fact="F-013 F-331 F-067"><p>Syscribe is the program that keeps your requirements and work items, and Hobsmith takes its work from it. It must be version 0.67 or newer; the older 0.66.0 is not enough. This installs the newest:</p>
+</div>
+<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+chmod +x syscribe &amp;&amp; cd -
+syscribe --version
+</code></pre>
+<div data-fact="F-313 F-143 F-314 F-068"><p>If the shell says “not found”, put <code>~/.local/bin</code> on your <code>PATH</code>, or log in anew. On a machine that is not x86-64, build it from its source with a current Rust and a C compiler:</p>
+<pre><code data-lang="sh">cargo install --locked --git https://github.com/sjames/syscribe --tag v0.67.1 syscribe
+</code></pre>
+<p>Hobsmith has not been tried on Windows or macOS.</p>
+</div>
+<p><a href="https://hobsmith.work/getting-started/">Getting started</a> installs Hobsmith beside it and takes you to a first merged result.</p>
+<h3 id="on-ubuntu-the-sandbox-does-not-start-what-do-i-do">On Ubuntu the sandbox does not start. What do I do?</h3>
+<div data-fact="F-359 F-360"><p>After <code>hobsmith init</code> nothing stops: <code>init</code> sets up no bubblewrap, so <code>hobsmith check</code> says nothing of a sandbox on Ubuntu. The stop comes only once you set <code>sandbox = "bwrap"</code>.</p>
+</div>
+<div data-fact="F-352 F-353 F-361"><p><strong>Know how your agent runs before your first item.</strong> Claude Code and Copilot CLI write in their workspace only and have no shell; Hobsmith runs the checks. OpenCode, Pi, Antigravity and Muse Code run without a sandbox: they can do whatever you can do on this machine, and <code>init</code> says so when it sets one of them up.</p>
+</div>
+<div data-fact="F-039 F-357 F-358 F-322"><p>To confine OpenCode, set <code>sandbox = "bwrap"</code> and give bubblewrap (<code>bwrap</code>) an AppArmor profile that grants it <code>userns</code>. Without that profile, Ubuntu’s AppArmor forbids what bubblewrap needs, so the run stops with “OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine”, and <code>hobsmith check</code> names it.</p>
+</div>
+<div data-fact="F-357 F-039 F-041 F-326"><p>The other way out is <code>sandbox = "none"</code> in <code>hobsmith/profiles.toml</code>. <strong>Know what it means before you set it:</strong> nothing confines the agent. It can do whatever you can do on that machine, use every sign-in and key stored there, and reach your network at home. <code>hobsmith check</code> warns about it each time.</p>
+</div>
+<h3 id="which-models-work-can-i-use-my-own">Which models work? Can I use my own?</h3>
+<div data-fact="F-115 F-332 F-030"><p>Any model your coding agent can use. Hobsmith has no agent of its own: it starts the tool that a profile names, and that tool talks to the model. <code>hobsmith init</code> takes the agent on your machine as it is, with the model that agent is set to. Later, in <code>hobsmith/profiles.toml</code>, each profile names a tool and a model.</p>
+</div>
+<div data-fact="F-035 F-036 F-037"><p>A model on your own machine works through a model server, which you start: Hobsmith does not install or start models. OpenCode with a local or a hosted model, and Claude Code, are the agents that have done the most work so far.</p>
+</div>
+<h3 id="can-the-author-and-the-reviewer-be-different-models">Can the author and the reviewer be different models?</h3>
+<div data-fact="F-030 F-129 F-130"><p>Yes, and they should be. Each step of a workflow names a profile, and each profile names a model; <code>hobsmith check</code> warns when a judge shares the author’s model, because a model reviewing its own output approves too readily.</p>
+</div>
+<div data-fact="F-091 F-033 F-216"><p>A large hosted model can judge the hard cases while a local one does the many hours of writing, or the other way round. A kind of work can be kept to local models alone. A step can also change its model as it goes, to a stronger one from the third visit on, for example.</p>
+</div>
+<h3 id="do-i-have-to-give-up-opencode-or-claude-code">Do I have to give up OpenCode or Claude Code?</h3>
+<div data-fact="F-114 F-112 F-113"><p>No. You keep the agent you like, and Hobsmith starts it. The agent does one session well: it reads, writes, runs and tries again until it thinks that it is done. Hobsmith is the loop around those sessions: which work is next, whether the result holds, whether it goes back, when it is merged, when you are asked.</p>
+</div>
+<div data-fact="F-114 F-122"><p>You can give another agent, or another model, to each step. A tool is joined by an adapter, and more can be added. What the tool learns to do better, the outer loop gets as well.</p>
+</div>
+<h3 id="how-long-does-it-take">How long does it take?</h3>
+<p><span data-fact="F-071">Longer than a chat: each work item goes through writing, checks and a review, and often back again.</span> <span data-fact="F-336">In one run with Claude Code, two work items were done, reviewed and merged in 3 minutes.</span> <span data-fact="F-049 F-048">In the demonstration, one local model on a desktop computer took 563 seconds for two merged results.</span> Those were single runs on single computers; your model and your work set the pace.</p>
+<div data-fact="F-071 F-025 F-005 F-092"><p>The time is no loss when you are not waiting for it. Hobsmith is meant for work that may take the night: <code>hobsmith drive</code> goes on by itself until what is left waits for a person or is blocked, and every loop has a limit, so it does not try for ever. In the morning there is a list of what was done, what was sent back and what needs an answer.</p>
+</div>
+<h2 id="your-repository-and-your-machine">Your repository and your machine</h2>
+<h3 id="what-does-it-do-to-my-repository">What does it do to my repository?</h3>
+<div data-fact="F-330 F-135 F-006"><p>It adds two folders, works on clones, and merges into your branch only what passed. <code>hobsmith init</code> writes <code>hobsmith/</code> and <code>model/</code> and never overwrites a file. For each work item, Hobsmith records in the model with a commit that it took the item, and the agent works in a clone of your repository, never in your own checkout. Its result travels on a branch named <code>hobsmith/&lt;id&gt;</code>.</p>
+</div>
+<div data-fact="F-370 F-008 F-007"><p>As <code>hobsmith init</code> sets it up, a result that passed your checks and the review is merged into your branch, on your machine; Hobsmith never pushes to a shared remote on its own. No agent can change the <code>hobsmith/</code> folder, so no agent can change its own rules or checks.</p>
+</div>
+<div data-fact="F-371 F-028"><p>To keep the merge for yourself, make the last step of the workflow <code>hobsmith:hold</code> in place of <code>hobsmith:merge</code>. A result that passed then waits on its branch <code>hobsmith/&lt;id&gt;</code> until you run <code>hobsmith accept &lt;item&gt;</code>.</p>
+</div>
+<h3 id="does-anything-leave-my-computer">Does anything leave my computer?</h3>
+<div data-fact="F-034 F-033"><p>Only what you send to a hosted model. Hobsmith is not a hosted service: there is no account, and it sends nothing to its author. What goes to a hosted model leaves the machine; with <code>containment = ["local"]</code>, a kind of work is kept to local models.</p>
+</div>
+<div data-fact="F-356 F-039 F-353 F-041 F-043"><p>In the sandbox (<code>sandbox = "bwrap"</code>), an agent reaches only the hosts you name in <code>hobsmith/profiles.toml</code>, such as your own model server. Without the sandbox it reaches whatever you can reach, and OpenCode, Pi, Antigravity and Muse Code run without one after <code>hobsmith init</code>. The page of <code>hobsmith web</code> decides in your name. It listens on this machine only, and its address holds a token: do not pass that address on.</p>
+</div>
+<h3 id="you-let-ai-run-commands-on-my-machine-what-stops-one-mistake-from-ruining-my-week">You let AI run commands on my machine. What stops one mistake from ruining my week?</h3>
+<div data-fact="F-352 F-039 F-006 F-007 F-008"><p>Claude Code and Copilot CLI write in their workspace only and have no shell. OpenCode with <code>sandbox = "bwrap"</code> is confined to its workspace and to the hosts you name. The workspace is a clone, so a bad result stays on its branch. The agent cannot change the rules that judge it, and Hobsmith pushes nothing to a shared remote on its own.</p>
+</div>
+<div data-fact="F-353 F-039 F-372 F-042 F-041"><p><strong>What is not confined:</strong> after <code>hobsmith init</code>, OpenCode, Pi, Antigravity and Muse Code run without a sandbox, and so does any agent with <code>sandbox = "none"</code>: it can do whatever you can do on that computer. Your checks run as you, unless their environment has <code>confined = true</code> (Linux 6.7 or newer): then they have their workspace and what you name, and none of your other files, keys or network. We recommend a computer that holds nothing else of value, because agents run commands. That is no sandbox: an agent there can still reach your network at home and use every sign-in and key stored on it, so keep only what the work needs there.</p>
+</div>
+<h2 id="why-trust-the-result">Why trust the result</h2>
+<h3 id="this-is-a-prompt-wrapper-with-a-git-log-why-should-i-believe-yours">This is a prompt wrapper with a git log. Why should I believe yours?</h3>
+<div data-fact="F-011 F-051 F-052"><p>Do not believe it; read the log. <code>hobsmith history &lt;item&gt;</code> shows every attempt, every check and every review of an item. In the demonstration, the review sent a result back because its tests would have passed with a program that crashes. The final review deleted a branch of the author’s code on a copy and saw the matching test fail.</p>
+</div>
+<p><a href="https://hobsmith.work/demo/">Read the run</a>, from the work item a person wrote to the last merge.</p>
+<h3 id="an-llm-reviewing-an-llm-is-a-coin-flip-why-trust-the-review">An LLM reviewing an LLM is a coin flip. Why trust the review?</h3>
+<div data-fact="F-126 F-004"><p>Your own tests decide first: the gate runs your commands before any review reads the result, and a failure goes back to the author with the command’s output. The review comes after, by an agent of another profile.</p>
+</div>
+<div data-fact="F-259 F-260 F-132"><p>The reviews do not always find the mistakes, so put what matters into a command: a check that a computer can make is worth more than another review. In the demonstration, the review ran the code to verify each acceptance criterion instead of trusting the author’s report.</p>
+</div>
+<h3 id="my-work-has-to-show-why-the-code-is-as-it-is-will-an-ai-in-my-model-make-the-trail-worse">My work has to show why the code is as it is. Will an AI in my model make the trail worse?</h3>
+<div data-fact="F-151 F-181 F-171"><p>Every change to the model is a commit. A work item names the requirement it serves, its result names its evidence, and <code>syscribe validate</code> finds a link that leads nowhere. An item set done with an acceptance criterion unmet is an error.</p>
+</div>
+<div data-fact="F-367 F-368 F-369"><p>Know what is decided without you. As <code>hobsmith init</code> sets it up, the workflow approves a plan that passed its review, and accepts the decisions of a result that was reviewed and merged. To keep the last word on both, write under <code>[owner]</code> in <code>hobsmith/project.toml</code>:</p>
+<pre><code>[owner]
+reserved = [&quot;plan.approve&quot;, &quot;adr.accept&quot;]
+</code></pre>
+<p>Approving a requirement and answering a question that is put to a person are never delegated: those always wait for you.</p>
+</div>
+<div data-fact="F-176 F-074"><p>The trace shows what was asked, done and checked. It is not a proof: people judge whether it is enough, and Hobsmith itself has no qualification.</p>
+</div>
+<h2 id="why-this-and-not-what-you-have">Why this, and not what you have</h2>
+<h3 id="my-agent-makes-an-app-in-one-go-why-would-i-need-this">My agent makes an app in one go. Why would I need this?</h3>
+<div data-fact="F-117 F-118"><p>Not to make it; to keep it going. Making a page or an application in one go is a fine thing. Keeping it going is another kind of work: the twentieth change is made by a session that knows nothing of the first, and it has to know what was decided and why, what must not break, and somebody has to check it.</p>
+</div>
+<div data-fact="F-118"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, and when a person is asked.</p>
+</div>
+<h3 id="how-is-it-different-from-a-chat-with-a-coding-agent">How is it different from a chat with a coding agent?</h3>
+<div data-fact="F-088 F-073"><p>In a chat you watch; here you write down what you want and come back to finished, reviewed work, or to a clear question. For quick changes with you at the keyboard, a chat with a coding agent is better, and Hobsmith is not meant for them.</p>
+</div>
+<h3 id="how-is-it-different-from-openclaw">How is it different from OpenClaw?</h3>
+<div data-fact="F-087 F-089"><p>OpenClaw is an assistant you talk to, for many small things; Hobsmith is a workshop you give work to, that has to be right. In Hobsmith the workflow is a file you can read and change, saying who does what, what is checked, how often something may be tried again and when you are asked. You can use both.</p>
+</div>
+<h3 id="the-settings-are-a-pile-of-text-files-do-i-have-to-learn-them-first">The settings are a pile of text files. Do I have to learn them first?</h3>
+<div data-fact="F-069 F-332 F-093 F-327"><p>No; your coding agent can do it with you. There are many files, and <code>hobsmith init</code> works without touching any of them. When you want more, start your agent in the project and tell it to run <code>hobsmith guide setup</code>: it is written for a model that helps a person, and tells the agent to ask rather than guess, to change one thing at a time, to run <code>hobsmith check</code> after each, and to show you what it changed.</p>
+</div>
+<h3 id="whom-is-it-not-for">Whom is it not for?</h3>
+<div data-fact="F-073 F-087 F-068 F-178"><ul>
+<li>If you change code in small steps with your hand on the keyboard, a chat with a coding agent is better.</li>
+<li>If you want an assistant to talk to all day, OpenClaw and the like are made for that.</li>
+<li>If you work on Windows or macOS, Hobsmith has not been tried there.</li>
+<li>If your project is small, it does well without a model of requirements and decisions, which has to be written.</li>
+</ul>
+</div>
+<div data-fact="F-074 F-034"><p>And it is not what some expect: not a hosted service with an account, not a proof of safety or quality, and no replacement for the judgement of an engineer. A merged result means that your checks passed and a review found nothing to send back; whether that is enough is yours to judge.</p>
+</div>
+<p><a class="btn" href="https://hobsmith.work/getting-started/">Get to a first merged result</a> <a href="https://hobsmith.work/demo/">Or read the run first</a></p>
+
+
+</main>
+<footer class="site-foot">
+  <p data-fact="F-125">Made with <a href="https://github.com/Hobsmith/hobsmith">Hobsmith</a> — <a href="https://hobsmith.work/about/#how-this-site-was-made">how this site is made</a>.</p>
+</footer><script src="https://hobsmith.work/copy.js" defer></script>
+</body>
+</html>

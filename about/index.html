@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>About — Hobsmith</title>
-<meta name="description" content="The name, how this site was made, and how to take part.">
+<meta name="description" content="Where the name comes from, how this site was made by roles, checks and reviews, and how to take part in Hobsmith.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hobsmith">
 <meta property="og:title" content="About — Hobsmith">
-<meta property="og:description" content="The name, how this site was made, and how to take part.">
+<meta property="og:description" content="Where the name comes from, how this site was made by roles, checks and reviews, and how to take part in Hobsmith.">
 <meta property="og:url" content="https://hobsmith.work/about/">
 <meta property="og:image" content="https://hobsmith.work/share.png">
 <meta property="og:image:width" content="1200">
@@ -29,11 +29,13 @@
   
   <nav aria-label="The site" class="from-end">
     <ul>
+    <li><a href="https://hobsmith.work/getting-started/">Getting started</a></li>
     <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
     <li><a href="https://hobsmith.work/graph/">The graph</a></li>
     <li><a href="https://hobsmith.work/skills/">Configuration</a></li>
     <li><a href="https://hobsmith.work/demo/">The run</a></li>
     <li><a href="https://hobsmith.work/sent-back/">Sent back</a></li>
+    <li><a href="https://hobsmith.work/faq/">Questions</a></li>
     <li><a href="https://hobsmith.work/about/" aria-current="page">About</a></li>
     </ul>
   </nav>
@@ -41,19 +43,44 @@
 <main class="page" id="main">
 
 <h1>About</h1>
-<h2 id="the-name">The name</h2>
+<h2 id="the-name-is-a-household-spirit-and-a-maker">The name is a household spirit and a maker</h2>
 <picture class="hob-about">
 <source srcset="/img/hob.svg" media="(prefers-color-scheme: light)">
 <img src="/img/hob-dark.svg" alt="" width="180" height="194">
 </picture>
-<p>A hob is a household spirit of English folklore. It lives by the hearth and does the work at night while the house sleeps. A smith makes things. The program does the same: you give it work in the evening, and in the morning there is <span data-fact="F-092">a list of what was done, what was sent back and what needs an answer</span>.</p>
+<div data-fact="F-080"><p>A hob is a household spirit of English folklore. It lives by the hearth and does the work at night while the house sleeps. A smith makes things.</p>
+</div>
+<p>The program keeps the same hours: you give it work in the evening, and in the morning there is <span data-fact="F-092">a list of what was done, what was sent back and what needs an answer</span>.</p>
 <h2 id="how-this-site-was-made">How this site was made</h2>
 <div data-fact="F-134 F-149 F-120 F-148 F-144"><p>This site is made with Hobsmith, by roles in a workflow. A writer writes the words, and a designer gives them their form without changing what they say. Then the gate runs the checks, which are programs: each fact must stand word for word in its source, and every link must lead somewhere.</p>
 </div>
-<div data-fact="F-146 F-147 F-121 F-145 F-061 F-094 F-064"><p>After that, sessions that did not write judge the page: an art director, a fact-checker, a newcomer and the chief editor. Each can send it back, and none of them changes it. A person said what the site is for and decides what is published. The roles, the workflow and the checks are in <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">the site’s own repository</a>, for everyone to read.</p>
+<div data-fact="F-146 F-147 F-121 F-145"><p>After that, sessions that did not write judge the page: an art director, a fact-checker, a newcomer and the chief editor. Each can send it back, and none of them changes it.</p>
 </div>
+<div data-fact="F-061 F-375 F-094"><p>A person said what the site is for and how it should be, and an agent wrote it down as <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/brief.md">the brief</a>. Nothing goes online from the workflow by itself: each publication waits until the owner allows it, or an agent does so on their behalf.</p>
+</div>
+<h2 id="you-can-read-every-part-of-it">You can read every part of it</h2>
+<div data-fact="F-064 F-125"><p>The roles of this office, their workflow and the checks are in the site’s own repository, for everyone to read. Three folders hold the most:</p>
+</div>
+<dl class="folders">
+<dt><a href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/hobsmith"><code>hobsmith/</code></a></dt>
+<dd>the roles, their skills, the workflow in <code>kinds.toml</code> and the checks in <code>checks/</code>.</dd>
+<dt><a href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/model"><code>model/</code></a></dt>
+<dd>the requirements, the decisions and the work items of this site, among them the one that made this page, <code>PI-HS-009</code>.</dd>
+<dt><a href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/material"><code>material/</code></a></dt>
+<dd>what the roles were given to work from, starting with the brief.</dd>
+</dl>
+<p>The page you are reading went through those checks and reviews. <a href="https://hobsmith.work/how-it-works/">How it works</a> tells the same workflow for your own project.</p>
 <h2 id="how-to-take-part">How to take part</h2>
-<p>Open an issue, or a pull request; a small, clear change helps most. The code of Hobsmith is at <a rel="external" href="https://github.com/Hobsmith/hobsmith">github.com/<wbr>Hobsmith/<wbr>hobsmith</a>, and the repository of this site is the place where the office and its rules live; both are meant to be read and changed.</p>
+<p>Open an issue in <a rel="external" href="https://github.com/Hobsmith/hobsmith">the repository of Hobsmith</a>. <span data-fact="F-077">A small, clear issue helps most</span>: <span data-fact="F-329">what you did, what you expected and what happened</span>, with private paths and names taken out of any log.</p>
+<div data-fact="F-362"><p>For a bigger change, open an issue first. Decisions are recorded in <code>model/Decisions</code>, and a change that goes against one needs a new decision.</p>
+</div>
+<div data-fact="F-363 F-364"><p>Code you send must pass both of these. The tests need <code>git</code> and <code>syscribe</code> on the PATH, and use no model or network. Write a test for what you change.</p>
+</div>
+<pre><code data-lang="sh">cargo test
+cargo clippy --all-targets -- -D warnings
+</code></pre>
+<div data-fact="F-365 F-366"><p>Written with an AI? Fine; Hobsmith is too. You answer for what you send. Contributions are under the Apache License 2.0.</p>
+</div>
 
 
 </main>
