@@ -515,7 +515,7 @@ on = { changed = "publisher", faulty = "tell", failed = "tell" }     # `nothing`
 
 [task.publish.workflow.node.publisher]
 role = "publisher"
-profile = "checker"
+profile = "editor"
 template = "templates/publish.md"
 changes = false
 verdicts = ["publish", "hold"]
