@@ -272,7 +272,7 @@ limit = { visits = 3, on = "facts" }
 
 [kind.page.workflow.node.facts]
 role = "fact-checker"
-profile = "checker"
+profile = "editor"
 template = "templates/fact-check.md"
 changes = false
 on = { pass = "newcomer", revise = "writer", owner = "hold" }
