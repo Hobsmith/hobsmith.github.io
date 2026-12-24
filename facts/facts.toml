@@ -1505,3 +1505,161 @@ id = "F-239"
 claim = "history-1.txt and history-2.txt of the demonstration hold every step of its two items, each with its time."
 source = "material/README.md"
 quote = "`history-1.txt`, `history-2.txt`: every step of the two items with its time."
+
+# --- What was sent back (material/sentback/README.md, record/), PI-HS-021 ---
+
+[[fact]]
+id = "F-240"
+claim = "The four cases of what was sent back while this site was made are real, of 23 December 2026; author and reviewer were sessions of their own, and the reviewer had not written what it judged."
+source = "material/sentback/README.md"
+quote = "Four real cases of 23 December 2026. Author and reviewer were sessions of their own; the reviewer had not written what it judged."
+
+[[fact]]
+id = "F-241"
+claim = "The strategy wanted a page to say that all 11 tests pass."
+source = "material/sentback/README.md"
+quote = "The strategy wanted a page to say \"all 11 tests pass\"."
+
+[[fact]]
+id = "F-242"
+claim = "The fact checker did not believe the text: it ran the tests of the demonstration itself and found ten, sent the result back and asked whether a test was missing."
+source = "material/sentback/README.md"
+quote = "The fact checker did not believe the text: it ran the tests of the demonstration itself, and there were ten. It sent the result back and asked whether a test was missing."
+
+[[fact]]
+id = "F-243"
+claim = "The finding: the page was committed to 11 tests, but the demo's test file defines 10 test methods and running it reports 10 tests."
+source = "material/sentback/README.md"
+quote = "Section 4.4 commits the demonstration page to 'all 11 tests pass (F-053)', but the number does not reproduce from the demo's own files. material/demo/test_count.py defines exactly 10 test methods and 'python3 -m unittest discover -s tests' reports 'Ran 10 tests'."
+
+[[fact]]
+id = "F-244"
+claim = "The finding: a page that says 11 tests pass beside a folder that runs 10 can be shown false in under a minute."
+source = "material/sentback/README.md"
+quote = "A page that says 'all 11 tests pass' beside a demo folder that runs 10 tests is falsifiable in under a minute"
+
+[[fact]]
+id = "F-245"
+claim = "The round before had verified the 11 tests from the text; running the test file was new evidence."
+source = "material/sentback/README.md"
+quote = "Round 1 verified 'the 11 tests as the README tells them', from the text; running the test file is new evidence."
+
+[[fact]]
+id = "F-246"
+claim = "The fact checker was right: a file with one test had been left out of the material; it was added, and there were eleven tests."
+source = "material/sentback/README.md"
+quote = "It was right: a file with one test had been left out when the material was put together. The file was added, and there were eleven."
+
+[[fact]]
+id = "F-247"
+claim = "The strategy said of personal assistants that the work does not get finished with them."
+source = "material/sentback/README.md"
+quote = "The strategy said of personal assistants that the work does not get finished with them."
+
+[[fact]]
+id = "F-248"
+claim = "The finding: section 1.1 said the assistant answers but the work does not get finished, and the material does not say that."
+source = "material/sentback/README.md"
+quote = "Section 1.1 says of personal assistants: 'the assistant answers, but the work does not get finished (F-087).' The material does not say that."
+
+[[fact]]
+id = "F-249"
+claim = "The finding: nowhere does the material say an assistant fails to finish the work, and for the many small things it is for it may finish them."
+source = "material/sentback/README.md"
+quote = "nowhere does it say an assistant fails to finish the work, and for the many small things it is for it may finish them."
+
+[[fact]]
+id = "F-250"
+claim = "The fact checker found nothing in the material that says so, and the sentence went."
+source = "material/sentback/README.md"
+quote = "The fact checker found nothing in the material that says so, and the sentence went."
+
+[[fact]]
+id = "F-251"
+claim = "On a phone the command to install broke in the middle of a word."
+source = "material/sentback/README.md"
+quote = "On a phone the command to install broke in the middle of a word."
+
+[[fact]]
+id = "F-252"
+claim = "The finding: on the phone pictures at 390 px the second install command breaks mid-word, leaving a lone h at the start of a line."
+source = "material/sentback/README.md"
+quote = "On the phone pictures (390 px, light and dark) the second install command breaks mid-word: the line ends `https://github.com/Hobsmith/hobsmit` and the next line begins with a lone `h` before `hobsmith` (`h hobsmith`)."
+
+[[fact]]
+id = "F-253"
+claim = "The finding: a visitor on the phone sees a corrupted command, and the stray character is what they notice."
+source = "material/sentback/README.md"
+quote = "sees a corrupted command; the stray character is what a visitor notices."
+
+[[fact]]
+id = "F-254"
+claim = "The art director saw it in the picture of the page; the designer let the commands scroll sideways."
+source = "material/sentback/README.md"
+quote = "The art director saw it in the picture of the page; the designer let the commands scroll sideways."
+
+[[fact]]
+id = "F-255"
+claim = "The finding: the figure's two last lines float in empty space below the drawing with nothing to point at."
+source = "material/sentback/README.md"
+quote = "The figure's two last lines — \"3 reviews, then an arbiter decides\" and \"you are asked when the rules say so\" — float in empty space below the drawing with nothing to point at: no node, no branch, no line."
+
+[[fact]]
+id = "F-256"
+claim = "The finding: the figure explains one thing, and the two lines try to make it explain three without drawing them."
+source = "material/sentback/README.md"
+quote = "The figure explains one thing; these lines try to make it explain three without drawing them."
+
+[[fact]]
+id = "F-257"
+claim = "The designer's next two drawings failed the look of the page as well; then the item got a sketch made outside this office, and the designer drew the figure from it."
+source = "material/sentback/README.md"
+quote = "The designer's next two drawings failed the look of the page as well; then the item got a sketch, made outside this office, and the designer drew the figure from it."
+
+[[fact]]
+id = "F-258"
+claim = "figure-before.png is the figure as it was sent back, figure-after.png as it was merged."
+source = "material/sentback/README.md"
+quote = "Pictures: `figure-before.png` as it was sent back, `figure-after.png` as it was merged."
+
+[[fact]]
+id = "F-259"
+claim = "The reviews do not always find the mistakes."
+source = "material/state.md"
+quote = "makes mistakes that the reviews do not always find."
+
+[[fact]]
+id = "F-260"
+claim = "Checks that a computer can make are worth more than another review."
+source = "material/state.md"
+quote = "Checks that a computer can make are worth more than another review."
+
+[[fact]]
+id = "F-261"
+claim = "In the record of PI-HS-002, the facts role said revise at 12:17 on 23 December, after 16 minutes."
+source = "record/PI-HS-002.md"
+quote = "## 23 December, 12:17: `facts` said `revise`, after 16 min"
+
+[[fact]]
+id = "F-262"
+claim = "In the record of PI-HS-002, the facts role said revise at 11:49 on 23 December, after 17 minutes."
+source = "record/PI-HS-002.md"
+quote = "## 23 December, 11:49: `facts` said `revise`, after 17 min"
+
+[[fact]]
+id = "F-263"
+claim = "In the record of PI-HS-014, the art director said revise at 21:53 on 23 December, after 6 minutes."
+source = "record/PI-HS-014.md"
+quote = "## 23 December, 21:53: `art-director` said `revise`, after 6 min"
+
+[[fact]]
+id = "F-264"
+claim = "In the record of PI-HS-005, the art director said revise at 23:21 on 23 December, after 6 minutes."
+source = "record/PI-HS-005.md"
+quote = "## 23 December, 23:21: `art-director` said `revise`, after 6 min"
+
+[[fact]]
+id = "F-265"
+claim = "The record of this site tells what became of each work item: who did what, how long it took, what the next one said to it, and what was sent back."
+source = "record/README.md"
+quote = "What became of each work item: who did what, how long it took, what the next one said to it, and what was sent back."

@@ -224,8 +224,17 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
 figure svg{display:block;width:100%;max-width:460px;height:auto}
-figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
+figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2);text-wrap:pretty}
 figcaption code{white-space:nowrap}
+figure img{display:block;max-width:100%;height:auto}
+/* a picture of one of our pages as it once was (Sent back): set as it is, light in
+   both settings, on a mat of the surface with a hairline, so it reads as a picture
+   and never as the page itself; on the dark page the mat is the step between the
+   dark paper and the light picture */
+.sent-back-shot img{box-sizing:border-box;padding:var(--s3);background:var(--surface);
+  border:1px solid var(--edge);border-radius:3px}
+/* code quoted from a finding, kept whole: a break inside it would change what it shows */
+code.keep{white-space:nowrap}
 /* the two loops of the start page: one line from the left to the right, in the
    language of the line in the margin. The upright one stands where the wide
    one's words would fall under 15 pixels — below 680 pixels of window — and is
@@ -378,6 +387,7 @@ ol.steps>li>p{margin-bottom:var(--s2)}
      whole loop is seen on the phone; its form stays */
   :root{--gutter:2.75rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
   .page{padding-right:var(--s3)}
+  .sent-back-shot img{padding:var(--s2)}
   /* the name on its row, the navigation on the next, as before: two rows, never
      three. The row of entries runs from the screen's left edge to its right, and
      begins at the text's left edge; it scrolls sideways */
@@ -386,14 +396,13 @@ ol.steps>li>p{margin-bottom:var(--s2)}
      it is taken back by as much, so the head is no taller than before */
   .site-head nav a{display:flex;align-items:center;min-height:var(--touch)}
   .brand{margin-left:var(--gutter)}
-  .site-head nav{flex:1 0 100%}
-  .site-head nav ul{padding-left:var(--gutter)}
-  .site-head nav.from-end ul{padding-left:var(--s4)}
-  /* 16 pixels and 16 between: the eight entries are about 640 pixels long, so
-     every one is wholly in sight from the row's start or from its end */
-  .site-head nav ul{gap:var(--s3);font-size:1rem}
-  /* the edges of the row fade, so that a cut entry reads as "more this way" */
-  .site-head nav{mask-image:linear-gradient(to right,transparent,#000 var(--s3),#000 calc(100% - var(--s3)),transparent)}
+  /* the entries wrap onto as many rows as they need, from the text's left edge:
+     an entry cut at the screen's edge read as a fault, not as "more this way"
+     (PI-HS-021). 16 pixels and 16 between; each row is 44 high for the thumb */
+  .site-head nav{flex:1 0 100%;overflow:visible}
+  .site-head nav.from-end{direction:ltr}
+  .site-head nav ul,.site-head nav.from-end ul{flex-wrap:wrap;width:auto;column-gap:var(--s3);row-gap:0;
+    padding-left:var(--gutter);font-size:1rem}
   /* commands keep their shape on the phone: one line each, scrolled sideways
      instead of split mid-word; the log's own lines still wrap (they are not
      copied as commands) */
