@@ -46,6 +46,7 @@
   --lh-text:1.6;
   --lh-head:1.2;
   /* distances: 4, 8, 16, 24, 40, 64, 104 */
+  --touch:2.75rem; /* the least height of a thing touched on a phone: 44 px */
   --s1:0.25rem; --s2:0.5rem; --s3:1rem; --s4:1.5rem; --s5:2.5rem; --s6:4rem; --s7:6.5rem;
   --pad-block:1.375rem; /* 22 px: the space inside a pre or a log, above, below and at the sides */
   /* the line */
@@ -58,6 +59,9 @@
      of the loop's own box */
   --loop-w:48px;
   --page-w:calc(var(--col) + var(--gutter) + var(--s4));
+  --copy-w:6.5rem; /* the copy button: as wide as its longer word, "Copied", so it does not jump */
+  --copy-room:calc(var(--copy-w) + var(--s4));
+  --fold:1.15em; /* the words of the install line stand in by this, beside its sign */
   --col:38rem; /* the measure: about 64 characters at the body size, in one box for head, text and foot */
 }
 @media (prefers-color-scheme:dark){
@@ -114,14 +118,27 @@ h2::before{content:"";position:absolute;top:calc(0.82em - var(--dot)/2);
 .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s2) var(--s3)}
 .skip:focus{left:var(--s3);top:var(--s3);z-index:2}
 /* the head stands on the grid of the text: the name over the text column */
-.site-head{display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap;
-  max-width:var(--page-w);margin:0 auto;
-  padding:var(--s4) var(--s4) var(--s3) var(--gutter)}
-.brand{font-family:var(--serif);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
-.site-head nav{display:flex;gap:var(--s4);flex-wrap:wrap}
-.site-head nav a{color:var(--quiet);text-decoration:none;font-size:var(--fs-nav)}
+/* The head reaches from the text's left edge to the window's right edge, so the
+   navigation has the room right of the column for its eight entries: one row on
+   a computer. Where the window is too narrow for them, the row scrolls sideways
+   and never wraps; an entry cut at the edge shows that there is more. */
+.site-head{display:flex;align-items:baseline;gap:var(--s4);
+  padding:var(--s4) 0 var(--s3) calc(max(0px, (100% - var(--page-w)) / 2) + var(--gutter))}
+.brand{flex:none;font-family:var(--serif);font-weight:800;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.site-head nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.site-head nav::-webkit-scrollbar{display:none}
+/* the entries, as a list, so a screen reader says how many there are; the padding
+   keeps the focus ring inside the scrolling row, which would cut it off */
+.site-head nav ul{display:flex;gap:var(--s4);margin:0;padding:var(--s1) var(--s4) var(--s1) var(--s1);
+  list-style:none;white-space:nowrap;width:max-content;font-size:var(--fs-nav)}
+.site-head nav a{color:var(--quiet);text-decoration:none}
 .site-head nav a:hover{color:var(--ink)}
 .site-head nav a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:0.18em}
+.site-head nav a:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:2px}
+/* the present entry in the later half: the row begins at its end, so the entry is
+   in sight on a phone without a script; the entries keep their order */
+.site-head nav.from-end{direction:rtl}
+.site-head nav.from-end ul{direction:ltr}
 /* the foot begins where the text begins: its rule starts at the text column,
    not at the edge of the page, on the phone too */
 .site-foot{position:relative;margin:var(--s6) auto 0;max-width:var(--page-w);
@@ -197,11 +214,16 @@ th:nth-child(2),td:nth-child(2){width:27%}
 th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:var(--s2) var(--s3) var(--s2) 0}
 td{border-bottom:1px solid var(--edge);padding:var(--s2) var(--s3) var(--s2) 0;vertical-align:top}
 td code{white-space:nowrap}
+/* a table of two columns (a question and its command) has no third column to
+   share with: the question takes the room, the command what it needs */
+table:not(:has(th:nth-child(3))) :is(th,td):nth-child(1){width:auto}
+table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
 figure svg{display:block;width:100%;max-width:460px;height:auto}
 figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
+figcaption code{white-space:nowrap}
 /* the two loops of the start page: one line from the left to the right, in the
    language of the line in the margin. The upright one stands where the wide
    one's words would fall under 15 pixels — below 680 pixels of window — and is
@@ -210,6 +232,17 @@ figcaption{font-size:var(--fs-small);color:var(--quiet);margin-top:var(--s2)}
 .loops .tall{display:none;max-width:340px}
 .loops text{font-family:var(--sans);fill:var(--ink)}
 .loops text.back{fill:var(--back)}
+/* the graph of The graph: one upright figure for both widths. Its viewBox is
+   340 wide, so on a 390 phone (330 of column) a unit is about a pixel and the
+   no word stands under 16 pixels; on a computer it is held to 380 pixels, so
+   they stand near the body's size. The ids in the mono, their state quiet; the
+   four things it shows (guidelines, path, handoff, trace) in the serif's
+   italic, quiet, beside what they name. */
+.graph svg{max-width:380px}
+.graph text{font-size:17px}
+.graph .id text{font-family:var(--mono);font-size:16.5px}
+.graph .id tspan{font-family:var(--sans);font-size:17px;fill:var(--quiet)}
+.graph .role text{font-size:16.5px;font-family:var(--serif);font-style:italic;fill:var(--quiet)}
 @media (max-width:679px){
   .loops .wide{display:none}
   .loops .tall{display:block}
@@ -234,6 +267,39 @@ ol.steps>li>p{margin-bottom:var(--s2)}
 .btn:hover{opacity:0.85}
 .actions,p:has(> .btn){display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap;margin:var(--s4) 0}
 
+/* ---------- the install on the start page ---------- */
+/* One line under the way to the run stands for the commands: a block that opens,
+   so the log with the red loop stays in sight. The site's one script (copy.js)
+   puts a button beside that line which copies the commands while they are still
+   folded; without it, the block opens and the commands are selected as ever.
+   The button sits in the line's own row, at the right; the line keeps room for it. */
+.install{display:grid;grid-template-columns:1fr auto;align-items:start;margin:var(--s4) 0 var(--s5)}
+.install>details{grid-area:1/1/2/3}
+.install>.copy{grid-area:1/2/2/3}
+/* the line's own sign: a small ink triangle that points down when it is open; the
+   words keep one left edge, the text of the opened block under them */
+.install summary{position:relative;list-style:none;cursor:pointer;min-height:44px;
+  padding:var(--s2) var(--copy-room) var(--s2) var(--fold);font-weight:700;line-height:1.4}
+.install summary::-webkit-details-marker{display:none}
+.install summary::before{content:"";position:absolute;left:0;top:calc(var(--s2) + 0.45em);
+  width:0.6em;height:0.6em;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.install details[open]>summary::before{clip-path:polygon(0 0,100% 0,50% 100%)}
+.install:not(:has(> .copy)) summary{padding-right:0}
+.install-for{display:block;font-weight:400;color:var(--quiet)}
+.install-what{display:block;text-wrap:balance}
+/* the sentences stand in under the words of the line; the commands keep the column's
+   edge, like every block of commands, so their room to the right is the same */
+.install details p{margin-left:var(--fold)}
+.install details>div:first-of-type>p:first-child{margin-top:var(--s3)}
+/* a button that acts on the page, not a way to another: the ink's outline, so the
+   one solid block under the headline stays the way to the run */
+.copy{font:inherit;font-weight:700;font-size:var(--fs-small);color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--ink);border-radius:3px;min-height:44px;min-width:var(--copy-w);
+  padding:0 var(--s3);cursor:pointer}
+.copy:hover{background:var(--surface)}
+/* what the button has done, for a reader who hears the page */
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* ---------- focus and motion ---------- */
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:no-preference){
@@ -246,6 +312,22 @@ ol.steps>li>p{margin-bottom:var(--s2)}
      whole loop is seen on the phone; its form stays */
   :root{--gutter:2.75rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
   .page{padding-right:var(--s3)}
+  /* the name on its row, the navigation on the next, as before: two rows, never
+     three. The row of entries runs from the screen's left edge to its right, and
+     begins at the text's left edge; it scrolls sideways */
+  .site-head{flex-wrap:wrap;row-gap:0;padding-left:0}
+  /* each entry is a place for the thumb, 44 pixels high; the row's gap above
+     it is taken back by as much, so the head is no taller than before */
+  .site-head nav a{display:flex;align-items:center;min-height:var(--touch)}
+  .brand{margin-left:var(--gutter)}
+  .site-head nav{flex:1 0 100%}
+  .site-head nav ul{padding-left:var(--gutter)}
+  .site-head nav.from-end ul{padding-left:var(--s4)}
+  /* 16 pixels and 16 between: the eight entries are about 640 pixels long, so
+     every one is wholly in sight from the row's start or from its end */
+  .site-head nav ul{gap:var(--s3);font-size:1rem}
+  /* the edges of the row fade, so that a cut entry reads as "more this way" */
+  .site-head nav{mask-image:linear-gradient(to right,transparent,#000 var(--s3),#000 calc(100% - var(--s3)),transparent)}
   /* commands keep their shape on the phone: one line each, scrolled sideways
      instead of split mid-word; the log's own lines still wrap (they are not
      copied as commands) */
@@ -254,4 +336,7 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   th:nth-child(1),td:nth-child(1){width:24%}
   th:nth-child(2),td:nth-child(2){width:26%}
   th:nth-child(n+2),td:nth-child(n+2){padding-left:var(--s3)}
+  table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:50%}
+  /* a command in a cell may go on below at a space, never past the cell */
+  td code{white-space:normal}
 }

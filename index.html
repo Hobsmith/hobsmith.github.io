@@ -28,9 +28,12 @@
   <a class="brand" href="https://hobsmith.work/"><img class="brand-hob" src="https://hobsmith.work/mark.svg" alt="">Hobsmith</a>
   
   <nav aria-label="The site">
-    <a href="https://hobsmith.work/how-it-works/">How it works</a>
-    <a href="https://hobsmith.work/demo/">The run</a>
-    <a href="https://hobsmith.work/about/">About</a>
+    <ul>
+    <li><a href="https://hobsmith.work/how-it-works/">How it works</a></li>
+    <li><a href="https://hobsmith.work/graph/">The graph</a></li>
+    <li><a href="https://hobsmith.work/demo/">The run</a></li>
+    <li><a href="https://hobsmith.work/about/">About</a></li>
+    </ul>
   </nav>
 </header>
 <main class="page" id="main">
@@ -39,6 +42,22 @@
 <p class="lede"><span data-fact="F-013 F-004">You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes.</span> <span data-fact="F-088">It is not a chat and not an editor: you come back to finished, reviewed work, or to a clear question.</span></p>
 <p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
 <p><a class="btn" href="https://hobsmith.work/demo/">Read the run</a> <a href="https://hobsmith.work/how-it-works/">How it works</a></p>
+<div class="install">
+<details id="install">
+<summary><span class="install-what"><span data-fact="F-189">Install Hobsmith and Syscribe, no compiler needed</span></span> <span class="install-for"><span data-fact="F-188">for Linux on x86-64</span></span></summary>
+<div data-fact="F-141 F-142 F-190 F-013"><p>You need git 2.40 or newer, curl, and one of the agents, set up with a model. Hobsmith and <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, which it needs, are one file each:</p>
+<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe &amp;&amp; cd -
+syscribe --version &amp;&amp; hobsmith --version
+</code></pre>
+<p>“Not found”? Put <code>~/.local/bin</code> on your PATH, or log in anew.</p>
+</div>
+<div data-fact="F-143"><p>To build both from their source instead, with a current Rust and a C compiler, follow <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">the README</a>.</p>
+</div>
+</details>
+</div>
 <figure>
 <div class="logline"><code>PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)</code></div>
 <div class="logline"><code>PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)</code></div>
@@ -54,6 +73,8 @@
 <div data-fact="F-117"><p>A model makes a page or a small application in one go, and that is a fine thing. What comes after is another kind of work: the twentieth change, by a session that knows nothing of the first. It has to know what was decided and why, what must not break, and somebody has to check it.</p>
 </div>
 <div data-fact="F-118"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.</p>
+</div>
+<div data-fact="F-151 F-160"><p>The memory is a graph: files that name each other, and a program that reads them, so that the same question always gets the same answer. <a href="https://hobsmith.work/graph/">The graph</a> shows a piece of Hobsmith’s own, from a requirement to the commit that did the work.</p>
 </div>
 <h2 id="you-keep-the-agent-you-like">You keep the agent you like</h2>
 <div data-fact="F-111 F-112 F-036 F-114 F-115 F-122"><p>Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them, and others can be joined. It forms the outer loop around them. Nobody has to give up a tool.</p>
@@ -98,14 +119,7 @@ limit = { visits = 3, on = &quot;arbiter&quot; }
 <h2 id="what-you-can-do-now">What you can do now</h2>
 <div data-fact="F-049"><p>Read <a href="https://hobsmith.work/demo/">the run</a>: what <code>hobsmith drive</code> printed, from the start to the end.</p>
 </div>
-<div data-fact="F-123 F-013 F-142 F-141 F-143"><p>Get the code at <a rel="external" href="https://github.com/Hobsmith/hobsmith">github.com/<wbr>Hobsmith/<wbr>hobsmith</a>, under the Apache License 2.0. Hobsmith and <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, which it needs, are one file each to download; you need Linux, git 2.40 or newer, and one of the agents, set up with a model:</p>
-<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
-curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
-curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
-chmod +x syscribe &amp;&amp; cd -
-syscribe --version &amp;&amp; hobsmith --version   # &quot;not found&quot;? Put ~/.local/bin on your PATH, or log in anew
-</code></pre>
-<p>To build both from their source instead, with a current Rust and a C compiler, follow <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">the README</a>.</p>
+<div data-fact="F-123"><p>Read the code at <a rel="external" href="https://github.com/Hobsmith/hobsmith">github.com/<wbr>Hobsmith/<wbr>hobsmith</a>, under the Apache License 2.0.</p>
 </div>
 <div data-fact="F-125 F-064"><p>Look into <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">the repository of this site</a>, which shows a whole project driven by Hobsmith: the roles of this office, their workflow and the checks, for everyone to read.</p>
 </div>
@@ -114,6 +128,6 @@ syscribe --version &amp;&amp; hobsmith --version   # &quot;not found&quot;? Put 
 </main>
 <footer class="site-foot">
   <p data-fact="F-125">Made with <a href="https://github.com/Hobsmith/hobsmith">Hobsmith</a> — <a href="https://hobsmith.work/about/#how-this-site-was-made">how this site is made</a>.</p>
-</footer>
+</footer><script src="https://hobsmith.work/copy.js" defer></script>
 </body>
 </html>
