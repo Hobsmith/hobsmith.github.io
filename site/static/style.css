@@ -244,6 +244,15 @@ figcaption code{white-space:nowrap}
 .graph .id text{font-family:var(--mono);font-size:16.5px}
 .graph .id tspan{font-family:var(--sans);font-size:17px;fill:var(--quiet)}
 .graph .role text{font-size:16.5px;font-family:var(--serif);font-style:italic;fill:var(--quiet)}
+/* where the items come from (The graph): the same hand, the line turned into
+   springs. The two that need an agent join above the three checks, drawn as bars
+   across the line; the three that need none join below them. What happened to
+   this site's plan is red, with the loop of the margin: sent back, and nothing else. */
+.graph text.quiet{fill:var(--quiet)}
+.graph text.back{fill:var(--back)}
+.graph text.mono{font-family:var(--mono);font-size:16.5px}
+.springs .wide{max-width:620px}
+.springs .tall{max-width:380px}
 /* the brief of Configuration: one upright figure for both widths, as the graph.
    The step's line at the left, a point to each visit; each brief a surface with
    its three inputs named in the serif's italic, quiet. What the send-back changed

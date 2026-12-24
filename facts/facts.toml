@@ -1396,3 +1396,70 @@ id = "F-222"
 claim = "Besides the four parts, a skill has Judge by where a judge needs other words than an author."
 source = "material/configuration.md"
 quote = "and Judge by, where a judge needs other words than an author."
+
+# --- Added by PI-HS-027: where the work items come from (material/planning.md) ---
+
+[[fact]]
+id = "F-223"
+claim = "A person writes the goal, and need not write the list of work items; much of the work comes out of the graph."
+source = "material/planning.md"
+quote = "So the graph is not only what the work goes along; much of the work comes out of the graph. A person writes the goal, and need not write the list."
+
+[[fact]]
+id = "F-224"
+claim = "You can write a work item yourself, with no agent; a planner breaks a goal into items when the goal has no open item left, and another agent judges what it proposes."
+source = "material/planning.md"
+quote = """| **You** write a file, or have it written | whenever you like | no |
+| **The planner** breaks a goal into items | when a goal has no open item left | yes: it proposes, another judges |"""
+
+[[fact]]
+id = "F-225"
+claim = "A gap rule asks the graph what is missing, such as a requirement without a test case or a test case that no code names; a query finds it and Hobsmith writes the item, with no agent."
+source = "material/planning.md"
+quote = "| **A gap rule** asks the graph what is missing: a requirement without a test case, a test case that no code names | when a goal has no open item left, before its planner; or after every so many finished items | no: a query finds it, and Hobsmith writes the item |"
+
+[[fact]]
+id = "F-230"
+claim = "A scout looks for what no query sees, such as a decision carried out by half, and proposes like a planner; a review that passed with small remarks open becomes one item when the result is merged, with no agent."
+source = "material/planning.md"
+quote = """| **A scout** looks for what no query sees, such as a decision that was carried out by half | after every so many finished items | yes: it proposes, like a planner |
+| **A review** that passed and left small remarks open | when the result is merged | no: Hobsmith makes one item of the remarks |"""
+
+[[fact]]
+id = "F-226"
+claim = "A program refuses a plan item without acceptance, of a kind that does not exist, needing a file that is not there and no other item makes, or waiting in a circle; then another agent judges the plan, it is approved by you or by the workflow, and only then do items start."
+source = "material/planning.md"
+quote = "It refuses an item without a list of what can be seen to hold when it is done, one whose kind of work does not exist, one that needs a file which is not there and which no other item makes, and a circle in which each waits for the next. Then another agent judges the plan against the goal. Then it is approved, by you or by the workflow, as the project says. Only then are the files written, and the first items start."
+
+[[fact]]
+id = "F-227"
+claim = "This site began as one goal, PI-HS-001, written by a person, and on 23 December 2026 the planner made a plan of it."
+source = "material/planning.md"
+quote = "This site began as one goal, `PI-HS-001`, written by a person. On 23 December 2026 the planner made a plan of it."
+
+[[fact]]
+id = "F-228"
+claim = "Hobsmith itself refused the third proposal with the words: item b needs strategy/strategy.md, which is neither a path of the repository nor the id of a model element; if another item makes it, name that item in after."
+source = "material/planning.md"
+quote = "10:53: Hobsmith itself refuses the third. Its words: \"item `b` needs `strategy/strategy.md`, which is neither a path of the repository nor the id of a model element; if another item makes it, name that item in `after`\"."
+
+[[fact]]
+id = "F-229"
+claim = "The approved plan held eight work items, PI-HS-002 to PI-HS-009, from the strategy to the page About, and no page was begun before it."
+source = "material/planning.md"
+quote = "Eight work items were in it, `PI-HS-002` to `PI-HS-009`, from the strategy to the page \"About\". No page was begun before."
+
+[[fact]]
+id = "F-231"
+claim = "On 23 December 2026 the review sent the first two proposals for this site back, and Hobsmith itself refused the third."
+source = "material/planning.md"
+quote = """- 10:22: the first proposal. 10:25: the review sends it back.
+- 10:41: the review sends the second one back.
+- 10:53: Hobsmith itself refuses the third."""
+
+[[fact]]
+id = "F-232"
+claim = "The fourth proposal went back as well, the planner was at its limit and a person was told; the goal was made clearer, and a new proposal passed and was approved."
+source = "material/planning.md"
+quote = """- 10:59: the fourth goes back as well, and the planner is at its limit: a person is told. The goal is made clearer.
+- 11:03: a new proposal. 11:08: it passes, and is approved."""

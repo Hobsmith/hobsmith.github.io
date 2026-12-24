@@ -33,3 +33,4 @@ You draw the mark, a picture or a figure.
 ## Lessons
 - (PI-HS-003) When the owner quotes an exact SVG path as decided, restore it verbatim in its own viewBox; rescaling its control points to a taller box distorts the curve and reads as a redraw.
 - (PI-HS-020) For a figure that has to serve both a 390 phone and a computer, make the viewBox about as wide as the phone's text column (around 340 units) and cap the SVG's max-width on the computer; then one upright drawing keeps its words at 16 px or more on both, and you need no second version.
+- (PI-HS-027) When a figure replaces a table and the page has a length limit, measure page_height from shoot.py before and after (a git worktree of the base commit works); an upright 340-unit figure was taller than the table it replaced, and a 620-wide two-column form for the computer with the upright one under 680 px (the .loops wide/tall switch) won back about 450 px.
