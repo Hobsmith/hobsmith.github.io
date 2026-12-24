@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-024
 name: "A page: how you tell it to work"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -24,6 +24,24 @@ acceptance:
   text: "It says that no agent can change these files by itself, how a lesson gets in all the same, and that a set to begin with is there"
 - id: A6
   text: "It is no second manual: it links to it, and lists no key for its own sake"
+evidence:
+- commit: 376328e0b128
+- criterion:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  - A6
+  path: repo:site/content/skills.md
+- criterion:
+  - A2
+  - A3
+  path: repo:design/system.md
+- criterion:
+  - A4
+  - A5
+  path: repo:facts/facts.toml
 ---
 
 The owner on 24 December 2026: "We should have another page that talks about the config system, especially how the skills can be templates and also structured". The facts and the examples are in `material/configuration.md`.
