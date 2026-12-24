@@ -196,8 +196,8 @@ Others work on the same problem. [ReqToCode](https://arxiv.org/abs/2603.13999) (
 Syscribe checks links, levels of integrity and coverage, and its repository has a demonstration of an engine control unit after ISO 26262, in [`model_auto/`](https://github.com/sjames/syscribe). It has a qualification package of its own, and [says](https://sjames.github.io/syscribe) that it targets tool confidence level TCL2 of ISO 26262.
 {% </fact> %}
 
-{% <fact id="F-176 F-186 F-185"> %}
-What is not claimed: Hobsmith itself has no qualification, and nothing made with it is certified, compliant or safe because of it. A trace shows what was asked, what was done and what was checked; whether that is enough is judged by people. Hobsmith's own model is no such record yet. In the morning of 24 December 2026 the owner had approved 8 of its 41 requirements, and no test case was linked with a real test. Later that day the owner had approved 21 of 54, and the 13 newest were linked with the tests that run at every change; the rest is still to be reviewed.
+{% <fact id="F-176"> %}
+What is not claimed: Hobsmith itself has no qualification, and nothing made with it is certified, compliant or safe because of it. A trace shows what was asked, what was done and what was checked; whether that is enough is judged by people.
 {% </fact> %}
 
 ## For a small project, it is too much

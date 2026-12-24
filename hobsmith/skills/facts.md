@@ -32,3 +32,4 @@ quote = "Words that stand in that file exactly so."
 - `python3 hobsmith/checks/pages.py` says nothing is wrong.
 
 ## Lessons
+- (PI-HS-025) When you take a number out of a page, also look for older unused facts with the same number (here F-184 beside F-186) and remove them too, so that the next writer cannot use them.
