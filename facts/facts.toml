@@ -401,9 +401,9 @@ quote = "\"About\" tells how: roles, a workflow, checks by programs, reviews by 
 
 [[fact]]
 id = "F-061"
-claim = "A person said what the site is for and how it should be, and decides what is published."
+claim = "A person said what the site is for and how it should be. The owner approves each publication, or has it approved on their behalf."
 source = "material/state.md"
-quote = "a person said what the site is for and how it should be, and decides what is published."
+quote = "a person said what the site is for and how it should be. The owner approves each publication, or has it approved on their behalf."
 
 [[fact]]
 id = "F-064"
@@ -569,9 +569,9 @@ quote = "`hobsmith guide setup` is written for a language model that helps a per
 
 [[fact]]
 id = "F-094"
-claim = "Nothing is published by this office: the owner looks at everything and publishes it."
+claim = "Nothing goes online from the workflow by itself: each publication waits until the owner allows it, or an agent does so on their behalf."
 source = "material/brief.md"
-quote = "Nothing is published by this office: the owner looks at everything and publishes it."
+quote = "Nothing goes online from the workflow by itself: each publication waits until the owner allows it, or an agent does so on their behalf."
 
 [[fact]]
 id = "F-095"

@@ -1,6 +1,6 @@
 # The public pages of Hobsmith
 
-This site was written and designed by [Hobsmith](https://github.com/Hobsmith/hobsmith) itself. A person wrote the brief, gave the material and publishes the result.
+This site was written and designed by [Hobsmith](https://github.com/Hobsmith/hobsmith) itself. A person said what it is for and how it should be; nothing goes online until that person allows it, or an agent does so on their behalf.
 
 - `material/`: what the agents were given: the owner's brief, the manual, a real run
 - `hobsmith/`: the office: its roles, their workflow, the checks

@@ -5,7 +5,7 @@ From the owner of Hobsmith, for everyone who works on the public pages and texts
 ## What it is about
 
 Hobsmith is going to be published as open source, under the Apache License 2.0. It needs public pages at https://hobsmith.work and texts for other places.
-Nothing is published by this office: the owner looks at everything and publishes it.
+Nothing goes online from the workflow by itself: each publication waits until the owner allows it, or an agent does so on their behalf.
 
 **The code is public (the owner, 23 December 2026, in the evening: "go public").** The order was: the site first, with everything in its repository, and the code of Hobsmith later. Until then the start page was to say: "names what they can do now: read the run, look into the repository of this site, https://github.com/Hobsmith/hobsmith.github.io, which shows a whole project driven by Hobsmith, and try Syscribe, which is there: https://github.com/sjames/syscribe" That is over; both are there now:
 

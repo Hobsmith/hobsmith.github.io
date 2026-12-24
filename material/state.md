@@ -16,7 +16,7 @@ Checked by hand on the day, for those who write about it.
 - The same model wrote and judged, in separate sessions. The checks for facts, links and private names are programs and no model.
 - **Since 24 December 2026 two models make this site.** Claude Opus 5.5, a hosted model of Anthropic, writes and designs, in Claude Code. Qwen, on the owner's own computer, judges every result: the look, the facts, the newcomer's view, the whole. Hobsmith drives both. So the one that judges is never the one that wrote.
   The pages before that, up to "How it works", were written and designed by Qwen alone. The lines above and the sentence on "the local model alone" further down speak of that time.
-- What was not made by it: a person said what the site is for and how it should be, and decides what is published. The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's
+- What was not made by it: a person said what the site is for and how it should be. The owner approves each publication, or has it approved on their behalf. Since 24 December 2026 it is done on their behalf, by the agent that also prepared this office: it looks at the pages first. The brief was written down by that agent too, from what the owner said. The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's
   instructions. Say this where the page tells how the site was made: whoever reads "made by a local model" has a right to know it.
 
 ## Local and frontier models together
