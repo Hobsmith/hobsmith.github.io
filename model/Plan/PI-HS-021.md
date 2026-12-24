@@ -20,6 +20,8 @@ acceptance:
   text: "It says that the one who judges is a session that did not write, and that a review does not find everything; it names no model"
 - id: A4
   text: "The start page leads to it from the section No result counts because an agent says so"
+claimedBy: hobsmith
+claimedAt: 2026-12-24T06:36:16Z
 ---
 
 Nobody else shows this: the work that did not pass. It is the proof for the red loop, and the page that a visitor tells a colleague about. The owner agreed to it on 24 December 2026.
