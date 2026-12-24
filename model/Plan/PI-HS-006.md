@@ -43,7 +43,27 @@ metadata:
   - facts/**
 name: Getting started
 parent: PI-HS-001
-status: todo
+status: done
+evidence:
+  - commit: 8a7ef12ed395
+  - criterion:
+    - A1
+    - A2
+    - A3
+    - A4
+    - A5
+    - A6
+    - A7
+    path: repo:site/content/getting-started.md
+  - criterion:
+    - A2
+    - A4
+    - A5
+    path: repo:facts/facts.toml
+  - criterion: A7
+    path: repo:site/templates/base.html
+  - criterion: A8
+    path: repo:hobsmith/checks/pages.py
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.
