@@ -100,7 +100,7 @@ You write or rewrite a file longer than about 100 lines.
 </div>
 </div>
 </div>
-<div data-fact="F-199 F-200"><p>A skill can also speak to two readers at once. What stands under <code>## Steps</code> goes only to the agent that writes, what stands under <code>## Judge by</code> only to the one that judges, and every other heading to both. So the rule by which a page is sent back is known to the one who writes it: the skill <code>page-copy.md</code> of this site has a heading “What sends a page back”. This comes with the first release after 0.2.2.</p>
+<div data-fact="F-199"><p>A skill can also speak to two readers at once. What stands under <code>## Steps</code> goes only to the agent that writes, what stands under <code>## Judge by</code> only to the one that judges, and every other heading to both. So the rule by which a page is sent back is known to the one who writes it: the skill <code>page-copy.md</code> of this site has a heading “What sends a page back”.</p>
 </div>
 <h2 id="each-step-gets-a-brief-put-together-anew">Each step gets a brief, put together anew</h2>
 <div data-fact="F-201 F-207"><p>An agent knows only its brief, the text it starts with. Hobsmith puts it together for each step from three things: a template, the skills whose head fits the step, and what has happened so far. There are only matches and substitutions in it, and no code. The same inputs give the same bytes, and the version of each brief is recorded with the attempt.</p>
@@ -165,7 +165,7 @@ You write or rewrite a file longer than about 100 lines.
 </div>
 <div data-fact="F-216 F-213"><p>A step can change more than sections: from its third visit on it can take another template or a stronger model. A skill that does not fit into the room of the brief is listed by name, for the agent to read when it needs it.</p>
 </div>
-<div data-fact="F-208 F-209 F-221"><p>You can read a brief before anything runs. <code>hobsmith brief</code>, which comes with the first release after 0.2.2, prints the brief that a step would get now, and above it why each skill is in it. Nothing runs and nothing is changed. Here is real output for this very page, shortened:</p>
+<div data-fact="F-208 F-209"><p>You can read a brief before anything runs. <code>hobsmith brief</code> prints the brief that a step would get now, and above it why each skill is in it. Nothing runs and nothing is changed. Here is real output for this very page, shortened:</p>
 </div>
 <pre><code>hobsmith brief PI-HS-024 writer
 </code></pre>
@@ -192,6 +192,7 @@ zola.md:- (PI-HS-015) A &lt;picture&gt; with a prefers-color-scheme &lt;source&g
 </div>
 <div data-fact="F-218 F-064"><p>Every rule of templates and skills is in the manual, which <code>hobsmith guide content</code> and <code>hobsmith guide skills</code> print. All the skills and templates of this site are in <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/hobsmith">its repository</a>, for you to read and take from.</p>
 </div>
+<p>Skills tell an agent how to work. To join a test, a script or a chat of your own to the work, see <a href="https://hobsmith.work/extending/">Connect your own tools</a>.</p>
 
 
 </main>

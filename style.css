@@ -185,7 +185,9 @@ pre:has(> code[data-lang="sh"]){white-space:pre;overflow-x:auto}
 @media (min-width:641px){
   pre:has(> code[data-lang="sh"]){font-size:var(--fs-cmd);white-space:pre-wrap;overflow-wrap:normal;
     text-indent:2ch each-line hanging;
-    width:max(100%,min(var(--cmd-w),calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4))))}
+    /* only as wide as its longest command needs: a short one keeps the column */
+    width:max-content;min-width:100%;
+    max-width:max(100%,min(var(--cmd-w),calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4))))}
 }
 /* one line of a run's log; a run is a sequence in time, so it is shown as lines.
    The text begins 22 pixels in, like the other blocks, with the same space above and below.
@@ -220,6 +222,16 @@ td code{white-space:nowrap}
    share with: the question takes the room, the command what it needs */
 table:not(:has(th:nth-child(3))) :is(th,td):nth-child(1){width:auto}
 table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
+
+/* every way to extend Hobsmith (Connect your own tools): the rows from the smallest
+   to the largest. What one wants is read first and takes the room; the files are
+   short. The last row is the only one that changes Hobsmith's code: a rule of the
+   head's weight stands above it, so the table says it as the caption does. */
+.ways th:nth-child(1),.ways td:nth-child(1){width:38%}
+.ways th:nth-child(2),.ways td:nth-child(2){width:34%}
+.ways th:nth-child(3),.ways td:nth-child(3){width:auto}
+@media (min-width:641px){.ways tr:last-child td{border-top:2px solid var(--ink)}}
+.ways td code{white-space:normal;overflow-wrap:normal} /* breaks only at a space or after a slash (<wbr>), never inside a name */
 
 /* ---------- figures with captions ---------- */
 figure{margin:var(--s5) 0}
@@ -414,4 +426,16 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:50%}
   /* a command in a cell may go on below at a space, never past the cell */
   td code{white-space:normal}
+  /* every way, on the phone: three columns would cut the file names inside a word,
+     so each row is what one wants across the column, and under it what one writes
+     beside where; the head says the same in the same places */
+  .ways table{display:block}
+  .ways :is(thead,tbody){display:block}
+  .ways tr{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3);
+    border-bottom:1px solid var(--edge);padding:var(--s2) 0}
+  .ways thead tr{border-bottom:2px solid var(--ink)}
+  .ways :is(th,td),.ways :is(th,td):nth-child(n){width:auto;border:0;padding:0}
+  .ways :is(th,td):nth-child(1){grid-column:1/-1}
+  .ways td:nth-child(1){font-weight:700}
+  .ways tr:last-child{border-top:2px solid var(--ink)}
 }
