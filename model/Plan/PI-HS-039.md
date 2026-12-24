@@ -29,3 +29,4 @@ Write the two texts that belong together for Hacker News. press/hackernews-sheet
 Proposed by Hobsmith's planning step for PI-HS-001 (attempt 6).
 Waits on the owner's approval of the plan: PI-HS-001#Q2.
 
+**Note of sjames, 2026-12-24:** Good texts; keep them. Two places in press/ten-questions.md tell a weakness that the question did not ask for, which the brief does not want: in answer 5 the last sentence (that so far it was Claude that set up projects, and others were not tried enough) goes; in answer 9 'makes mistakes that the reviews do not always find' becomes what the brief says: a small model makes mistakes, and that is what checks, a second look and a limited number of tries are for. In answer 2 'and the material says it' is a word of our office and goes. A reviewer sends the text back while one of these stands.
