@@ -1,4 +1,14 @@
 ---
+questions:
+  - id: Q1
+    text: "PI-HS-006 needs the owner: Traceback (most recent call last):\n  File \"~/.local/state/hobsmith/hobsmith-site/work/PI-HS-006/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: done → gate: pass → look: fail)"
+    status: answered
+    answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result.
+    answeredAt: 2026-12-24T03:44:04Z
+    answeredBy: claude-owner-delegate
+  - id: Q2
+    text: 'The notes in the item say that Hobsmith 0.3.0 is out, that init now sets up the coding agent as it is, and that material/readme.md and material/state.md show this. The material in this workspace does not show it: the manual is still version 0.2.0 and says ''init leaves every profile''s model empty''; the readme still says to set the models in profiles.toml and warns about the Ubuntu sandbox. So the page follows that material. When the 0.3.0 material arrives, step 2 can shrink to one sentence and the Ubuntu part can go. Is the material in this workspace up to date?'
+    status: open
 type: PlanningItem
 acceptance:
 - id: A1
@@ -34,13 +44,6 @@ metadata:
 name: Getting started
 parent: PI-HS-001
 status: todo
-questions:
-  - id: Q1
-    text: "PI-HS-006 needs the owner: Traceback (most recent call last):\n  File \"~/.local/state/hobsmith/hobsmith-site/work/PI-HS-006/hobsmith/checks/look.py\", line 74, in <module>\n    for f in ask(m, p):\n             ^^^\nNameError: name 'ask' is not defined. Did you mean: 'ASK'? (verdict `fail`; the workflow went writer: done → designer: done → gate: pass → look: fail)"
-    status: answered
-    answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result.
-    answeredAt: 2026-12-24T03:44:04Z
-    answeredBy: claude-owner-delegate
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.

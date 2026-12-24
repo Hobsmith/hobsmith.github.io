@@ -1,7 +1,7 @@
 {#- The parts that come back on more than one page. A component sees only what it is given. -#}
 {#- A claim or a number with its proof: in a sentence with `text`, or around paragraphs with a body. -#}
 {%- component fact(id, text="") -%}
-{%- if text -%}<span data-fact="{{ id }}">{{ text }}</span>{%- else -%}<div data-fact="{{ id }}">{{ body | markdown | safe }}</div>{%- endif -%}
+{%- if text -%}<span data-fact="{{ id }}">{{ text | markdown(inline=true) | safe }}</span>{%- else -%}<div data-fact="{{ id }}">{{ body | markdown | safe }}</div>{%- endif -%}
 {%- endcomponent fact -%}
 {#- A link that acts: a solid ink block. -#}
 {%- component button(href, text) -%}

@@ -51,6 +51,7 @@
   --pad-block:1.375rem; /* 22 px: the space inside a pre or a log, above, below and at the sides */
   /* the line */
   --gutter:5rem;
+  --step-in:var(--s6); /* where a step's words begin: right of its number */
   --line-x:1.5rem;
   --line-w:3px;
   --dot:11px;
@@ -170,7 +171,9 @@ h2::before{content:"";position:absolute;top:calc(0.82em - var(--dot)/2);
 .hob-404 img{display:block;width:140px;height:auto}
 
 /* ---------- commands and logs ---------- */
-code{font-family:var(--mono);font-size:0.9em;overflow-wrap:break-word}
+/* Commit Mono's x-height is larger than Alegreya Sans's: at 0.84em its small letters stand as
+   high as the text's, so a command in a sentence does not shout */
+code{font-family:var(--mono);font-size:0.84em;overflow-wrap:break-word}
 pre{font-family:var(--mono);font-size:var(--fs-log);line-height:1.5;font-variant-numeric:tabular-nums;
   background:var(--surface);border-radius:3px;padding:var(--s3) var(--pad-block);margin:var(--s4) 0;
   white-space:pre-wrap;overflow-wrap:break-word}
@@ -188,7 +191,11 @@ pre:has(> code[data-lang="sh"]){white-space:pre;overflow-x:auto}
     /* only as wide as its longest command needs: a short one keeps the column */
     width:max-content;min-width:100%;
     max-width:max(100%,min(var(--cmd-w),calc(50vw + var(--page-w) / 2 - var(--gutter) - var(--s4))))}
+  /* inside a note the block stays on the note: it breaks at spaces, an address stays whole */
+  .note pre:has(> code[data-lang="sh"]){max-width:100%}
 }
+/* a block inside a note stands on the paper, so it is seen as a block */
+.note pre{background:var(--paper)}
 /* one line of a run's log; a run is a sequence in time, so it is shown as lines.
    The text begins 22 pixels in, like the other blocks, with the same space above and below.
    The lines stand close: 1.5 times the size of the type. */
@@ -354,16 +361,32 @@ code.keep{white-space:nowrap}
 
 /* ---------- notes ---------- */
 .note{margin:var(--s4) 0;padding:var(--s3) var(--pad-block);background:var(--surface);border-radius:3px}
-.note>*:last-child{margin-bottom:0}
+.note>*:last-child,.note>*:last-child>*:last-child{margin-bottom:0}
 .note-title{font-weight:700;margin:0 0 var(--s1)}
 
 /* ---------- a step of a procedure ---------- */
 ol.steps{list-style:none;margin:var(--s4) 0;padding:0;counter-reset:step}
-ol.steps>li{position:relative;counter-increment:step;margin:0 0 var(--s4);padding-left:var(--s6)}
+/* one procedure cut by headings is one count: a later list goes on (its start= says so to
+   a screen reader too) */
+ol.steps.cont{counter-reset:none}
+ol.steps>li{position:relative;counter-increment:step;margin:0 0 var(--s5);padding-left:var(--step-in)}
+/* the step number: the smallest size of the site and quiet, standing on the baseline of
+   the step's first line (its line box is the text's) */
 ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;
-  font-family:var(--mono);font-size:var(--fs-log);color:var(--quiet);
-  width:var(--s5);text-align:right}
+  font-family:var(--mono);font-size:var(--fs-small);color:var(--quiet);
+  line-height:calc(var(--fs-body) * var(--lh-text));font-variant-numeric:tabular-nums;
+  width:calc(var(--step-in) - var(--s4));text-align:right}
 ol.steps>li>p{margin-bottom:var(--s2)}
+/* what is copied or seen in a step stands on the step's own left edge, under its
+   words, and every block of the steps is one width, the step's: the number alone
+   stands out to the left. A command longer than the step goes on in a line of its
+   own, only at a space, set in by two characters; copied, it is the one line it was */
+ol.steps>li>pre,ol.steps>li>.logline{width:auto;min-width:0;max-width:none;margin-left:0}
+ol.steps>li>pre{white-space:pre-wrap;overflow-wrap:normal;text-indent:2ch each-line hanging}
+/* the instruction, its command and what one sees after it are one thing: close;
+   between steps, the scale's 40 */
+ol.steps>li>p+pre,ol.steps>li>p+.logline{margin-top:var(--s2)}
+ol.steps>li>pre,ol.steps>li>.logline{margin-bottom:var(--s3)}
 
 /* ---------- buttons and links that act ---------- */
 .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;
@@ -430,7 +453,7 @@ ol.steps>li>p{margin-bottom:var(--s2)}
 @media (max-width:640px){
   /* the line stands further in than the loop's leftmost stroke, so that the
      whole loop is seen on the phone; its form stays */
-  :root{--gutter:2.75rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
+  :root{--gutter:2.75rem;--step-in:2rem;--line-x:1.25rem;--fs-body:1.125rem;--loop-w:18px}
   .page{padding-right:var(--s3)}
   .sent-back-shot img{padding:var(--s2)}
   /* the name on its row, the navigation on the next, as before: two rows, never
@@ -448,10 +471,23 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   .site-head nav.from-end{direction:ltr}
   .site-head nav ul,.site-head nav.from-end ul{flex-wrap:wrap;width:auto;column-gap:var(--s3);row-gap:0;
     padding-left:var(--gutter);font-size:1rem}
+  /* a procedure is read on the phone while one types: one step lower on the scale
+     between sections and between steps, and the step's words nearer its number, so
+     that the way from nothing to the result is not longer than it must be */
+  h2{margin-top:var(--s5)}
+  ol.steps>li{margin-bottom:var(--s4)}
+  ol.steps>li::before{width:calc(var(--step-in) - var(--s3))}
   /* commands keep their shape on the phone: one line each, scrolled sideways
      instead of split mid-word; the log's own lines still wrap (they are not
      copied as commands) */
   pre{white-space:pre;overflow-x:auto}
+  /* a block of `text` is words to paste into an agent, not a command:
+     it wraps between words like the sentence it is */
+  pre:has(> code[data-lang="text"]){white-space:pre-wrap;overflow-wrap:normal}
+  /* so do the steps' commands: Chrome would break "--prefix" after its hyphens */
+  ol.steps>li>pre{white-space:pre;text-indent:0}
+  /* a command in a heading keeps the heading's weight in the line: a step smaller */
+  h3 code{font-size:0.85em}
   /* the table keeps its columns apart: a cell's text may not run into the next */
   th:nth-child(1),td:nth-child(1){width:24%}
   th:nth-child(2),td:nth-child(2){width:26%}
@@ -474,4 +510,20 @@ ol.steps>li>p{margin-bottom:var(--s2)}
   :is(.ways,.examples) td:nth-child(1){font-weight:700}
   .path{--path-in:var(--s4)}
   .ways tr:last-child{border-top:2px solid var(--ink)}
+  /* a checklist (what you need · the command that checks it · what you see) is
+     too wide for three columns on a phone: each row becomes one entry, the thing
+     in bold, then the command and the answer, each with its column's name; the
+     head stays for a screen reader */
+  .checklist table,.checklist tbody,.checklist tr,.checklist td{display:block;width:auto}
+  .checklist table{font-size:var(--fs-small)}
+  .checklist td code{white-space:nowrap}
+  .checklist thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .checklist tr{border-bottom:1px solid var(--edge);padding:var(--s2) 0 var(--s3)}
+  .checklist tr:first-child{border-top:2px solid var(--ink)}
+  .checklist td{border:0;padding:0}
+  .checklist td:nth-child(1){font-weight:700;padding-bottom:var(--s1)}
+  .checklist td:nth-child(n+2){padding-left:0;color:var(--quiet)}
+  .checklist td:nth-child(n+2) code{color:var(--ink)}
+  .checklist td:nth-child(2)::before{content:"Check with: "}
+  .checklist td:nth-child(3)::before{content:"You should see: "}
 }
