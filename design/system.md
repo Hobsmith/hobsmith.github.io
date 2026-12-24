@@ -88,10 +88,17 @@ words.
 - **Links**: ink with an underline, known by the underline. A link that acts is a button.
 - **Buttons**: a solid ink block, bold, in the flow of the text — never two under a headline.
 - **Navigation**: in `templates/base.html`, once for all pages; entries come from each page's
-  `extra.nav`, so a new page adds itself. The footer carries the line about how this site was
-  made, on every page, by order.
+  `extra.nav`, so a new page adds itself. The footer carries one short line, on every page: made with
+  Hobsmith, with a link to the program and one to how the site is made on About. It names no
+  model, no maker of one and no graphics card (the owner, 24 December 2026).
 - **Commands and logs**: a command in running text is monospace inline; a command or a piece of
-  output on its own lines is a `pre`. A run is a sequence in time, so a log is shown as lines
+  output on its own lines is a `pre`. Commands to copy are a fence marked `sh`: one command to a
+  line, no word of an address split. On a computer the block reaches to the right of the text
+  column, up to the window's edge less 24 pixels, in a mono a step under the log's (0.78 rem), so
+  `curl -fL` and its whole address stand on one line at 1280; a longer command goes on below, only
+  at a space, set in by two characters (`text-indent: 2ch each-line hanging`), and is copied as the
+  one line it is. The only place where something leaves the column, because an address cut off or
+  split cannot be checked. On the phone the block keeps the column and scrolls sideways. A run is a sequence in time, so a log is shown as lines
   (`.logline`), numbers aligned. A line where work was sent back is `.logline.back`: the words in
   red of the correction, and the loop drawn on the line beside it.
 - **Tables**: to compare, never as a list of cards; rules only under the head and between rows;

@@ -11,6 +11,11 @@
 # replaced "Honesty". F-102 is retired too. Their numbers are never used again.
 # F-116 and F-119 are retired too, on 23 December 2026: the code of Hobsmith is
 # public, and the pages say so (F-123 to F-125 carry it now).
+# F-124 and F-128 are retired on 24 December 2026 (PI-HS-017): both programs are
+# downloads now, and their quotes left material/. F-058, F-059, F-060, F-062,
+# F-063, F-065 and F-066 are retired the same day: the site does not dwell on the
+# models that made it. They carry `retired` and stay only while strategy/ names
+# them; no page or template may use them.
 
 # --- What it is and how it works (material/manual.md) ---
 
@@ -384,18 +389,21 @@ quote = "pictures of `hobsmith web` during that run, 1200 pixels wide"
 
 [[fact]]
 id = "F-058"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "Every page, every text in press/ and the design were made by Qwen (Qwen4 35B-A3B, quantised to 4 bits, Q4_K_M, in the variant that can see pictures, with a context of 256K tokens), in OpenCode, driven by Hobsmith; no page was written or mended by hand."
 source = "material/state.md"
 quote = "Every page, every text in `press/` and the design were made by Qwen (`Qwen4 35B-A3B`, quantised to 4 bits, Q4_K_M, in the variant that can see pictures, with a context of 256K tokens), in OpenCode, driven by Hobsmith. No page was written or mended by hand."
 
 [[fact]]
 id = "F-059"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "It ran on the owner's own desktop computer with two GeForce RTX 5070 Ti cards of 16 GB each, served by llama.cpp; the model fills most of both cards: 14.2 and 13.2 GB; one request at a time."
 source = "material/state.md"
 quote = "It ran on the owner's own desktop computer with two GeForce RTX 5070 Ti cards of 16 GB each, served by llama.cpp. The model fills most of both cards: 14.2 and 13.2 GB. One request at a time."
 
 [[fact]]
 id = "F-060"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "The same model wrote and judged, in separate sessions; the checks for facts, links and private names are programs and no model."
 source = "material/state.md"
 quote = "The same model wrote and judged, in separate sessions. The checks for facts, links and private names are programs and no model."
@@ -408,15 +416,10 @@ quote = "a person said what the site is for and how it should be, and decides wh
 
 [[fact]]
 id = "F-062"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's instructions."
 source = "material/state.md"
 quote = "The office itself (the roles, their skills, the workflow, the checks) and the material were prepared with Claude, a hosted model of Anthropic, on the owner's instructions."
-
-[[fact]]
-id = "F-063"
-claim = "The demonstration in material/demo/ and this site were made with the local model alone."
-source = "material/state.md"
-quote = "The demonstration in `material/demo/` and this site were made with the local model alone."
 
 [[fact]]
 id = "F-064"
@@ -426,12 +429,14 @@ quote = "The roles of this office, their workflow and the checks are in the site
 
 [[fact]]
 id = "F-065"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards."
 source = "material/brief.md"
 quote = "This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards."
 
 [[fact]]
 id = "F-066"
+retired = "24 December 2026, PI-HS-017: the site does not dwell on the models that made it; no page uses it. Kept only because strategy/strategy.md still names it."
 claim = "Say where it is seen: in the footer of every page, in a short line with a link to the part of \"About\" that tells how it was done."
 source = "material/brief.md"
 quote = "Say so where it is seen: in the footer of every page, in a short line with a link to the part of \"About\" that tells how it was done"
@@ -761,12 +766,6 @@ source = "material/brief.md"
 quote = "Hobsmith can be installed and used by everybody: https://github.com/Hobsmith/hobsmith, under the Apache License 2.0. Pages link to it, and a reader may be told to install and run it."
 
 [[fact]]
-id = "F-124"
-claim = "Hobsmith is installed from its source with `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`; its README has what is needed before and the first steps."
-source = "material/brief.md"
-quote = "It is installed from its source: `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`. Its README has what is needed before and the first steps"
-
-[[fact]]
 id = "F-125"
 claim = "The repository of this site shows a whole project driven by Hobsmith, and Syscribe is at https://github.com/sjames/syscribe."
 source = "material/brief.md"
@@ -849,14 +848,6 @@ claim = "The `gate` of a kind names the checks every result must pass."
 source = "material/manual.md"
 quote = "Other settings of a kind: `gate` (names of checks every result must pass)"
 
-[[fact]]
-id = "F-128"
-claim = "Syscribe and Hobsmith are installed from their source with cargo, Syscribe at a pinned revision: the two install commands of the README."
-source = "material/readme.md"
-quote = """
-cargo install --locked --git https://github.com/sjames/syscribe --rev df3df8ee syscribe
-cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
-"""
 
 # --- Added by PI-HS-005's second run: the how-it-works page read once more
 # (material/demo/results.txt, material/demo/PI-DM-002.md) ---
@@ -881,3 +872,88 @@ quote = """
 achieves:
 - REQ-DM-001
 """
+
+# --- Added by PI-HS-017: both programs are downloads, and how this site is made
+# without the models (material/readme.md, material/state.md, hobsmith/) ---
+
+[[fact]]
+id = "F-141"
+claim = "Syscribe and Hobsmith are installed as one downloaded file each, for x86-64: the install commands of the README."
+source = "material/readme.md"
+quote = """
+mkdir -p ~/.local/bin && cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe && cd -
+syscribe --version && hobsmith --version   # "not found"? Put ~/.local/bin on your PATH, or log in anew
+"""
+
+[[fact]]
+id = "F-142"
+claim = "To install it you need Linux, git 2.40 or newer, and one of the agents, set up with a model."
+source = "material/readme.md"
+quote = "You need Linux, git 2.40 or newer, and one of the agents, set up with a model."
+
+[[fact]]
+id = "F-143"
+claim = "Both can also be built from their source, with a current Rust and a C compiler."
+source = "material/readme.md"
+quote = "Or build both, with a current [Rust](https://rustup.rs) and a C compiler:"
+
+[[fact]]
+id = "F-144"
+claim = "The checks for facts, links and private names are programs and no model."
+source = "material/state.md"
+quote = "The checks for facts, links and private names are programs and no model."
+
+[[fact]]
+id = "F-145"
+claim = "The one that judges a result of this site is never the one that wrote it."
+source = "material/state.md"
+quote = "So the one that judges is never the one that wrote."
+
+[[fact]]
+id = "F-146"
+claim = "The art director of the page workflow judges the design and changes nothing: a pass goes on to the fact-checker, a revise goes back to the designer, an owner verdict goes to hold."
+source = "hobsmith/kinds.toml"
+quote = """
+[kind.page.workflow.node.art-director]
+role = "art-director"
+profile = "editor"
+template = "templates/art-direct.md"
+changes = false
+on = { pass = "facts", revise = "designer", owner = "hold" }
+"""
+
+[[fact]]
+id = "F-147"
+claim = "The fact-checker and the newcomer of the page workflow change nothing; each can send the page back to the writer, or hold it for the owner."
+source = "hobsmith/kinds.toml"
+quote = """
+[kind.page.workflow.node.facts]
+role = "fact-checker"
+profile = "editor"
+template = "templates/fact-check.md"
+changes = false
+on = { pass = "newcomer", revise = "writer", owner = "hold" }
+limit = { visits = 3, on = "arbiter" }
+
+[kind.page.workflow.node.newcomer]
+role = "newcomer"
+profile = "editor"
+template = "templates/newcomer.md"
+changes = false
+on = { pass = "editor", revise = "writer", owner = "hold" }
+"""
+
+[[fact]]
+id = "F-148"
+claim = "The check of the pages holds every fact to a file of the material, word for word."
+source = "hobsmith/checks/pages.py"
+quote = "# Facts: each one quotes a file of material/, word for word."
+
+[[fact]]
+id = "F-149"
+claim = "The designer gives the words their form and does not change what they say."
+source = "hobsmith/kinds.toml"
+quote = "# The designer gives them their form and does not change what they say."

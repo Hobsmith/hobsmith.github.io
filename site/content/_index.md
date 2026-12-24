@@ -100,25 +100,24 @@ The run in the log took 563 seconds and ended with two merged results. [Read the
 Each step of the workflow names the model that does it: a local one for the many hours of writing and testing, a large one for the hard cases, or the other way round. What goes to a hosted model leaves the machine; a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.
 {% </fact> %}
 
-{% <fact id="F-058 F-063 F-064 F-065"> %}
-This site was written and designed by Qwen, one local model on the owner's own computer, in OpenCode and driven by Hobsmith; no page was written or mended by hand. The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read: [github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io](https://github.com/Hobsmith/hobsmith.github.io).
-{% </fact> %}
-
-[How it was done](@/about.md#how-this-site-was-made) tells the whole story.
-
 ## What you can do now
 
 {% <fact id="F-049"> %}
 Read [the run](@/demo.md): what `hobsmith drive` printed, from the start to the end.
 {% </fact> %}
 
-{% <fact id="F-123 F-124 F-128"> %}
-Get the code at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), under the Apache License 2.0. It installs from its source and needs [Syscribe](https://github.com/sjames/syscribe) first, also from its source; the README of the repository has what is needed before and the first steps:
+{% <fact id="F-123 F-013 F-142 F-141 F-143"> %}
+Get the code at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), under the Apache License 2.0. Hobsmith and [Syscribe](https://github.com/sjames/syscribe), which it needs, are one file each to download; you need Linux, git 2.40 or newer, and one of the agents, set up with a model:
 
+```sh
+mkdir -p ~/.local/bin && cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe && cd -
+syscribe --version && hobsmith --version   # "not found"? Put ~/.local/bin on your PATH, or log in anew
 ```
-cargo install --locked --git https://github.com/sjames/syscribe --rev df3df8ee syscribe
-cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith
-```
+
+To build both from their source instead, with a current Rust and a C compiler, follow [the README](https://github.com/Hobsmith/hobsmith#install).
 {% </fact> %}
 
 {% <fact id="F-125 F-064"> %}

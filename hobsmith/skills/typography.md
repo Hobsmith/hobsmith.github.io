@@ -41,3 +41,4 @@ only the files needed (together at most 250 kB), `preload` for the one that is s
 
 ## Lessons
 - (PI-HS-014) A copyable command in a pre block is longer than a 390 px phone's code column, so pre-wrap with overflow-wrap:break-word splits the URL mid-word; on the phone let pre scroll sideways (white-space:pre; overflow-x:auto) instead of splitting words.
+- (PI-HS-017) A copyable shell command longer than the column on a computer: widen its pre to the right of the column and use pre-wrap with overflow-wrap:normal and text-indent:2ch each-line hanging, so it breaks only at spaces with a visible continuation indent; size the font so the longest 'command + address' run fits at 1280, or Chrome will break the address after a hyphen.
