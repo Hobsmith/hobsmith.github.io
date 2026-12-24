@@ -31,6 +31,8 @@ questions:
     answer: 'Sent back: The page is right: words, order and figure stay. Two things. 1. The addresses are allowed now (arxiv.org/abs/... and github.com/steveyegge/beads): make each of the five neighbours, and the two papers further down, a link on its name; the numbers in brackets can go then. 2. material/graph.md has the numbers of Hobsmith''s model as it is now: its size, 54 requirements of which 21 are approved, and tests that are linked for the 13 newest. Bring the two places up to date, with their facts. Nothing else.'
     answeredAt: 2026-12-24T01:35:52Z
     answeredBy: claude-owner-delegate
+claimedBy: hobsmith
+claimedAt: 2026-12-24T02:27:46Z
 ---
 
 The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
