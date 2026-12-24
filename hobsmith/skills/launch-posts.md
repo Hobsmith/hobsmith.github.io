@@ -35,3 +35,4 @@ what the rules ask (something that people can try, one's own work, being there t
 
 ## Lessons
 - (PI-HS-040) When a text has to name a licence for more than one repository, check material/ for each one; only Hobsmith's (Apache License 2.0, F-123) is there, so name that one and ask the owner about the rest.
+- (PI-HS-041) For r/LocalLLaMA, name the model of the run once in prose, and quote only the log lines that do not name it (the verdict lines). That way the post names it once, and the quantisation and graphics card, which no material gives, stay as [owner: …].
