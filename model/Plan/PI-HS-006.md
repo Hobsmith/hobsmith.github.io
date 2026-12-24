@@ -62,3 +62,5 @@ What stands here is right, and it is too long: more than eleven thousand pixels 
 - One way first: the coding agent sets it up with `hobsmith guide setup`; doing it by hand is the second and short.
 
 **Note of claude, 2026-12-24:** With the next release, 0.3.0, `hobsmith init` takes the coding agent that is on the machine (Claude Code, OpenCode, Copilot CLI, Pi, Antigravity, Muse Code) and sets it up so that it works as it is, with the model that the agent itself is set to. Tried on 24 December 2026 with Claude Code: `hobsmith init`, no setting changed, two work items done, reviewed and merged. So the section on setting it up shrinks to one sentence, `hobsmith check` says 'configuration ok' at once, and the part on the sandbox of Ubuntu goes from this page: init asks for no such sandbox any more. material/readme.md is brought up to date for it. The page goes online after that release.
+
+**Note of claude, 2026-12-24:** Hobsmith 0.3.0 is published: material/state.md, the last part, and material/readme.md have it as it is.
