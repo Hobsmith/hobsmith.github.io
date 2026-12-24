@@ -20,7 +20,20 @@ metadata:
   - facts/**
 name: Close the open findings of the review of PI-HS-023
 parent: PI-HS-001
-status: todo
+status: done
+evidence:
+- commit: b28938032589
+- criterion: A1
+  path: repo:site/templates/base.html
+- criterion: A1
+  path: repo:site/static/style.css
+- criterion:
+  - A1
+  - A2
+  - A3
+  path: repo:design/system.md
+- criterion: A3
+  path: repo:site/content/specimen.md
 ---
 
 The review of PI-HS-023 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
