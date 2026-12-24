@@ -118,6 +118,15 @@ words.
   split cannot be checked. On the phone the block keeps the column and scrolls sideways. A run is a sequence in time, so a log is shown as lines
   (`.logline`), numbers aligned. A line where work was sent back is `.logline.back`: the words in
   red of the correction, and the loop drawn on the line beside it.
+- **The install** (start page, `.install`): one line under the way to the run stands for the
+  commands — a `details` that opens, so the log with the red loop stays on the first screen. Its
+  words in bold, with their own small ink triangle (pointing down when open), and under them, quiet,
+  for which machine it is. The sentences inside stand in under the words; the commands keep the
+  column's edge, as every block of commands does. Beside the line, at the right edge of the column,
+  a copy button: the ink's outline on paper, 44 pixels high, as wide as "Copied" so it does not jump —
+  outlined, because it acts on the page, and the one solid block under the headline stays the way to
+  the run. It copies the commands while they are still folded, then says "Copied", and a status
+  line tells a reader who hears the page.
 - **Tables**: to compare, never as a list of cards; rules only under the head and between rows;
   numbers align.
 - **Figures with captions**: a figure explains one thing and says so in its caption; labels sit
@@ -187,8 +196,10 @@ something, `aria-hidden` when it does not. Colour is never alone: a send-back al
 
 ## What we never do
 
-- No script, no animation, no fade-in, nothing that rises on touch; `prefers-reduced-motion` is
-  honoured by having no motion at all.
+- No script, but one: `site/static/copy.js`, our own, which adds the copy button of the install and
+  nothing else; everything works without it (the commands open and are selected by hand). No
+  animation, no fade-in, nothing that rises on touch; `prefers-reduced-motion` is honoured by having
+  no motion at all.
 - No shadow, no gradient, no glass, no glow.
 - The red is for "sent back" only — never for errors, warnings, links or effect; no green, no
   second accent. Blue is the ink of everything written, not an accent.

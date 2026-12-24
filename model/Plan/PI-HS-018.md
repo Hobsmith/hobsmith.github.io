@@ -1,4 +1,16 @@
 ---
+claimedBy: hobsmith
+claimedAt: 2026-12-24T04:52:50Z
+questions:
+  - id: Q1
+    text: 'PI-HS-018 needs the owner: the agent declared the item blocked: The copy button (A1, A2) needs the site''s first <script>, and hobsmith/checks/pages.py:61 still reports every <script> tag as a fault (''scripts are not used here''). The writer asked the owner about this in PI-HS-018#Q1, and the question is still open. The designer may not change hobsmith/, and an inline handler would only get around the check. Everything else is done: the script is written (site/static/copy.js), and loading it takes one line, which stands ready in a comment in site/templates/base.html. Once the owner allows one script of our own from site/static/, that line is uncommented and A1 and A2 hold. (verdict `blocked`; the workflow went writer: done → designer: blocked)'
+    status: answered
+    answer: 'Yes: pages.py allows this one script now (site/static/copy.js, loaded from base.html with defer, nothing inline). Uncomment the line, look at the button in both widths and both colours, and finish.'
+    answeredAt: 2026-12-24T04:39:47Z
+    answeredBy: claude-owner-delegate
+  - id: Q2
+    text: 'Owner: the item asks for the site''s first script in site/static/, but hobsmith/checks/pages.py:61 reports every <script> tag as a fault (''scripts are not used here''), and design/system.md:173 says ''No script''. Neither the writer nor the designer may change hobsmith/. Should the check allow one script of our own from site/static/ (for example <script src="/copy.js" defer> on the same host)? Until then the copy button cannot be added without failing the ''pages'' gate, and an inline onclick would only get around the check.'
+    status: open
 type: PlanningItem
 id: PI-HS-018
 name: "Install it from the first screen"
@@ -18,15 +30,6 @@ acceptance:
   text: "The commands are word for word those of material/readme.md; the button says that it has copied; without a script the commands can be selected as before"
 - id: A3
   text: "On a phone the first screen shows that one can install it, and the page is no longer than before"
-questions:
-  - id: Q1
-    text: 'PI-HS-018 needs the owner: the agent declared the item blocked: The copy button (A1, A2) needs the site''s first <script>, and hobsmith/checks/pages.py:61 still reports every <script> tag as a fault (''scripts are not used here''). The writer asked the owner about this in PI-HS-018#Q1, and the question is still open. The designer may not change hobsmith/, and an inline handler would only get around the check. Everything else is done: the script is written (site/static/copy.js), and loading it takes one line, which stands ready in a comment in site/templates/base.html. Once the owner allows one script of our own from site/static/, that line is uncommented and A1 and A2 hold. (verdict `blocked`; the workflow went writer: done → designer: blocked)'
-    status: answered
-    answer: 'Yes: pages.py allows this one script now (site/static/copy.js, loaded from base.html with defer, nothing inline). Uncomment the line, look at the button in both widths and both colours, and finish.'
-    answeredAt: 2026-12-24T04:39:47Z
-    answeredBy: claude-owner-delegate
-claimedBy: hobsmith
-claimedAt: 2026-12-24T04:52:50Z
 ---
 
 Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.

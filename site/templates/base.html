@@ -46,5 +46,8 @@
 <footer class="site-foot">
   <p data-fact="F-125">Made with <a href="https://github.com/Hobsmith/hobsmith">Hobsmith</a> — <a href="{{ get_url(path="@/about.md") }}#how-this-site-was-made">how this site is made</a>.</p>
 </footer>
+{#- The site's one script, static/copy.js: the copy button of the install on the start page
+    (allowed by the owner in PI-HS-018#Q1). The page does without it. -#}
+<script src="{{ get_url(path="copy.js") }}" defer></script>
 </body>
 </html>
