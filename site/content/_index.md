@@ -38,7 +38,12 @@ To build both from their source instead, with a current Rust and a C compiler, f
 </details>
 </div>
 
-<figure>
+<figure class="run">
+<div class="play" hidden data-playing="Playing the run." data-stopped="Stopped; the whole log stands below." data-ended="Played to the end.">
+<button type="button" class="play-button" data-play="Play the run" data-stop="Stop" data-again="Play again">Play the run</button>
+<p class="play-note">{{< fact id="F-047" text="A real run." /> }} {{< fact id="F-049" text="The whole run took 563 seconds." /> }} {{< fact id="F-239 F-233 F-238" text="These lines, printed from 10:05:47 to 10:10:46," /> }} play in <time datetime="PT20S">about 20 seconds</time>: the pauses between the times the run printed are shortened alike, and lines printed in the same second follow each other a moment apart, the line after the one sent back only once the loop is drawn.</p>
+<span class="play-said" role="status"></span>
+</div>
 {{< logline text="PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)" /> }}
 {{< logline text="PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)" /> }}
 {{< logline text="PI-DM-002: reviewer verdict `revise` with 1 finding(s)" /> }}

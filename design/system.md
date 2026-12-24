@@ -180,6 +180,84 @@ words.
   just its height. The foot's rule begins where the text begins, on the phone too. If on some page
   the line helps nobody, it is only a straight line there.
 
+## The run, played (start page, PI-HS-019)
+
+The one movement on the site, agreed by the owner on 24 December 2026: the log of the start page
+plays line by line when the reader asks, and the red loop in the margin draws itself at the line
+that is sent back. It shows what happened and nothing else; it never starts by itself.
+
+**What is there without a script.** The figure is `figure.run`. Its first child is
+`div.play[hidden]`, written in `site/content/_index.md`: the button, the note that says it is a
+real run and how it is shortened, and an empty `span.play-said[role=status]`. The `hidden` keeps it
+all out of the page, so without a script the start page is exactly as before: the whole log, the
+loop drawn, no button. The script takes `hidden` away, and only when the reader has not asked for
+less motion (`matchMedia("(prefers-reduced-motion: reduce)")`): for them nothing plays, the button
+is not shown, and the finished log stands at once. The words of the button and of the status line
+stand in the `data-` attributes of the content, so that they are the writer's: `data-play`,
+`data-stop`, `data-again` on the button, `data-playing`, `data-stopped`, `data-ended` on the div.
+
+**The script.** `hobsmith/checks/pages.py` allows one script, `site/static/copy.js`, loaded with
+`defer`; the player goes into that file, as a second part beside the copy button, and does nothing
+where there is no `.play`. No library, nothing loaded from elsewhere.
+
+**The button.** A `button`, so Enter and Space work and the keyboard ring shows. It is outlined
+like the copy button, not solid: the one solid block on the first screen stays "Read the run". It
+stands above the log, the note beside it at the small size in the quiet. One button does all:
+"Play the run" starts; while playing it says "Stop"; at the end or after Stop it says "Play again".
+Stop, or Escape while the focus is in the figure, ends the playing and shows the whole log at once,
+so the page is never left half played. The status line says the matching `data-` words once at
+each change; the lines themselves are not read out one by one.
+
+**While it plays.** The log's surface stands whole from the first moment, and the lines not yet
+come keep their place in it, empty (`.later > * { visibility: hidden }`), so nothing below moves and the log ends at exactly the height it has now. A line comes whole, at once: no
+typing of letters, no fade, no slide, no bounce, no sound. The margin line beside the log stays as
+it is; at line 4, "the review sent the result back", the red loop draws itself as a pen would:
+from the top of its path to the end, at a steady speed, in 1.2 seconds, by `stroke-dashoffset` on
+its red path (`path.pen`, whose `pathLength="1"` makes the numbers plain). The paper stroke that
+opens the ink line (`path.gap`) comes with the first moment of the red, not before: until then the
+whole `svg.loop` is hidden and the margin line is straight; the class `drawn` on the figure lets it
+in. At the end the log and the loop stand as they
+do now, to the pixel.
+
+**The times.** From `material/demo/history-2.txt`: every pause between two printed times is
+shortened alike, one second on the page for 16 of the run (facts F-233 to F-238). Lines stamped
+with the same second were 0 seconds apart in the run; on the page they follow after 0.3 seconds,
+and line 5 waits 1.2 seconds for the loop to be drawn. These 1.8 seconds are added, not shortened,
+and the note on the page says so ("lines printed in the same second follow each other a moment
+apart, the line after the one sent back only once the loop is drawn"); it does not say "as it
+happened". The facts F-233 to F-238 claim only what their quotes say (times in history-2.txt) and
+name no item. 299 / 16 = 18.7 seconds, plus 1.8, is 20.5: "about 20
+seconds".
+
+| line | words | in the run | on the page |
+|---|---|---|---|
+| 1 | attempt 1 with author | 10:05:47 | 0.0 s |
+| 2 | reviewer 1 | 10:06:23 (author ended, 36 s) | 2.25 s |
+| 3 | verdict `revise` | 10:08:33 (130 s) | 10.4 s |
+| 4 | sent back (round 1) | 10:08:33 | 10.7 s, the loop until 11.9 s |
+| 5 | attempt 2 with author | 10:08:33 | 11.9 s |
+| 6 | reviewer 2 | 10:09:27 (54 s) | 15.3 s |
+| 7 | verdict `pass` | 10:10:46 (79 s) | 20.2 s |
+| 8 | passed; merged | 10:10:46 | 20.5 s |
+
+So the long work of the author and the reviewer feel long, and the verdict and the send-back come
+together, as they did. The note says "about 20 seconds"; if the table changes, the note is checked.
+
+**Showing a moment.** A picture shows no movement, so the page can be stopped at a moment:
+`/?at=N`, N from 0 to 8, shows the log as it stands just after line N has come, with the button
+saying "Stop" as while playing; `?at=4` shows the loop wholly drawn, `?at=3.5` half drawn. Nothing
+moves on such a page. The five to look at, each light and dark, at 1280 and on the phone:
+`?at=0` (pressed, empty log), `?at=2`, `?at=3.5`, `?at=6`, `?at=8`; and the page without `at`,
+which must look as before this item.
+
+`hobsmith/checks/shoot.py` takes a page or a file and no query, so a moment is shot through a
+throwaway file that only sends the browser on, kept out of the site under `.hobsmith/`:
+`.hobsmith/at/at3.5.html` holding `<script>location.replace('/?at=3.5')</script>`, then
+`python3 hobsmith/checks/shoot.py .hobsmith/at/at3.5.html --part 600 900` (the part, because the
+page's height is measured before the browser is sent on). `?at` is read only by the script and
+only where no less motion is asked for; it changes nothing that a search engine or a reader
+without the script sees.
+
 ## The logo
 
 The hob is the logo of the site: a household spirit with a smith's hammer behind its head, and the
@@ -225,8 +303,9 @@ something, `aria-hidden` when it does not. Colour is never alone: a send-back al
 ## What we never do
 
 - No script, but one: `site/static/copy.js`, our own, which adds the copy button of the install and
-  nothing else; everything works without it (the commands open and are selected by hand). No
-  animation, no fade-in, nothing that rises on touch; `prefers-reduced-motion` is honoured by having
+  the player of the start page's run, and nothing else; everything works without it (the commands
+  open and are selected by hand, the log stands whole). No animation but the run played when the
+  reader asks (above), no fade-in, nothing that rises on touch; whoever asks for less motion gets
   no motion at all.
 - No shadow, no gradient, no glass, no glow.
 - The red is for "sent back" only — never for errors, warnings, links or effect; no green, no

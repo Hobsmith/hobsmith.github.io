@@ -61,6 +61,7 @@
   --page-w:calc(var(--col) + var(--gutter) + var(--s4));
   --copy-w:6.5rem; /* the copy button: as wide as its longer word, "Copied", so it does not jump */
   --copy-room:calc(var(--copy-w) + var(--s4));
+  --play-w:8.25rem; /* the run's button: as wide as its longest words, "Play the run", so it does not jump */
   --fold:1.15em; /* the words of the install line stand in by this, beside its sign */
   --remark-w:15rem; /* a remark beside a part of a file, in the room right of the column: about 36 characters */
   --col:38rem; /* the measure: about 64 characters at the body size, in one box for head, text and foot */
@@ -342,12 +343,28 @@ ol.steps>li>p{margin-bottom:var(--s2)}
 .install details>div:first-of-type>p:first-child{margin-top:var(--s3)}
 /* a button that acts on the page, not a way to another: the ink's outline, so the
    one solid block under the headline stays the way to the run */
-.copy{font:inherit;font-weight:700;font-size:var(--fs-small);color:var(--ink);background:var(--paper);
+.copy,.play-button{font:inherit;font-weight:700;font-size:var(--fs-small);color:var(--ink);background:var(--paper);
   border:1.5px solid var(--ink);border-radius:3px;min-height:44px;min-width:var(--copy-w);
   padding:0 var(--s3);cursor:pointer}
-.copy:hover{background:var(--surface)}
+.copy:hover,.play-button:hover{background:var(--surface)}
+/* ---------- the run played on the start page (PI-HS-019) ---------- */
+/* Only with the script and without a wish for less motion is the button there
+   (copy.js takes away its `hidden`). It acts on the page, so it is the ink's
+   outline like the copy button; the note beside it in the quiet, at the small
+   size. While the run plays, the log's surface stands whole and the lines not
+   yet come keep their place in it, empty, so the log is as high as ever and
+   nothing under it moves; a line comes whole, at once. */
+.play{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s4);row-gap:var(--s2);margin:0 0 var(--s3)}
+.play[hidden]{display:none}
+.play-button{min-width:var(--play-w)}
+.play-note{flex:1 1 18rem;margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--quiet)}
+.play-note time{white-space:nowrap}
+.run.playing .logline.later>*{visibility:hidden}
+/* the loop: the ink line stays whole until the pen sets down on it; then the
+   gap opens and the red is drawn from its start to its end at a steady speed */
+.run.playing:not(.drawn) .loop{visibility:hidden}
 /* what the button has done, for a reader who hears the page */
-.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.said,.play-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- focus and motion ---------- */
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}

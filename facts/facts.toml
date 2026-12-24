@@ -1463,3 +1463,45 @@ claim = "The fourth proposal went back as well, the planner was at its limit and
 source = "material/planning.md"
 quote = """- 10:59: the fourth goes back as well, and the planner is at its limit: a person is told. The goal is made clearer.
 - 11:03: a new proposal. 11:08: it passes, and is approved."""
+
+[[fact]]
+id = "F-233"
+claim = "In history-2.txt of the demonstration run, a run started at 10:05:47 on 23 December 2026."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:05:47  ── run started (code)"
+
+[[fact]]
+id = "F-234"
+claim = "In history-2.txt of the demonstration run, attempt 1 of the author ended at 10:06:23."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:06:23    attempt author 1 (author) ended finished, $0.00"
+
+[[fact]]
+id = "F-235"
+claim = "In history-2.txt of the demonstration run, a review said revise, with one blocking finding, at 10:08:33."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:08:33    review revise {\"blocking\":1}"
+
+[[fact]]
+id = "F-236"
+claim = "In history-2.txt of the demonstration run, attempt 2 of the author ended at 10:09:27."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:09:27    attempt author 2 (author) ended finished, $0.00"
+
+[[fact]]
+id = "F-237"
+claim = "In history-2.txt of the demonstration run, a review passed at 10:10:46."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:10:46    review pass {}"
+
+[[fact]]
+id = "F-238"
+claim = "In history-2.txt of the demonstration run, the result passed every gate check and the review and was merged by the workflow at 10:10:46."
+source = "material/demo/history-2.txt"
+quote = "2026-12-23 10:10:46  ── passed every gate check passed, and the review passed; merged by the workflow"
+
+[[fact]]
+id = "F-239"
+claim = "history-1.txt and history-2.txt of the demonstration hold every step of its two items, each with its time."
+source = "material/README.md"
+quote = "`history-1.txt`, `history-2.txt`: every step of the two items with its time."
