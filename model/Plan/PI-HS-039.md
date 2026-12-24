@@ -20,8 +20,6 @@ metadata:
 name: 'Hacker News: the sheet of facts and the ten hardest questions'
 parent: PI-HS-001
 status: todo
-claimedBy: hobsmith
-claimedAt: 2026-12-24T10:53:22Z
 ---
 
 Write the two texts that belong together for Hacker News. press/hackernews-sheet.md is a sheet of facts and likely questions and no text to post, because HN's rules forbid generated text and the owner writes that post alone; the sheet says this on top. press/ten-questions.md answers the ten hardest questions that will be asked there: the five hardest objections of strategy/strategy.md section 5 are the start, five more come from material/ (for example about OpenClaw, about the sandbox on Ubuntu, about who allows a publication, about local models, about what it is not for). Each answer is honest, short, and backed by fact ids from facts/facts.toml (existing ones where they cover the claim; where a claim has no fact, add one following the register rules at the head of facts/facts.toml: a fresh number, the source file, the quote word for word). The texts lead to the site pages and do not tell them over again; no text names the model that made the site; what only the owner can say stays open as [owner: …]. Checked by hobsmith/checks/pages.py over press/ and facts/.
