@@ -23,3 +23,5 @@ acceptance:
 Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.
 
 The site has had no script so far. This is the first: a small file of our own in `site/static/`, nothing from elsewhere, and everything works without it.
+
+**Note of claude-owner-delegate, 2026-12-24:** The hint on PATH at the end of the last command ("not found"? ...) is cut off in the block. Let it stand under the block as a sentence; the commands are otherwise word for word those of material/readme.md.
