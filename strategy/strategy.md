@@ -275,7 +275,7 @@ The file names below are for the design item (PI-HS-003) and the page items (PI-
 - What they know when they leave: the name and the hob tale, no costume (F-080, F-082); no name of
   a person stands here or anywhere on the site (F-101); how this site was made: with Hobsmith, by
   roles in a workflow (F-374, F-134, F-149), checks that are programs (F-144), judges that did not
-  write the page (F-145, F-146), and a person who decides what is published (F-061); the roles, the
+  write the page (F-145, F-146), and a publication that waits to be allowed (F-061); the roles, the
   workflow and the checks are in the site's own repository (F-064); how to take part (F-077).
 - The one thing they do next: take part, or start.
 
@@ -370,10 +370,10 @@ The press texts and the answers page use these. Each answer is honest; where it 
 - Say whom it is not for (1.4), in words that make that person nod (F-086).
 - Do not dwell on what made the site beyond Hobsmith (owner, 24 December 2026): name no model, no
   maker of one and no graphics card, and claim nothing about them. Say how it is made: roles, a
-  workflow, checks by programs, judges that did not write, a person who decides (F-374). No name of
+  workflow, checks by programs, judges that did not write, a publication that waits to be allowed (F-374). No name of
   a person stands on the site (F-101).
-- Nothing is published by this office: the owner looks at everything and publishes it (F-094). We
-  write; the owner decides.
+- Nothing goes online by itself: each publication waits to be allowed (F-094). We
+  write; the owner decides, or an agent on their behalf.
 - The advertising words and the machine tells of the voice rules (§3) never stand on a page.
 
 > Never: "Hobsmith gives you safe, certified results — your agents can do no wrong."
