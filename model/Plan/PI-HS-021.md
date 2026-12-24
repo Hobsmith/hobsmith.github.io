@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-021
 name: "A page: what was sent back"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -20,6 +20,21 @@ acceptance:
   text: "It says that the one who judges is a session that did not write, and that a review does not find everything; it names no model"
 - id: A4
   text: "The start page leads to it from the section No result counts because an agent says so"
+evidence:
+- commit: b71bb43c658a
+- criterion:
+  - A1
+  - A2
+  - A3
+  path: repo:site/content/sent-back.md
+- criterion: A1
+  path: repo:site/templates/base.html
+- criterion: A2
+  path: repo:site/static/img/sent-back-figure-before.png
+- criterion: A2
+  path: repo:site/static/img/sent-back-figure-after.png
+- criterion: A4
+  path: repo:site/content/_index.md
 ---
 
 Nobody else shows this: the work that did not pass. It is the proof for the red loop, and the page that a visitor tells a colleague about. The owner agreed to it on 24 December 2026.
