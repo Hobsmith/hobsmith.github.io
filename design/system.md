@@ -187,8 +187,10 @@ plays line by line when the reader asks, and the red loop in the margin draws it
 that is sent back. It shows what happened and nothing else; it never starts by itself.
 
 **What is there without a script.** The figure is `figure.run`. Its first child is
-`div.play[hidden]`, written in `site/content/_index.md`: the button, the note that says it is a
-real run and how it is shortened, and an empty `span.play-said[role=status]`. The `hidden` keeps it
+`div.play[hidden]`, written in `site/content/_index.md`: the button, the note that says in one
+short sentence that it is a real run, how long it was and how long it plays (PI-HS-030: how the
+pauses are shortened is the script's business, not the reader's; it stands in the comment of
+`copy.js`), and an empty `span.play-said[role=status]`. The `hidden` keeps it
 all out of the page, so without a script the start page is exactly as before: the whole log, the
 loop drawn, no button. The script takes `hidden` away, and only when the reader has not asked for
 less motion (`matchMedia("(prefers-reduced-motion: reduce)")`): for them nothing plays, the button
