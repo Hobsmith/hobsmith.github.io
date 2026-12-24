@@ -1202,3 +1202,197 @@ id = "F-190"
 claim = "Needed before the install are git and curl, and an agent that is set up with a model."
 source = "material/start.md"
 quote = "Needed before are git and curl, and an agent that is set up with a model"
+
+# --- The configuration and the skills (material/configuration.md, material/manual.md, hobsmith/skills/) ---
+
+[[fact]]
+id = "F-191"
+claim = "How a team works is here in a folder of text files in the repository: who does what, in which order, what is checked, what each one has to know."
+source = "material/configuration.md"
+quote = "Here it is in a folder of text files in the repository: who does what, in which order, what is checked, what each one has to know."
+
+[[fact]]
+id = "F-192"
+claim = "`hobsmith check` reads the folder and says what does not fit together: a step that leads nowhere, a loop without an end, a skill that nobody would ever get."
+source = "material/configuration.md"
+quote = "`hobsmith check` reads all of it and says what does not fit together: a step that leads nowhere, a loop without an end, a skill that nobody would ever get."
+
+[[fact]]
+id = "F-193"
+claim = "A skill's head says who gets it and when: `for` names kinds of work, roles or paths, `when` a situation."
+source = "material/configuration.md"
+quote = "**The head says who gets it and when**: `for` names kinds of work, roles or paths, `when` a situation."
+
+[[fact]]
+id = "F-194"
+claim = "The `for` of a skill's head: any one match is enough."
+source = "material/manual.md"
+quote = "for:                              # when Hobsmith gives it; any one match is enough"
+
+[[fact]]
+id = "F-195"
+claim = "The body of a skill has the same parts each time: Use when, Steps, Check before finishing, Lessons."
+source = "material/configuration.md"
+quote = "**The body has the same parts each time**: Use when, Steps, Check before finishing, Lessons"
+
+[[fact]]
+id = "F-196"
+claim = "This site's skill small-steps has a lesson from PI-HS-010 in its Lessons."
+source = "hobsmith/skills/small-steps.md"
+quote = "- (PI-HS-010) Edit the large strategy file in one targeted edit per change, then re-read the edited sections and run pages.py before writing the result."
+
+[[fact]]
+id = "F-197"
+claim = "An author's result may carry lessons; the reviewer sees them numbered and marks each keep or drop in its review."
+source = "material/manual.md"
+quote = "An author's result may carry `lessons`. The reviewer of the kind sees them numbered (`{{lessons}}`) and marks each `keep` or `drop` in its review."
+
+[[fact]]
+id = "F-198"
+claim = "When the result is merged, Hobsmith appends the kept lessons to their skill's Lessons section with the item's id, in the commit of record."
+source = "material/manual.md"
+quote = "When the result is merged, Hobsmith appends the kept ones to their skill's `Lessons` section as `- (<item id>) <text>`, in the commit of record."
+
+[[fact]]
+id = "F-199"
+claim = "Steps goes only to who writes, Judge by only to who judges, and what stands under any other heading to both."
+source = "material/configuration.md"
+quote = "`Steps` goes only to who writes, `Judge by` only to who judges, and what stands under any other heading to both."
+
+[[fact]]
+id = "F-200"
+claim = "One skill for two readers is in the main branch since 24 December 2026, and in the first release after 0.2.2."
+source = "material/configuration.md"
+quote = "In the main branch since 24 December 2026, and in the first release after 0.2.2."
+
+[[fact]]
+id = "F-201"
+claim = "An agent knows only its brief; Hobsmith renders it from a template, a few skills, and what the walk has produced so far."
+source = "material/manual.md"
+quote = "An agent knows only its **brief**. Hobsmith renders it from a Markdown **template**, a few **skills**, and what the walk has produced so far."
+
+[[fact]]
+id = "F-202"
+claim = "The digest is empty on a first attempt; on a retry it says why the last attempt failed."
+source = "material/manual.md"
+quote = "empty on a first attempt; on a retry, why the last attempt failed"
+
+[[fact]]
+id = "F-203"
+claim = "A placeholder Hobsmith has no value for is an error, never left in the text."
+source = "material/manual.md"
+quote = "A placeholder Hobsmith has no value for is an error, never left in the text."
+
+[[fact]]
+id = "F-204"
+claim = "A template, fragment or skill may hold sections kept only when a selector matches."
+source = "material/manual.md"
+quote = "A template, fragment or skill may hold sections kept only when a selector matches."
+
+[[fact]]
+id = "F-205"
+claim = "Placeholders such as `{{model}}` are not filled in inside a skill: write the words."
+source = "material/manual.md"
+quote = "Other placeholders, such as `{{model}}`, are **not** filled in inside a skill: write the words."
+
+[[fact]]
+id = "F-206"
+claim = "A skill can say \"run `{{facts.test}}`\" and go to the next project as it is; no other slot is filled in in a skill."
+source = "material/manual.md"
+quote = "So a skill can say \"run `{{facts.test}}`\" and go to the next project as it is. No other placeholder is filled in in a skill."
+
+[[fact]]
+id = "F-207"
+claim = "The same inputs give the same bytes, and the brief's hash is recorded with each attempt."
+source = "material/manual.md"
+quote = "The same inputs give the same bytes, and the brief's hash is recorded with each attempt."
+
+[[fact]]
+id = "F-208"
+claim = "`hobsmith brief <item> <step>` prints the brief of that step as if the walk came to it now; above it stand the reasons; nothing runs and nothing is changed."
+source = "material/manual.md"
+quote = "`hobsmith brief <item> <step>` that of another step, as if the walk came to it now. Above it stand the reasons: the variant, each conditional section, each skill with why it is there, was only named, or was left out, and the size. Nothing runs and nothing is changed."
+
+[[fact]]
+id = "F-209"
+claim = "The output of `hobsmith brief` shown for this page is real output, shortened."
+source = "material/configuration.md"
+quote = "Real output, for this very page, shortened:"
+
+[[fact]]
+id = "F-210"
+claim = "This site has 20 skills."
+source = "material/configuration.md"
+quote = "This site has 20 skills."
+
+[[fact]]
+id = "F-211"
+claim = "`hobsmith init` writes `syscribe-model.md`, `result-file.md` and `small-steps.md` to start from; start with two or three skills from mistakes you have already seen."
+source = "material/manual.md"
+quote = "Start with two or three skills from mistakes you have already seen. `hobsmith init` writes `syscribe-model.md`, `result-file.md` and `small-steps.md` to start from."
+
+[[fact]]
+id = "F-212"
+claim = "`hobsmith guide setup` lets a coding agent write the first of your own skills."
+source = "material/configuration.md"
+quote = "`hobsmith guide setup` lets a coding agent write the first of your own."
+
+[[fact]]
+id = "F-213"
+claim = "A skill that does not fit into the brief is listed by name, and the agent can read it when it needs it."
+source = "material/configuration.md"
+quote = "**It fits the room there is**: what does not fit into the brief is listed by name, and the agent can read it when it needs it."
+
+[[fact]]
+id = "F-214"
+claim = "A skill names its sources in the model; when a decision changes after the skill that rests on it, `hobsmith check` says so."
+source = "material/configuration.md"
+quote = "**It names its sources** in the model. When a decision changes after the skill that rests on it, `hobsmith check` says so."
+
+[[fact]]
+id = "F-215"
+claim = "In the night to 24 December 2026 a page passed that said its own heading again and had a paragraph one had to read twice; three lines went into editing.md, the chief editor's skill, and every page since is judged by them."
+source = "material/configuration.md"
+quote = "In the night to 24 December 2026 a page passed that said its own heading again, and had a paragraph that one had to read twice. Three lines went into `editing.md`, the skill of the chief editor. Every page since then is judged by them."
+
+[[fact]]
+id = "F-216"
+claim = "A variant of a step can give another template or another profile, such as a stronger model from the third visit on."
+source = "material/manual.md"
+quote = "`profile` (another profile for this visit, such as a stronger model on the third visit)"
+
+[[fact]]
+id = "F-217"
+claim = "Because the head says who gets a skill, nobody has to remember to hand it out, and nobody gets all of them."
+source = "material/configuration.md"
+quote = "Nobody has to remember to hand it out, and nobody gets all of them."
+
+[[fact]]
+id = "F-218"
+claim = "`hobsmith guide` prints the manual: the topics, one topic, or all of it."
+source = "material/manual.md"
+quote = "Print the manual an LLM or a person can learn the tool from (ADR-SMT-032): the topics, one topic, or `all`"
+
+[[fact]]
+id = "F-219"
+claim = "In hobsmith/, `templates/` says what an agent is told at a step, and `skills/` what it has to know to do it well."
+source = "material/configuration.md"
+quote = "| `templates/` | what an agent is told at a step | | `skills/` | what it has to know to do it well |"
+
+[[fact]]
+id = "F-220"
+claim = "It can be read, changed, reviewed and taken back like code."
+source = "material/configuration.md"
+quote = "It can be read, changed, reviewed and taken back like code."
+
+[[fact]]
+id = "F-221"
+claim = "The command that prints a brief before it runs is also in the first release after 0.2.2."
+source = "material/configuration.md"
+quote = "(Also in the first release after 0.2.2.)"
+
+[[fact]]
+id = "F-222"
+claim = "Besides the four parts, a skill has Judge by where a judge needs other words than an author."
+source = "material/configuration.md"
+quote = "and Judge by, where a judge needs other words than an author."

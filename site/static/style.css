@@ -62,6 +62,7 @@
   --copy-w:6.5rem; /* the copy button: as wide as its longer word, "Copied", so it does not jump */
   --copy-room:calc(var(--copy-w) + var(--s4));
   --fold:1.15em; /* the words of the install line stand in by this, beside its sign */
+  --remark-w:15rem; /* a remark beside a part of a file, in the room right of the column: about 36 characters */
   --col:38rem; /* the measure: about 64 characters at the body size, in one box for head, text and foot */
 }
 @media (prefers-color-scheme:dark){
@@ -243,9 +244,48 @@ figcaption code{white-space:nowrap}
 .graph .id text{font-family:var(--mono);font-size:16.5px}
 .graph .id tspan{font-family:var(--sans);font-size:17px;fill:var(--quiet)}
 .graph .role text{font-size:16.5px;font-family:var(--serif);font-style:italic;fill:var(--quiet)}
+/* the brief of Configuration: one upright figure for both widths, as the graph.
+   The step's line at the left, a point to each visit; each brief a surface with
+   its three inputs named in the serif's italic, quiet. What the send-back changed
+   is red, and only that: the loop, the digest and the section that is kept. The
+   section that is left out is a dashed outline, so the place it would take is seen. */
+.brief-made svg{max-width:380px}
+.brief-made text{font-size:17px;fill:var(--ink)}
+.brief-made .step text{font-weight:700}
+.brief-made .from text{font-family:var(--serif);font-style:italic;fill:var(--quiet)}
+.brief-made .mono text{font-family:var(--mono);font-size:16.5px}
+.brief-made text.quiet{fill:var(--quiet)}
+.brief-made text.back{fill:var(--back)}
+.brief-made .brief rect{fill:var(--surface);stroke:none}
+.brief-made .rule path{stroke:var(--edge);stroke-width:1.5;fill:none}
+.brief-made .cond{fill:none;stroke:var(--quiet);stroke-width:1.5;stroke-dasharray:5 4}
+.brief-made .cond.back{stroke:var(--back);stroke-dasharray:none}
 @media (max-width:679px){
   .loops .wide{display:none}
   .loops .tall{display:block}
+}
+
+/* ---------- a file taken apart (Configuration) ---------- */
+/* A file is shown as the file it is, cut into its parts: each part a piece of the
+   surface, the pieces a small gap apart, so one reads the file from top to bottom
+   and sees where it is cut. The remark on a part stands beside it, in the room to
+   the right of the column, its first line on the part's first line; where that
+   room is not there, it stands under its part, before the next. Where a remark is
+   longer than its part, the pieces move apart to make room: the file is drawn
+   apart, and no blank lines are put into it. A line that wraps goes on two
+   characters in, so the file's own lines are still seen. The second place
+   where something leaves the column, after the commands to copy. The file wraps
+   rather than scrolls: it is read, not copied. */
+.skill-apart{margin:var(--s5) 0}
+.skill-apart .part+.part{margin-top:var(--s2)}
+.skill-apart pre{margin:0;white-space:pre-wrap;overflow-wrap:break-word;text-indent:2ch each-line hanging}
+.skill-apart .remark{font-size:var(--fs-small);line-height:1.5;margin:var(--s3) 0 var(--s4)}
+.skill-apart .remark>*:last-child{margin-bottom:0}
+.skill-apart .remark p{margin-bottom:var(--s2)}
+@media (min-width:78rem){
+  .skill-apart .part{display:grid;grid-template-columns:var(--col) var(--remark-w);
+    column-gap:var(--s4);align-items:start;width:calc(var(--col) + var(--s4) + var(--remark-w))}
+  .skill-apart .remark{margin:0;padding-top:var(--s3)}
 }
 
 /* ---------- notes ---------- */
