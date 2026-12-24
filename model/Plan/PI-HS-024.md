@@ -24,8 +24,6 @@ acceptance:
   text: "It says that no agent can change these files by itself, how a lesson gets in all the same, and that a set to begin with is there"
 - id: A6
   text: "It is no second manual: it links to it, and lists no key for its own sake"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T05:29:27Z
 ---
 
 The owner on 24 December 2026: "We should have another page that talks about the config system, especially how the skills can be templates and also structured". The facts and the examples are in `material/configuration.md`.
