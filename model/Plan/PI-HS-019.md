@@ -6,7 +6,7 @@ status: todo
 itemType: task
 parent: PI-HS-001
 priority: high
-blockedBy: [PI-HS-018]
+blockedBy: [PI-HS-024]
 metadata:
 - type: Hobsmith::WorkItem
   kind: page
