@@ -106,6 +106,14 @@ words.
 - **Figures with captions**: a figure explains one thing and says so in its caption; labels sit
   directly on the drawing, no legend, each word exactly over the point it names; no text in a
   figure is smaller than the caption, which is 16 pixels.
+- **A piece of the graph** (on The graph, `.graph`): the page's line drawn upright, one point to a
+  file of the model, so it is one figure for the computer and the phone alike. Its viewBox is 340
+  wide, so on a 390 phone a unit is about a pixel; on a computer it is held to 380 pixels. The id
+  in the mono with its state beside it, quiet; the name under it in the sans; ink points for what
+  is done, a larger one for the commit, a hollow one where the next session begins, the line to it
+  quiet. What the figure shows about the files — guidelines, path, handoff, trace — is written in
+  the serif's italic, quiet, at the left, and a bracket of the hairline's weight where it covers
+  more than one point. No red: nothing on it was sent back.
 - **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
 - **A step of a procedure**: an ordered list with the step numbers in the monospace face at the
   left; each step a short instruction.

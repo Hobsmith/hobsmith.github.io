@@ -957,3 +957,242 @@ id = "F-149"
 claim = "The designer gives the words their form and does not change what they say."
 source = "hobsmith/kinds.toml"
 quote = "# The designer gives them their form and does not change what they say."
+
+[[fact]]
+id = "F-150"
+claim = "An agent begins every session with nothing; what was decided, why, what must hold and what is open has to stand where the next session can read it and a program can check it."
+source = "material/syscribe.md"
+quote = "An agent begins every session with nothing. What was decided, why, what must hold and what is still open has to stand somewhere, in a form that the next session can read and that a program can check."
+
+[[fact]]
+id = "F-151"
+claim = "Requirements, decisions, architecture, tests and work items are Markdown files with a few fields at the top, and a change to them is a commit."
+source = "material/syscribe.md"
+quote = "Requirements, decisions, architecture, tests and work items are Markdown files with a few fields at the top. A change to them is a commit, with its author and its date, and is reviewed like code."
+
+[[fact]]
+id = "F-152"
+claim = "An agent does better with the structure of a thing than with a heap of its text; that is what the neighbours share."
+source = "material/graph.md"
+quote = "**What they share:** an agent does better with the structure of a thing than with a heap of its text."
+
+[[fact]]
+id = "F-153"
+claim = "GraphRAG (Microsoft Research, 2024) uses a model to derive an entity knowledge graph from the source documents."
+source = "material/graph.md"
+quote = "**GraphRAG** (Edge and others, Microsoft Research, 2024, https://arxiv.org/abs/2404.16130): \"Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries\"."
+
+[[fact]]
+id = "F-154"
+claim = "CodexGraph (2024) joins agents with graph database interfaces extracted from code repositories."
+source = "material/graph.md"
+quote = "**CodexGraph** (Liu and others, 2024, https://arxiv.org/abs/2408.03910): \"a system that integrates LLM agents with graph database interfaces extracted from code repositories\"."
+
+[[fact]]
+id = "F-155"
+claim = "RepoGraph (2024) manages a repository-level structure for AI software engineering."
+source = "material/graph.md"
+quote = "**RepoGraph** (Ouyang and others, 2024, https://arxiv.org/abs/2410.14684): \"a plug-in module that manages a repository-level structure for modern AI software engineering solutions\""
+
+[[fact]]
+id = "F-156"
+claim = "LocAgent (2025) parses codebases into directed heterogeneous graphs so that agents find where a change has to be made."
+source = "material/graph.md"
+quote = "**LocAgent** (Chen and others, 2025, https://arxiv.org/abs/2503.09089): \"By parsing codebases into directed heterogeneous graphs\", it lets agents find where a change has to be made."
+
+[[fact]]
+id = "F-157"
+claim = "Beads is a graph issue tracker for agents that replaces markdown plans with a dependency-aware graph."
+source = "material/graph.md"
+quote = "**Beads** (https://github.com/steveyegge/beads): \"Distributed graph issue tracker for AI agents\". \"It replaces messy markdown plans with a dependency-aware graph, allowing agents to handle long-horizon tasks without losing context.\""
+
+[[fact]]
+id = "F-158"
+claim = "The graphs of GraphRAG, CodexGraph and LocAgent are derived, by a model or a parser, and say what is there; a Syscribe model is written and says what is wanted, why, what is to be done and what proves it."
+source = "material/graph.md"
+quote = "The graphs of GraphRAG, CodexGraph and LocAgent are derived: from texts, by a model, or from code, by a parser. They say what is there. The graph of a Syscribe model is written, by people and agents, and is the source itself: it says what is wanted, why it was decided so, what is to be done and what proves it. Code alone cannot say that."
+
+[[fact]]
+id = "F-159"
+claim = "Beads is written too and holds the work; a Syscribe model holds the requirements, decisions, architecture and tests beside it."
+source = "material/graph.md"
+quote = "Beads is written too; it holds the work, and a Syscribe model holds the requirements, decisions, architecture and tests beside it."
+
+[[fact]]
+id = "F-160"
+claim = "What follows from the graph is computed: the same question gets the same answer, at no cost in tokens, in milliseconds."
+source = "material/graph.md"
+quote = "What follows from the graph is computed. The same question gets the same answer, it costs no tokens, and it takes milliseconds."
+
+[[fact]]
+id = "F-161"
+claim = "On 24 December 2026, Hobsmith's own model had 270 elements, among them 41 requirements, 51 decisions, 41 test cases and 108 work items."
+source = "material/graph.md"
+quote = "Of Hobsmith's own model, on 24 December 2026: 270 elements, among them 41 requirements, 51 decisions, 41 test cases and 108 work items."
+
+[[fact]]
+id = "F-162"
+claim = "Measured on a desktop computer, checking all of Hobsmith's model took 0.16 seconds, and saying what depends on one requirement 0.015 seconds."
+source = "material/graph.md"
+quote = "Measured on a desktop computer: to check all of it 0.16 seconds; to say what depends on one requirement 0.015 seconds."
+
+[[fact]]
+id = "F-163"
+claim = "The questions a program answers from the graph, each with its Syscribe command."
+source = "material/graph.md"
+quote = """
+| What may I do next, and why not the rest? | `syscribe next` |
+| What do I need to know for this item? | `syscribe context PI-…` |
+| What depends on this requirement? | `syscribe impact REQ-…` |
+| Does everything still hold together? | `syscribe validate` |
+| Is every requirement verified? | `syscribe matrix` |
+| What is due again? | `syscribe due` |
+"""
+
+[[fact]]
+id = "F-164"
+claim = "The answer of syscribe impact REQ-SMT-003 in Hobsmith's own model, word for word."
+source = "material/graph.md"
+quote = '''
+A real answer, word for word, to `syscribe impact REQ-SMT-003` ("A result shall pass only on checks that its author cannot influence") in Hobsmith's own model:
+
+```
+REQ-SMT-003 [Requirement, approved]
+├── REQ-SMT-013 [Requirement, review] via derivedChildren
+│   ├── Architecture::DiffInspector [PartDef] via satisfiedBy
+│   │   └── Architecture::HobsmithSystem [PartDef] via typedUsages
+│   │       └── Architecture::hobsmith [Part] via typedUsages
+│   └── TC-SMT-013 [TestCase, review] via verifiedBy
+├── REQ-SMT-014 [Requirement, review] via derivedChildren
+│   ├── Architecture::WorkspaceProvider [PartDef] via satisfiedBy
+│   └── TC-SMT-014 [TestCase, review] via verifiedBy
+├── REQ-SMT-015 [Requirement, review] via derivedChildren
+│   ├── Architecture::Sandbox [PartDef] via satisfiedBy
+│   └── TC-SMT-015 [TestCase, review] via verifiedBy
+├── REQ-SMT-016 [Requirement, review] via derivedChildren
+│   ├── Architecture::CheckRunner [PartDef] via satisfiedBy
+│   └── TC-SMT-016 [TestCase, review] via verifiedBy
+├── REQ-SMT-017 [Requirement, review] via derivedChildren
+│   └── TC-SMT-017 [TestCase, review] via verifiedBy
+├── REQ-SMT-018 [Requirement, review] via derivedChildren
+│   ├── Architecture::TaskKindRegistry [PartDef] via satisfiedBy
+│   └── TC-SMT-018 [TestCase, review] via verifiedBy
+└── TC-SMT-003 [TestCase, review] via verifiedBy
+
+20 element(s) reachable
+```
+'''
+
+[[fact]]
+id = "F-165"
+claim = "The model writes and judges; the program finds the way and keeps the books."
+source = "material/graph.md"
+quote = "The model writes and judges; the program finds the way and keeps the books. That is the division of work: what can be computed is not left to a model."
+
+[[fact]]
+id = "F-166"
+claim = "Requirements and accepted decisions are the guidelines, and an agent gets those that belong to its item."
+source = "material/graph.md"
+quote = "**The guidelines.** Requirements and accepted decisions say what must hold. An agent gets those that belong to its item, and not a wall of rules."
+
+[[fact]]
+id = "F-167"
+claim = "Items name what they wait for and how pressing they are, and the program computes what comes next."
+source = "material/graph.md"
+quote = "**The path.** Items name what they wait for and how pressing they are. From that the program computes what comes next."
+
+[[fact]]
+id = "F-168"
+claim = "What a session found, decided and left open stands in the graph, and the next session, perhaps of another model, starts from there."
+source = "material/graph.md"
+quote = "**The handoff.** A session ends, another begins, perhaps of another model. What was found, decided and left open stands in the graph, and the next one starts from there. Nothing is handed on by word of mouth."
+
+[[fact]]
+id = "F-169"
+claim = "The trace runs from a requirement to the decision, the design, the test, the work and the commit, and back."
+source = "material/graph.md"
+quote = "**The trace.** From a requirement to the decision, the design, the test, the work and the commit that did it, and back."
+
+[[fact]]
+id = "F-170"
+claim = "An item can recur, monthly for example; Syscribe says when it is due, Hobsmith does it on the day and leaves the item open; new in Syscribe 0.67.0 and Hobsmith 0.1.0."
+source = "material/syscribe.md"
+quote = "**Work can come back.** `recurs: monthly` on an item: \"look for newer versions of what we depend on\". Syscribe says when it is due, Hobsmith does it on the day, notes the date and the commit, and leaves the item open for the next time. New in Syscribe 0.67.0 and Hobsmith 0.1.0."
+
+[[fact]]
+id = "F-171"
+claim = "An item has acceptance criteria, each needs its evidence, and setting it done with a criterion unmet is an error; new in Syscribe 0.67.0."
+source = "material/syscribe.md"
+quote = "**An item says what counts as done, before the work starts.** It has acceptance criteria, and each needs its evidence. An item that is set to done with a criterion unmet is an error, and an agent's change that takes a criterion away or rewords it is refused. New in 0.67.0."
+
+[[fact]]
+id = "F-172"
+claim = "On 24 December 2026, before Hobsmith 0.1.0 went out, a finished item still named a commit that no longer existed as its proof; build and tests passed, and Syscribe stopped it."
+source = "material/syscribe.md"
+quote = "Before Hobsmith 0.1.0 went out, its branch was brought up to date, and with that a commit got another number. The finished item PI-SMT-103 still named the old one as its proof. The build and all tests passed. Syscribe stopped it: \"PlanningItem evidence `commit` '0ffb44008cee' is unknown\". Nobody had looked for that."
+
+[[fact]]
+id = "F-173"
+claim = "In regulated work the trace is asked for and usually made afterwards by hand; here it comes about with the work, each step a commit."
+source = "material/graph.md"
+quote = "There the trace is asked for: from requirement to test and back, kept up to date. It is usually made afterwards, by hand. Here it comes about with the work, as the work goes along the graph: an item names its requirement, a result its evidence, a review its findings, and each is a commit."
+
+[[fact]]
+id = "F-174"
+claim = "Syscribe checks links, levels of integrity and coverage, and ships a demonstration of an engine control unit after ISO 26262."
+source = "material/graph.md"
+quote = "Syscribe checks links, levels of integrity and coverage, and ships a demonstration of an engine control unit after ISO 26262 (https://github.com/sjames/syscribe, `model_auto/`)."
+
+[[fact]]
+id = "F-175"
+claim = "Syscribe has a qualification package of its own and says that it targets tool confidence level TCL2 of ISO 26262."
+source = "material/graph.md"
+quote = "Syscribe has a qualification package of its own, written in its own format, and says that it targets tool confidence level TCL2 of ISO 26262 (https://sjames.github.io/syscribe)."
+
+[[fact]]
+id = "F-176"
+claim = "A trace shows what was asked, done and checked; people judge whether that is enough, and Hobsmith itself has no qualification."
+source = "material/graph.md"
+quote = "A trace shows what was asked, what was done and what was checked. Whether that is enough is judged by people. Hobsmith itself has no qualification."
+
+[[fact]]
+id = "F-178"
+claim = "A model of this kind has to be written, and small projects do well without it."
+source = "material/syscribe.md"
+quote = "It has to be written, and small projects do well without it."
+
+[[fact]]
+id = "F-179"
+claim = "A 2026 paper on automotive system engineering propagates requirement changes into SysML v2 models and validates them by compilation and static analysis."
+source = "material/graph.md"
+quote = "On cars: **Cheng and others, 2026** (https://arxiv.org/abs/2602.19614), \"Workflow-Level Design Principles for Trustworthy GenAI in Automotive System Engineering\": \"we propagate requirement deltas into SysML v2 models and validate updates via compilation and static analysis\"."
+
+[[fact]]
+id = "F-180"
+claim = "ReqToCode (2026) observes that traces degrade silently as requirements, code and tests evolve apart."
+source = "material/graph.md"
+quote = "On traces: **ReqToCode**, Schlathoelter, 2026 (https://arxiv.org/abs/2603.13999): \"traces degrade silently as requirements, code, and tests evolve independently across tools, repositories, and revisions\"."
+
+[[fact]]
+id = "F-181"
+claim = "A work item names the requirement it serves, its result names the evidence, and syscribe validate finds a link that leads nowhere."
+source = "material/syscribe.md"
+quote = "A work item names the requirement that it serves, and its result names the evidence. `syscribe validate` finds a link that leads nowhere."
+
+[[fact]]
+id = "F-184"
+claim = "Hobsmith's own model has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
+source = "material/graph.md"
+quote = "it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
+
+[[fact]]
+id = "F-185"
+claim = "Later on 24 December 2026, Hobsmith's own model had 54 requirements, of which the owner had approved 21, and the 13 newest were linked with the tests that run at every change."
+source = "material/graph.md"
+quote = "Since then: it has 54 requirements, of which the owner has approved 21; the 13 newest are linked with the tests that run at every change. The rest is still to be reviewed."
+
+[[fact]]
+id = "F-186"
+claim = "In the morning of 24 December 2026, Hobsmith's own model had 41 requirements, of which the owner had approved 8, and its test cases were not linked with the real tests."
+source = "material/graph.md"
+quote = "In the morning of 24 December 2026 this stood here: it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."

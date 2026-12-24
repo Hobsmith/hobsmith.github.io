@@ -36,6 +36,10 @@ A model makes a page or a small application in one go, and that is a fine thing.
 Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.
 {% </fact> %}
 
+{% <fact id="F-151 F-160"> %}
+The memory is a graph: files that name each other, and a program that reads them, so that the same question always gets the same answer. [The graph](@/graph.md) shows a piece of Hobsmith's own, from a requirement to the commit that did the work.
+{% </fact> %}
+
 ## You keep the agent you like
 
 {% <fact id="F-111 F-112 F-036 F-114 F-115 F-122"> %}
