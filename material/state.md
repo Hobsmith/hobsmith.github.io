@@ -54,3 +54,9 @@ Checked by hand on the day, for those who write about it.
 - Not a tool for quick changes with a person watching. A chat with a coding agent is better for that.
 - Not a hosted service. There is no account, and Hobsmith sends nothing to its author.
 - Not a proof of safety or quality, and no replacement for the judgement of an engineer.
+
+## Hobsmith 0.3.0 is out (24 December 2026, 12:02)
+
+- The downloads are of 0.3.0 now. What other files here call "the first release after 0.2.2" is this one: `hobsmith brief`, one skill for two readers, shared parts, `{{facts.name}}`, `hobsmith skills`, checks that a skill brings, the template and the kind for texts.
+- **`hobsmith init` needs no settings**: it takes the coding agent that is on the machine and sets it up with the model that the agent itself is set to. Tried on 24 December 2026 with Claude Code and the published program: two work items done, reviewed and merged in 3 minutes, nothing filled in.
+- It can take Claude Code, OpenCode, Copilot CLI, Pi, Antigravity and Muse Code.
