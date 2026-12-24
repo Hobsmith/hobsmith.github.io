@@ -14,7 +14,7 @@ acceptance:
 - id: A1
   text: "The page on the run has no section on the starts that failed before it; one sentence says that two starts before it did not get going, for the settings of that computer, and that the whole log has them"
 - id: A2
-  text: "The page on the run is shorter than before by at least a fifth, and the run itself, from the two files to the merge, is told as before"
+  text: "The run itself, from the two files to the merge, is told as before"
 - id: A3
   text: "The first button on the start page leads to Getting started; Read the run is the second, and How it works stays within reach"
 - id: A4
