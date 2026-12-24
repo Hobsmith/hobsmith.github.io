@@ -16,4 +16,4 @@ its times say nothing of a model's.
 - A work item without a parent needs `achieves`, a requirement that it serves. The README has both files, ready to copy.
 - What one sees at the end: "PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the
   workflow)", and `git log` shows "Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)".
-- Two projects of the same name share their saved state: give each a name of its own.
+- Until 0.1.0 two projects of the same name shared their saved state; since 0.2.0 Hobsmith keeps them apart and says so.

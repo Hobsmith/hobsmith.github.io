@@ -45,3 +45,14 @@ Write and design the getting-started page, site/content/getting-started.md. Its 
 Proposed by Hobsmith's planning step for PI-HS-001 (attempt 5).
 Waits on the owner's approval of the plan: PI-HS-001#Q1.
 
+## After the first look (24 December 2026, 07:35)
+
+What stands here is right, and it is too long: more than eleven thousand pixels on a phone. Somebody who wants to try it gives up on the way. Aim at half.
+
+- **Install in one block**, the one of `material/readme.md`, with one sentence before it and one after it (what one should see, and PATH). Five steps for five lines are too many. Building from the source is one sentence with a link to the README.
+- **Put together what is one thing**: `git init demo && cd demo`, then `hobsmith init`, in one block.
+- **No version of Hobsmith in the text**: it is 0.2.0 by now and will be another soon. "Syscribe 0.67 or newer" is enough.
+- **Two projects of one name** do not share their state any more (`material/start.md`): that sentence goes.
+- What most people do not need on the way (another processor, a computer of its own, how long building took) goes to the end or away. The warning on agents that run commands stays where the first run is.
+- One way first: the coding agent sets it up with `hobsmith guide setup`; doing it by hand is the second and short.
+
