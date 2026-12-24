@@ -21,8 +21,6 @@ acceptance:
   text: "The link to the run does not promise the starts that failed"
 - id: A5
   text: "Every other answer is compared with the end of material/state.md and changed only where it says something else"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T09:52:56Z
 ---
 
 `site/content/faq.md` was written from material that the program has overtaken. The end of `material/state.md`, "What was so before and is not so now", has how it is. Two of these concern what happens without the reader's word, so they have to be exact.
