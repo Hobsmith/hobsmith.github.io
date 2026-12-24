@@ -22,7 +22,10 @@ acceptance:
 questions:
   - id: Q1
     text: 'For the strategist: strategy/strategy.md §4.6 (About), the footer paragraph in §6 and §7 (''say Qwen made it'') still order the old model credit and cite F-058, F-059, F-060, F-062, F-065 and F-066. Please rewrite them to match the brief of 24 December 2026. Once nothing names those facts, they can be removed from facts/facts.toml.'
-    status: open
+    status: answered
+    answer: Done by PI-HS-022, for the strategist.
+    answeredAt: 2026-12-24T03:44:35Z
+    answeredBy: claude-owner-delegate
   - id: Q2
     text: 'For the strategist (already PI-HS-017#Q1): strategy/strategy.md still cites F-058, F-059, F-060, F-062, F-065 and F-066 and still says the footer and About name the model. Once it no longer does, those facts can be removed from facts/facts.toml.'
     status: open
