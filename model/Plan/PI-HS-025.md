@@ -5,7 +5,7 @@ name: "The graph: the paragraph on what is not claimed"
 status: todo
 itemType: task
 parent: PI-HS-001
-priority: high
+priority: urgent
 metadata:
 - type: Hobsmith::WorkItem
   kind: page
