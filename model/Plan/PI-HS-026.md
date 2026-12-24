@@ -21,6 +21,8 @@ metadata:
 name: Close the open findings of the review of PI-HS-023
 parent: PI-HS-001
 status: todo
+claimedBy: hobsmith
+claimedAt: 2026-12-24T10:10:44Z
 ---
 
 The review of PI-HS-023 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
