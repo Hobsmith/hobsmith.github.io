@@ -227,7 +227,8 @@ words.
   `.logline.back`, so the margin's red loop stands at every case; the finding as a `blockquote`,
   shortened with "…" but not changed; then the outcome and the link to its record. Code that the
   finding quotes is never split where the split would change what it shows: an address breaks only
-  after a slash (`<wbr>`), and `code.keep` stays whole.
+  after a slash (`<wbr>`), and `code.keep` stays whole. The same `code.keep` holds a setting in running text whose parts
+  belong together, such as `confined = true` on Connect your tools: split after the name it reads as two.
 - **A picture of one of our pages as it was** (`.sent-back-shot`): the PNG set as it is, light in
   both settings, never wider than the column, on a mat of the surface (16 pixels, 8 on a phone)
   with a hairline of the edge, so it reads as a picture and not as the page; on the dark page the

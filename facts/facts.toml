@@ -2220,3 +2220,15 @@ id = "F-375"
 claim = "The brief was written down by an agent, from what the owner said."
 source = "material/state.md"
 quote = "The brief was written down by that agent too, from what the owner said."
+
+[[fact]]
+id = "F-376"
+claim = "A check may take an hour, or as long as its timeout says."
+source = "material/manual.md"
+quote = "A check may take an hour, or as long as its `timeout` says"
+
+[[fact]]
+id = "F-377"
+claim = "With confined = true the kernel confines every check of an environment, on Linux 6.7 or newer."
+source = "material/manual.md"
+quote = "With `confined = true` the kernel confines every check of an environment (Landlock and seccomp; Linux 6.7 or newer, no"

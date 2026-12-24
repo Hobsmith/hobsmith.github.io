@@ -23,15 +23,12 @@ This site has a script that reads the finished pages and stops a claim without a
 ```
 # hobsmith/components.toml
 [check.pages]
-sort = "command"
 run = "python3 hobsmith/checks/pages.py"
-environment = "host"
-agent_may_run = true
 ```
 
-<div class="remark" data-fact="F-271">
+<div class="remark" data-fact="F-271 F-376">
 
-**`run` is any command line.** It gets the workspace as its folder. Exit code 0 is a pass; on a failure the end of its output goes back to the author as the reason.
+**`run` is any command line.** It gets the workspace as its folder, and an hour, or as long as its `timeout` says. Exit code 0 is a pass; on a failure the end of its output goes back to the author as the reason.
 
 </div>
 </div>
@@ -52,8 +49,8 @@ on = { pass = "look", fail = "designer" }
 </div>
 </div>
 
-{% <fact id="F-283 F-372"> %}
-A check runs as you, outside of an agent's sandbox, unless its environment has `confined = true` (Linux 6.7 or newer). Unconfined, it can do what you can do on that machine, so commit only commands you would run yourself.
+{% <fact id="F-283 F-372 F-377"> %}
+A check runs as you, outside of an agent's sandbox, unless its environment has <code class="keep">confined = true</code>. Then the kernel gives it its workspace and what you name, and none of your other files, keys or network (Linux 6.7 or newer). Unconfined, it can do what you can do on that machine, so commit only commands you would run yourself.
 {% </fact> %}
 
 ## A script's last line chooses the next step
