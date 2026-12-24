@@ -86,7 +86,11 @@ words.
 - **Headings**: h1 once, from the page title; h2 for the sections — each carries a station on the
   line; h3 for a subdivision, no station.
 - **Links**: ink with an underline, known by the underline. A link that acts is a button.
-- **Buttons**: a solid ink block, bold, in the flow of the text — never two under a headline.
+- **Buttons**: a solid ink block, bold, in the flow of the text — never two solid under a headline.
+  Where a second way stands beside the first (the start page: "Get your first merged result" to
+  Getting started, then "Read the run", PI-HS-034), the second is the ink's outline on paper, the
+  same height, drawn inside the block (`.btn + .btn`): one solid block, the first way, is still all
+  the eye meets first. A plain link may follow them for a third.
 - **Navigation**: in `templates/base.html`, once for all pages; entries come from each page's
   `extra.nav`, so a new page adds itself, in the order of `weight`. It is made for eight entries:
   Getting started, How it works, The graph, Configuration, The run, Sent back, Questions, About
@@ -121,8 +125,8 @@ words.
   for which machine it is. The sentences inside stand in under the words; the commands keep the
   column's edge, as every block of commands does. Beside the line, at the right edge of the column,
   a copy button: the ink's outline on paper, 44 pixels high, as wide as "Copied" so it does not jump —
-  outlined, because it acts on the page, and the one solid block under the headline stays the way to
-  the run. It copies the commands while they are still folded, then says "Copied", and a status
+  outlined, because it acts on the page, and the one solid block under the headline stays the first
+  way, to Getting started. It copies the commands while they are still folded, then says "Copied", and a status
   line tells a reader who hears the page.
 - **Output and files copied as they are** (a history, a log, a finding, a model file, code): a
   `pre` whose fence names its kind, and the kind sets how a long line goes on — it wraps in the
@@ -283,7 +287,8 @@ stand in the `data-` attributes of the content, so that they are the writer's: `
 where there is no `.play`. No library, nothing loaded from elsewhere.
 
 **The button.** A `button`, so Enter and Space work and the keyboard ring shows. It is outlined
-like the copy button, not solid: the one solid block on the first screen stays "Read the run". It
+like the copy button, not solid: the one solid block on the first screen stays the first way, to
+Getting started (since PI-HS-034; "Read the run" beside it is outlined too). It
 stands above the log, the note beside it at the small size in the quiet. One button does all:
 "Play the run" starts; while playing it says "Stop"; at the end or after Stop it says "Play again".
 Stop, or Escape while the focus is in the figure, ends the playing and shows the whole log at once,

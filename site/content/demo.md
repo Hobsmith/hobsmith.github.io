@@ -16,6 +16,10 @@ On 23 December 2026 a person wrote one requirement and one work item for a small
 
 [Read the whole log](#the-whole-log), or follow it below, step by step.
 
+{% <fact id="F-054"> %}
+Two starts before this run did not get going, for the settings of that computer; [the whole log of the first work item](https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/demo/history-1.txt) has them.
+{% </fact> %}
+
 ## The person wrote two files
 
 {% <fact id="F-048 F-012"> %}
@@ -42,47 +46,6 @@ metadata:
   kind: code
   writes: ["src/count.py", "tests/test_count.py"]
 ```
-
-## Two starts failed before the run began
-
-The history of the first item keeps them, above the run that worked:
-
-```log
-2026-12-23 09:59:27  ── run started (code)
-2026-12-23 09:59:27  ── error OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine (on Ubuntu: an Ap
-2026-12-23 09:59:46  ── run started (code)
-2026-12-23 09:59:47    attempt author 1 (author) ended agent_error
-2026-12-23 09:59:47  author       → failed     the agent ended without a result (the agent exited abnormally)
-2026-12-23 09:59:48    attempt author 2 (author) ended agent_error
-2026-12-23 09:59:48  author       → failed     the agent ended without a result (the agent exited abnormally)
-2026-12-23 09:59:49    attempt author 3 (author) ended agent_error
-2026-12-23 09:59:49  author       → failed     the agent ended without a result (the agent exited abnormally)
-2026-12-23 09:59:50    attempt author 4 (author) ended agent_error
-2026-12-23 09:59:50  author       → failed     the agent ended without a result (the agent exited abnormally)
-2026-12-23 09:59:50  author       limit of 4 visit(s) → failing
-2026-12-23 09:59:50    check failure-rules go_on
-2026-12-23 09:59:50  failing      → go_on      every attempt broke off without a result: the agent or its service failed, not the item
-2026-12-23 09:59:50  ── exhausted every attempt broke off without a result: the agent or its service failed, not the item
-```
-
-{% <fact id="F-338 F-040 F-339 F-112"> %}
-The first start stopped at once. OpenCode, the coding agent that does the work in each session, runs only inside bubblewrap, the sandbox that Hobsmith confines it with. On a standard Ubuntu, AppArmor, the system's own guard, forbids what bubblewrap needs. A person then either allows bubblewrap in AppArmor, or lets the agent run unconfined. The history of the project shows which way this run took, between its first start and its second (newest first):
-{% </fact> %}
-
-```text
-b73f18e the owner: No sandbox
-3d6f528 Hobsmith: PI-DM-001: released by Hobsmith
-3cd700a Hobsmith: PI-DM-001: claimed by Hobsmith
-a02923b the owner: Start
-```
-
-{% <fact id="F-039 F-041"> %}
-Without the sandbox, the agent can do whatever you can do on that computer. A computer for AI work alone limits what it can reach, but not all: it can still reach your network at home, and every sign-in and key stored on that computer.
-{% </fact> %}
-
-{% <fact id="F-054 F-340"> %}
-The second start broke off four times: the test had hidden the settings of OpenCode, so that it did not know the model. After four attempts, Hobsmith stopped and wrote down why: the agent or its service failed, not the item.
-{% </fact> %}
 
 ## The first result was sent back before anyone read it
 
