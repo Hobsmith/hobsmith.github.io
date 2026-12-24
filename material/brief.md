@@ -10,8 +10,8 @@ Nothing goes online from the workflow by itself: each publication waits until th
 **The code is public (the owner, 23 December 2026, in the evening: "go public").** The order was: the site first, with everything in its repository, and the code of Hobsmith later. Until then the start page was to say: "names what they can do now: read the run, look into the repository of this site, https://github.com/Hobsmith/hobsmith.github.io, which shows a whole project driven by Hobsmith, and try Syscribe, which is there: https://github.com/sjames/syscribe" That is over; both are there now:
 
 - Hobsmith can be installed and used by everybody: https://github.com/Hobsmith/hobsmith, under the Apache License 2.0. Pages link to it, and a reader may be told to install and run it.
-- **Hobsmith 0.1.0 is out since 24 December 2026**, a program to download, and so is the Syscribe that it needs: `material/readme.md` has the commands. No compiler, and ten seconds. Pages give this way first. It can still be built from its source: `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`. Its README has what is needed before and the first steps; `hobsmith guide setup` says what to set, and is written so that a coding agent can do it with the reader.
-- The first thing that the start page asks a reader to do is still to see the run; the second is to get the code. When the page for getting started is there, it takes that place.
+- **Hobsmith is a download**, and so is the Syscribe that it needs: `material/readme.md` has the commands. The version now is 0.4.0 (24 December 2026); texts say "the newest" and link to the releases, as a number gets old. No compiler. Pages give this way first. It can still be built from its source: `cargo install --locked --git https://github.com/Hobsmith/hobsmith hobsmith`. `hobsmith guide setup` says what to set, and is written so that a coding agent can do it with the reader.
+- The first thing that every page and text asks a reader to do is https://hobsmith.work/getting-started/, the way to a first merged result; the second is to read the run, https://hobsmith.work/demo/.
 - The repository of this site, https://github.com/Hobsmith/hobsmith.github.io, shows a whole project driven by Hobsmith. Syscribe is at https://github.com/sjames/syscribe.
 - No promise of a release and no date.
 
@@ -67,10 +67,8 @@ Say it as something that the reader knows from their own evenings, without a wor
 - It is not a chat and not an editor: you write down what you want, and come back to finished, reviewed work, or to a clear question.
 - Hobsmith decides little by itself. The workflow is a drawing that you can read and change: who does what, what is checked, how often something may be tried again, when a person is asked.
 - No result counts because an agent says so. Commands check it, another session judges it, and every step is recorded.
-- **The site does not dwell on models** (the owner, 24 December 2026: "Let's not harp on the models that we used. This will keep changing anyway"). The footer says in a short line that the site is made with Hobsmith, with a link to how. "About" tells how: roles, a workflow, checks by programs, reviews by a session that did not write, a person who decides. It names no model, no maker of one and no graphics card,
-  and claims nothing about them either: not that one model or a local one made everything. What stays: lines of a real log, which name what ran; and that each step of a workflow names its model, a local or a hosted one, which is what the program can do. Before that day this stood here, and it holds no longer:
-- **This site was written and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards.** Say so where it is seen: in the footer of every page, in a short line with a link to the part of "About" that tells how it was done, and
-  there with the exact model, the cards and what a person did. It is the best proof we have. `material/state.md` has the facts.
+- **The site does not dwell on models** (the owner, 24 December 2026: "Let's not harp on the models that we used. This will keep changing anyway"). The footer says in a short line that the site is made with Hobsmith, with a link to how. "About" tells how: roles, a workflow, checks by programs, reviews by a session that did not write, a publication that waits to be allowed. It names no model, no maker of one and no graphics card,
+  and claims nothing about them either: not that one model or a local one made everything. What stays: lines of a real log, which name what ran; and that each step of a workflow names its model, a local or a hosted one, which is what the program can do.
 - It runs on your machine, also with a local model. The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read.
 
 - **Local and frontier models work side by side.** Each step of a workflow names who does it. A large model can plan or judge the hard cases, and the local one does the many hours of writing and testing, or the other way round. A kind of work can
@@ -119,7 +117,15 @@ Free fonts that may be used on the pages are in `material/fonts/`, each with its
 - **A page that is shown when an address does not exist** (`site/templates/404.html`).
 - The site is made with **Zola**, with templates of our own and no theme. More will come later: the manual, news.
 - **The logo** (the owner, 23 December 2026: "lets finish it like this! pass it on to the press room!"): the hob, in `material/logo/`, with its README. It takes the place of the mark that this office drew. It is the one drawing on the pages with a red that is no
-  send-back; its red loop is where that sign comes from. It is used sparingly: one hob on a page is enough. The site stays a page to read. Nothing on it jokes, and nothing moves unless the reader asks it to (the owner, 24 December 2026). The pages say nothing of who drew it, and so do not count it among what the local model made.
+  send-back; its red loop is where that sign comes from. It is used sparingly: one hob on a page is enough. The site stays a page to read. Nothing on it jokes, and nothing moves unless the reader asks it to (the owner, 24 December 2026). The pages say nothing of who drew it.
 - **Pictures**: a small mark for the browser tab, and a picture for links that are shared (as SVG; a person turns it into PNG).
 - **Other texts**, in `press/`: the start page of the organisation on GitHub; an announcement of about 600 words for a blog; one post each for Reddit (r/LocalLLaMA) and LinkedIn;
   for Hacker News a sheet of facts and likely questions and no text to post, as its rules forbid generated text and the owner writes that post alone; answers to the ten hardest questions that will be asked there; the script of a demonstration of 90 seconds, shot by shot.
+
+**For the texts in `press/`** (24 December 2026):
+
+- The site is there: a text leads to a page and does not tell it over again.
+- **Models.** No text says which model made the site or the texts. The run of the demonstration is another thing: which model it was, on what computer and how long it took are facts of that run, in `material/demo/`. Whoever reads r/LocalLLaMA wants to know them, so that post names them, once. The others need not.
+- A post is a draft for the owner, who changes it, signs it and posts it, or does not. What only the owner can say stays open as `[owner: …]`. Where a place has rules on generated text, the sheet says so on top.
+- No weakness of ours is told unasked. What a reader needs for their safety is always told: OpenCode, Pi, Antigravity and Muse Code run without a sandbox after `hobsmith init`.
+- Hobsmith is not for code alone: this site was made with it. One sentence is enough.

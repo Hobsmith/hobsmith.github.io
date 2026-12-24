@@ -395,9 +395,9 @@ quote = "The footer says in a short line that the site is made with Hobsmith, wi
 
 [[fact]]
 id = "F-374"
-claim = "About tells how the site is made: roles, a workflow, checks by programs, reviews by a session that did not write, a person who decides."
+claim = "About tells how the site is made: roles, a workflow, checks by programs, reviews by a session that did not write, a publication that waits to be allowed."
 source = "material/brief.md"
-quote = "\"About\" tells how: roles, a workflow, checks by programs, reviews by a session that did not write, a person who decides."
+quote = "\"About\" tells how: roles, a workflow, checks by programs, reviews by a session that did not write, a publication that waits to be allowed."
 
 [[fact]]
 id = "F-061"
