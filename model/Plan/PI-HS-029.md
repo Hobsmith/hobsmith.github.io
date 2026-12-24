@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-029
 name: "The pages speak of other work than code too"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -22,6 +22,18 @@ acceptance:
   text: "The start page is not longer than before by more than half a screen; what is more belongs to How it works"
 - id: A5
   text: "No page says any more that the work is code where it can be any"
+evidence:
+- commit: ae91cab5bd06
+- criterion:
+  - A1
+  - A4
+  - A5
+  path: repo:site/content/_index.md
+- criterion:
+  - A2
+  - A3
+  - A5
+  path: repo:site/content/how-it-works.md
 ---
 
 The owner on 24 December 2026: "But wait we may not only use this for coding how does that work then?" So the pages do not answer that, and a reader who is no developer leaves. The facts and the case are in `material/not-only-code.md`.
