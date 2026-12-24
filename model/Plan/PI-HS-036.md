@@ -21,10 +21,12 @@ metadata:
   - facts/**
 name: Close the open findings of the review of PI-HS-009
 parent: PI-HS-001
-status: todo
+status: done
 evidence:
+  - path: repo:site/content/about.md
+    criterion: A1
   - path: repo:strategy/strategy.md
-    rationale: The strategy names no model any more; the sentence on the hours stays, as F-092 carries it
+    criterion: A2
 ---
 
 The review of PI-HS-009 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
@@ -34,3 +36,6 @@ The review of PI-HS-009 passed and its result is merged, with these findings ope
 
 Follow-up of the review of PI-HS-009, by Hobsmith's workflow.
 
+## How the findings are closed
+
+The sentence on the hours stays, as F-092 carries it. The strategy names no model and no graphics card any more.
