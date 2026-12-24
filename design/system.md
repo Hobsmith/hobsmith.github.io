@@ -140,6 +140,18 @@ words.
   quiet. What the figure shows about the files — guidelines, path, handoff, trace — is written in
   the serif's italic, quiet, at the left, and a bracket of the hairline's weight where it covers
   more than one point. No red: nothing on it was sent back.
+- **Where the items come from** (on The graph, `.springs`): the same hand, the line turned into
+  springs, short curves of the line's weight that run into it. The two that need an agent (planner,
+  scout) join above three checks, each a bar across the line of the same weight (Hobsmith reads
+  the list, another agent judges it, you or the workflow approve); the three that need none join
+  after the checks. Which group is which is said in the serif's italic, upright beside it, as on the
+  piece of the graph. At the end, a point for each item the plan made. The case of this site stands
+  in it instead of made-up names: the owner's loop at 0.4 on the line, in red, with "here: …"
+  beside it, for each check that sent the plan back. Two forms, as the loops of the start page: on
+  a computer, 620 wide with the three springs in a second column whose line joins the path after
+  the checks, so the figure is no taller than it must be; under 680 pixels one upright column, 340
+  wide. Labels for springs and checks share one left edge, 16 units right of the line; a red label
+  stands 16 further in, clear of its loop.
 - **A file taken apart** (on Configuration, `.skill-apart`): a real file set as it is, cut
   into its parts, each part a piece of the surface in the mono, the pieces 8 pixels apart; the
   remark on each part beside it. On a window of 78 rem (1248 pixels) and more the remarks stand in

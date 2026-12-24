@@ -160,6 +160,151 @@ In the figure, `PI-SMT-031` reaches its requirement through its parents: it is a
 Items name what they wait for and how pressing they are, and the program computes what comes next; `syscribe next` says why the rest must wait. Since Syscribe 0.67.0, work can also come back: an item with `recurs: monthly` is due again each month, Hobsmith does it on the day, and the item stays open for the next time.
 {% </fact> %}
 
+### You write the goal, and need not write the list
+
+{% <fact id="F-223 F-224 F-225 F-230"> %}
+Much of what goes along the path comes out of the graph. Items reach it in five ways, and three of them need no agent:
+{% </fact> %}
+
+<figure class="loops graph springs" data-fact="F-224 F-225 F-226 F-229 F-230 F-231 F-232">
+<svg class="wide" viewBox="0 0 620 484.6" role="img" aria-labelledby="sw-title">
+  <title id="sw-title">Where work items come from, drawn as springs that run into one line, the path. Two springs need an agent, which proposes: a planner breaks a goal into items, when the goal has no open item left; a scout looks for what no query sees, such as a decision carried out by half, after every so many finished items. What they hand in meets three checks on the line: Hobsmith reads the list, another agent judges it, and you or the workflow approve it; nothing starts before that. For this site, Hobsmith refused the plan once, and the review sent it back three times. Three springs need no agent and join the line after the checks: you write an item, whenever you like; a gap rule asks the graph what is missing, such as a requirement without a test case, or a test case that no code names, before the planner or after every so many finished items; a review that passed leaves its small remarks open, when its result is merged. Then the items: for this site, the eight of the plan, PI-HS-002 to PI-HS-009.</title>
+  <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+    <path d="M28 4 C28 25 72 17 72 38"/>
+    <path d="M28 72 C28 93 72 85 72 106"/>
+    <path d="M62 179 H82"/>
+    <path d="M62 253.8 H82"/>
+    <path d="M62 328.6 H82"/>
+    <path d="M348 4 C348 25 392 17 392 38"/>
+    <path d="M348 72 C348 93 392 85 392 106"/>
+    <path d="M348 245 C348 266 392 258 392 279"/>
+    <path d="M392 38 V346.6 C392 362.6 376 370.6 352 370.6 H112 C88 370.6 72 382.6 72 406.6"/>
+    <path d="M72 38 V191 M72 235.8 V265.8 M72 310.6 V478.6"/>
+  </g>
+  <g fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round">
+    <path d="M72 191 C72 211 74.4 223.8 81.2 223.8 C86 223.8 88.8 219.4 88.8 213.4 C88.8 207.4 86 203 81.2 203 C74.4 203 72 215.8 72 235.8"/>
+    <path d="M72 265.8 C72 285.8 74.4 298.6 81.2 298.6 C86 298.6 88.8 294.2 88.8 288.2 C88.8 282.2 86 277.8 81.2 277.8 C74.4 277.8 72 290.6 72 310.6"/>
+  </g>
+  <g fill="var(--ink)">
+    <circle cx="72" cy="422.6" r="4.5"/>
+    <circle cx="72" cy="430.6" r="4.5"/>
+    <circle cx="72" cy="438.6" r="4.5"/>
+    <circle cx="72" cy="446.6" r="4.5"/>
+    <circle cx="72" cy="454.6" r="4.5"/>
+    <circle cx="72" cy="462.6" r="4.5"/>
+    <circle cx="72" cy="470.6" r="4.5"/>
+    <circle cx="72" cy="478.6" r="4.5"/>
+  </g>
+  <g class="role">
+    <text x="0" y="0" text-anchor="middle" transform="translate(12 55) rotate(-90)">an agent proposes</text>
+    <text x="0" y="0" text-anchor="middle" transform="translate(336 141) rotate(-90)">no agent</text>
+  </g>
+  <g>
+    <text x="88" y="43">A planner breaks up a goal</text>
+    <text x="88" y="64" class="quiet">when it has no open item left</text>
+    <text x="88" y="111">A scout, for what no query sees,</text>
+    <text x="88" y="132">such as a decision done by half</text>
+    <text x="88" y="153" class="quiet">after every so many finished items</text>
+    <text x="88" y="184">Hobsmith reads the list</text>
+    <text x="104" y="218.4" class="back">here: refused once</text>
+    <text x="88" y="258.8">Another agent judges it</text>
+    <text x="104" y="293.2" class="back">here: sent back three times</text>
+    <text x="88" y="333.6">You or the workflow approve</text>
+    <text x="88" y="354.6" class="quiet">nothing starts before</text>
+    <text x="408" y="43">You write it</text>
+    <text x="408" y="64" class="quiet">whenever you like</text>
+    <text x="408" y="111">A gap rule asks the graph</text>
+    <text x="408" y="132">what is missing, such as a</text>
+    <text x="408" y="153">requirement without a test</text>
+    <text x="408" y="174">case, or a test case that</text>
+    <text x="408" y="195">no code names</text>
+    <text x="408" y="216" class="quiet">before the planner, or after</text>
+    <text x="408" y="237" class="quiet">every so many finished items</text>
+    <text x="408" y="284">A review that passed leaves</text>
+    <text x="408" y="305">its small remarks open</text>
+    <text x="408" y="326" class="quiet">when its result is merged</text>
+    <text x="88" y="427.6" class="mono">PI-HS-002 to PI-HS-009</text>
+    <text x="88" y="448.6" class="quiet">here: the eight items of the plan</text>
+  </g>
+</svg>
+<svg class="tall" viewBox="0 0 340 770.6" role="img" aria-labelledby="st-title">
+  <title id="st-title">Where work items come from, drawn as springs that run into one line, the path. Two springs need an agent, which proposes: a planner breaks a goal into items, when the goal has no open item left; a scout looks for what no query sees, such as a decision carried out by half, after every so many finished items. What they hand in meets three checks on the line: Hobsmith reads the list, another agent judges it, and you or the workflow approve it; nothing starts before that. For this site, Hobsmith refused the plan once, and the review sent it back three times. Three springs need no agent and join the line after the checks: you write an item, whenever you like; a gap rule asks the graph what is missing, such as a requirement without a test case, or a test case that no code names, before the planner or after every so many finished items; a review that passed leaves its small remarks open, when its result is merged. Then the items: for this site, the eight of the plan, PI-HS-002 to PI-HS-009.</title>
+  <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+    <path d="M28 4 C28 25 72 17 72 38"/>
+    <path d="M28 72 C28 93 72 85 72 106"/>
+    <path d="M62 179 H82"/>
+    <path d="M62 253.8 H82"/>
+    <path d="M62 328.6 H82"/>
+    <path d="M28 362.6 C28 383.6 72 375.6 72 396.6"/>
+    <path d="M28 430.6 C28 451.6 72 443.6 72 464.6"/>
+    <path d="M28 603.6 C28 624.6 72 616.6 72 637.6"/>
+    <path d="M72 38 V191 M72 235.8 V265.8 M72 310.6 V764.6"/>
+  </g>
+  <g fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round">
+    <path d="M72 191 C72 211 74.4 223.8 81.2 223.8 C86 223.8 88.8 219.4 88.8 213.4 C88.8 207.4 86 203 81.2 203 C74.4 203 72 215.8 72 235.8"/>
+    <path d="M72 265.8 C72 285.8 74.4 298.6 81.2 298.6 C86 298.6 88.8 294.2 88.8 288.2 C88.8 282.2 86 277.8 81.2 277.8 C74.4 277.8 72 290.6 72 310.6"/>
+  </g>
+  <g fill="var(--ink)">
+    <circle cx="72" cy="708.6" r="4.5"/>
+    <circle cx="72" cy="716.6" r="4.5"/>
+    <circle cx="72" cy="724.6" r="4.5"/>
+    <circle cx="72" cy="732.6" r="4.5"/>
+    <circle cx="72" cy="740.6" r="4.5"/>
+    <circle cx="72" cy="748.6" r="4.5"/>
+    <circle cx="72" cy="756.6" r="4.5"/>
+    <circle cx="72" cy="764.6" r="4.5"/>
+  </g>
+  <g class="role">
+    <text x="0" y="0" text-anchor="middle" transform="translate(12 55) rotate(-90)">an agent proposes</text>
+    <text x="0" y="0" text-anchor="middle" transform="translate(12 500.0) rotate(-90)">no agent</text>
+  </g>
+  <g>
+    <text x="88" y="43">A planner breaks up a goal</text>
+    <text x="88" y="64" class="quiet">when it has no open item left</text>
+    <text x="88" y="111">A scout, for what no query sees,</text>
+    <text x="88" y="132">such as a decision done by half</text>
+    <text x="88" y="153" class="quiet">after every so many finished items</text>
+    <text x="88" y="184">Hobsmith reads the list</text>
+    <text x="104" y="218.4" class="back">here: refused once</text>
+    <text x="88" y="258.8">Another agent judges it</text>
+    <text x="104" y="293.2" class="back">here: sent back three times</text>
+    <text x="88" y="333.6">You or the workflow approve</text>
+    <text x="88" y="354.6" class="quiet">nothing starts before</text>
+    <text x="88" y="401.6">You write it</text>
+    <text x="88" y="422.6" class="quiet">whenever you like</text>
+    <text x="88" y="469.6">A gap rule asks the graph</text>
+    <text x="88" y="490.6">what is missing, such as a</text>
+    <text x="88" y="511.6">requirement without a test</text>
+    <text x="88" y="532.6">case, or a test case that</text>
+    <text x="88" y="553.6">no code names</text>
+    <text x="88" y="574.6" class="quiet">before the planner, or after</text>
+    <text x="88" y="595.6" class="quiet">every so many finished items</text>
+    <text x="88" y="642.6">A review that passed leaves</text>
+    <text x="88" y="663.6">its small remarks open</text>
+    <text x="88" y="684.6" class="quiet">when its result is merged</text>
+    <text x="88" y="713.6" class="mono">PI-HS-002 to PI-HS-009</text>
+    <text x="88" y="734.6" class="quiet">here: the eight items of the plan</text>
+  </g>
+</svg>
+<figcaption>In red, what happened to the plan of this site, <code>PI-HS-001</code>. A review’s remarks become one item <a href="../how-it-works/#the-memory-and-the-process">as in the demonstration</a>.</figcaption>
+</figure>
+
+{% <fact id="F-226"> %}
+A planner or a scout hands in a list, and a program reads it before any agent judges it. Hobsmith refuses an item without acceptance criteria, an item of a kind of work that does not exist, an item that needs a file which is not there and which no other item makes, and items that wait for each other in a circle. Then another agent judges the plan against the goal, and you or the workflow approve it, as the project says. Nothing starts before that.
+{% </fact> %}
+
+{% <fact id="F-227 F-231 F-228"> %}
+This site began as one goal, `PI-HS-001`, written by a person. On the morning of 23 December 2026 the planner made a plan of it. The review sent the first two proposals back, and Hobsmith refused the third before any review, in its own words:
+
+```
+item `b` needs `strategy/strategy.md`, which is neither a path of the repository nor the id of a model element; if another item makes it, name that item in `after`
+```
+{% </fact> %}
+
+{% <fact id="F-232 F-229"> %}
+The fourth went back as well; the planner was at its limit, so a person was told, and the goal was made clearer. The next proposal passed and was approved: eight items, `PI-HS-002` to `PI-HS-009`, from the strategy to the page About. No page was begun before then. [The items are in the model of this site](https://github.com/Hobsmith/hobsmith.github.io/tree/main/model/Plan).
+{% </fact> %}
+
 ### The handoff: where the next session starts
 
 {% <fact id="F-168"> %}

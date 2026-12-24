@@ -38,3 +38,4 @@ You lay out a page or set its colours.
 
 ## Lessons
 - (PI-HS-023) Do not rely on scroll-initial-target to bring the present entry of a sideways-scrolling row into sight: in shoot.py's browser it scrolled the first entry off its left padding; a server-side from-end class (direction:rtl on the scroller, ltr on the list) is dependable.
+- (PI-HS-027) In SVG figures, give stacked labels of different kinds (spring, check, case) one shared left edge or a full scale step apart; an 8-unit offset reads as a mistake in the picture.
