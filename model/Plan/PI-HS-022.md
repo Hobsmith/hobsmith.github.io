@@ -6,12 +6,10 @@ acceptance:
 id: PI-HS-022
 itemType: task
 metadata:
-- kind: page
+- kind: strategy
   type: Hobsmith::WorkItem
   writes:
-  - site/content/**
-  - site/templates/**
-  - site/static/**
+  - strategy/**
   - facts/**
 name: Close the open findings of the review of PI-HS-017
 parent: PI-HS-001
@@ -28,3 +26,4 @@ The review of PI-HS-017 passed and its result is merged, with these findings ope
 
 Follow-up of the review of PI-HS-017, by Hobsmith's workflow.
 
+The owner, 24 December 2026: "Let's not harp on the models that we used. This will keep changing anyway". So `strategy/` says nothing of which model, which card or which vendor made the site, neither as a thing to say nor as an example, and it does not say that the site was made by hand either. Change only these places (§4.6, and what is near the lines 347, 352 and 375); the rest of the strategy stays word for word.

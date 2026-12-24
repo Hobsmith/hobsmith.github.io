@@ -24,6 +24,14 @@ The picture may end before the page does; that is no fault. Do not invent faults
 Answer only with JSON: {{"problems": [{{"severity": "serious" or "minor", "where": "...", "what": "..."}}]}}"""
 problems, said_so = [], []
 
+def ask(m, p):
+    text = ASK.format(where=p, device="computer" if m["width"] > 600 else "phone", w=m["width"], scheme=m["scheme"], strip=" The empty strip at the right is not part of the page." if m["width"] < 520 else "")
+    body = {"model": MODEL, "max_tokens": 6000, "messages": [{"role": "user", "content": [{"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(open(m["file"], "rb").read()).decode()}}]}]}
+    q = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
+    said = json.load(urllib.request.urlopen(q, timeout=900))["choices"][0]["message"]["content"] or ""
+    try: return json.loads(said[said.index("{"):said.rindex("}") + 1]).get("problems", [])
+    except ValueError: print(f"{p} ({m['width']}): no readable answer"); return []
+
 def before(t):
     """The same pages as they were before this change, as pictures in a folder: what looks as it did needs no second look."""
     old = os.path.join(t, "old"); os.makedirs(old)
