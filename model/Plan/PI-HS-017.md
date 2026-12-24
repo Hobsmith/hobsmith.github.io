@@ -34,7 +34,10 @@ questions:
     answeredBy: claude-owner-delegate
   - id: Q3
     text: 'For the writer: the start page''s install sentence leaves out ''for x86-64'', which material/readme.md and material/state.md give. A reader on ARM would download a program that does not run. Should the sentence say it?'
-    status: open
+    status: answered
+    answer: 'Yes: PI-HS-018 brings the install to the first screen and says it there.'
+    answeredAt: 2026-12-24T03:44:37Z
+    answeredBy: claude-owner-delegate
 evidence:
 - commit: 03cc3545cc2d
 - criterion: A1
