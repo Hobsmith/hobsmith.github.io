@@ -16,8 +16,6 @@ acceptance:
   text: "With eight entries the navigation is one quiet row on a computer, and on a phone it takes no more room than now and hides none of them"
 - id: A2
   text: "It works without a script, with the keyboard and with a screen reader, and shows where one is"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T04:37:16Z
 ---
 
 With "Getting started" the navigation breaks into a second row on a phone, and "The graph", a page on the configuration, "Questions" and "Sent back" are still to come. That pushes the first screen down on every page. Find the form for eight entries before they are there: try it with all of them, among others a row that scrolls sideways with the present entry in sight, or shorter names. The names that the owner chose stay ("The graph").
