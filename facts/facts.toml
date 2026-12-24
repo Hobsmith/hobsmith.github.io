@@ -2290,3 +2290,18 @@ id = "F-386"
 claim = "The owner has a computer that stands in the house for AI work alone."
 source = "material/brief.md"
 quote = "The hob of the tale lives in the house in just this way. The owner has such a computer."
+
+# --- Added by PI-HS-041: the model of the demonstration run, for the post on
+# r/LocalLLaMA only (material/demo/drive.log) ---
+
+[[fact]]
+id = "F-387"
+claim = "In the demonstration run, the author step of PI-DM-001 ran with the profile llamacpp/qwen4-35b."
+source = "material/demo/drive.log"
+quote = "PI-DM-001: attempt 5 with author (llamacpp/qwen4-35b)"
+
+[[fact]]
+id = "F-388"
+claim = "In the demonstration run, the review of PI-DM-001 ran with the profile llamacpp/qwen4-35b."
+source = "material/demo/drive.log"
+quote = "PI-DM-001: reviewer 1 with reviewer (llamacpp/qwen4-35b)"
