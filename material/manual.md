@@ -1,4 +1,4 @@
-# Hobsmith manual (version 0.2.0)
+# Hobsmith manual (version 0.2.2)
 
 
 
@@ -126,6 +126,11 @@ id_prefix = "TL"            # new model ids look like PI-TL-141, ADR-TL-012
 description = "The specification of the file format"
 # The folder's path is machine-specific: set it in local.toml.
 
+# Words for templates and skills, there as {{facts.test}} (topic `content`).
+[facts]
+language = "C"
+test = "make test"
+
 # How the one Hobsmith process drives items.
 [drive]
 parallel = 1                # items running at once, if the machine and the profiles allow it too
@@ -138,6 +143,9 @@ outage_wait = "12h"         # how long to wait for a dead model server or a rate
 reserved = []               # "plan.approve" and/or "adr.accept"
 ```
 
+- `[review] other_model = true`: no step may judge with a model that an author of the same kind uses, in a variant neither. Hobsmith then runs
+  nothing until that holds; without it, `hobsmith check` only warns. Models are compared by their names in `profiles.toml`: two names of one model look
+  different to it, and so do two versions of one family.
 - `[owner] reserved`: with `plan.approve` reserved, a plan whose review passes still waits for the
   owner; with `adr.accept` reserved, ADRs a merged result proposed stay `proposed`. A delegated
   `adr.accept` requires the model's `.syscribe.toml` not to list `ADR = ["accepted"]` under
@@ -752,6 +760,7 @@ events = ["person", "failed", "infra_error", "stalled", "ended"]   # optional; e
 ## templates, fragments and skills
 
 - `hobsmith/templates/*.md` are the briefs (see the `content` topic for the placeholders).
+- `hobsmith/parts/*.md` are pieces that several templates or skills share, put in with `{{> name}}`.
 - `hobsmith/fragments/*.md` are extra sections that a variant or an edge adds to a brief.
 - `hobsmith/skills/*.md` are skills (see the `skills` topic).
 
@@ -841,6 +850,10 @@ Does one mechanical thing and decides nothing. An action without `on` ends the w
 | `hobsmith:rewrite` | the last verdict's `text` becomes the item's text; then follow `on.done` |
 | `hobsmith:approve-plan` | (planning graphs) write the proposed plan, approved unless `plan.approve` is reserved |
 | `hobsmith:propose-plan` | (planning graphs) write the proposed plan and leave its approval to the owner |
+
+Before `hobsmith:hold` or `hobsmith:merge` publishes a commit, the checks of the workflow's groups run once more on a clean copy of it: what git
+ignores, such as the output of an old build, stays in the author's folder, and a check may pass for that alone. A result that fails there goes back to the
+lead author, at most twice.
 
 `hobsmith:merge` merges the branch if git merges it cleanly. When the product's branch moved on in more than
 Hobsmith's own bookkeeping since the result was checked, the two are merged in a workspace first and the checks of the
@@ -977,6 +990,7 @@ never left in the text. Placeholders (not every one exists in every step):
 
 | Placeholder | Filled with |
 |---|---|
+| `facts.<name>` | what `[facts]` in `project.toml` says (see Parts and facts) |
 | `item_id`, `item_name`, `item_body` | the work item's id, name and text, from the model |
 | `role` | the node's role |
 | `model` | the model folder, relative to the workspace |
@@ -1003,6 +1017,32 @@ never left in the text. Placeholders (not every one exists in every step):
 | `out.<name>` | the latest output `<name>` of an earlier node (empty if none yet) |
 
 The same inputs give the same bytes, and the brief's hash is recorded with each attempt.
+
+## Parts and facts
+
+What several templates need is written once. `{{> ending}}` puts `hobsmith/parts/ending.md` there, in a template, a fragment or a skill. A part may
+hold placeholders and conditional sections, and no other part. `hobsmith init` brings two: `beside` (what else runs, the ids, whom to ask)
+and `ending` (the time, the result file, lessons).
+
+What the project says of itself stands in `project.toml`, and `{{facts.test}}` puts it in, **in skills as well**:
+
+```toml
+[facts]
+language = "Rust"
+test = "cargo test"
+```
+
+So a skill can say "run `{{facts.test}}`" and go to the next project as it is. No other placeholder is filled in in a skill. A part that is not
+there and an unknown name are errors of `hobsmith check`. These facts are words for a text; the *walk's facts*, which conditions match on, are something else (see
+below).
+
+## See a brief before it runs
+
+`hobsmith brief <item>` prints the brief of the item's next agent; `hobsmith brief <item> <step>` that of another step, as if the walk
+came to it now. Above it stand the reasons: the variant, each conditional section, each skill with why it is there, was only named, or
+was left out, and the size. Nothing runs and nothing is changed. What is known only at run time (new ids, the output of review
+checks, a result that is not there yet) stands in it as a remark. `--json` gives the same for a program. Use it after each change of
+a template or a skill. The brief of a planning step cannot be shown.
 
 ## The result files an agent writes
 
@@ -1143,11 +1183,14 @@ description: How a module of the stack is laid out, built and tested   # one lin
 for:                              # when Hobsmith gives it; any one match is enough
   kinds: [code]                   # steps of these kinds; "*" means every kind
   roles: []                       # steps whose node has one of these roles, and answers of these roles
+  authors: []                     # as `roles`, for those who write with it: they do not get `## Judge by`
+  judges: []                      # as `roles`, for those who judge by it: they do not get `## Steps`
   paths: ["stack/modules/**"]     # items whose write scope meets these paths
 when:                             # optional: facts of the walk that must also match
   verdict: revise
 load: full                        # full: the text is in the brief; listed: only its name and description
 sources: [ADR-TL-005, ADR-TL-006] # model elements it condenses
+check: module-layout              # optional: a check of components.toml for what is made with it
 ---
 
 ## Use when
@@ -1159,9 +1202,9 @@ sources: [ADR-TL-005, ADR-TL-006] # model elements it condenses
 
 - The body says **how**, not what. Decisions stay in the model; the skill condenses them into steps
   and points to them by id. Where a skill and the model disagree, the model wins.
-- The sections are a convention. `## Lessons` is where Hobsmith appends.
-- A skill body may hold `{{#when ...}}` sections (see the `content` topic). Placeholders such as
-  `{{model}}` are **not** filled in inside a skill: write the words.
+- The sections are a convention, but for `## Judge by` (see below). `## Lessons` is where Hobsmith appends.
+- A skill may hold `{{#when ...}}` sections, parts (`{{> name}}`) and what the project says of itself (`{{facts.test}}`); see the
+  `content` topic. Other placeholders, such as `{{model}}`, are **not** filled in inside a skill: write the words.
 
 ## How Hobsmith uses skills
 
@@ -1172,6 +1215,34 @@ sources: [ADR-TL-005, ADR-TL-006] # model elements it condenses
   is listed by name and description and copied to `.hobsmith/skills/` in the workspace for the agent to read.
   A template with no `{{skills}}` never shows its skills; `hobsmith check` warns.
 - The brief's recorded version covers the skills given, and the journal records their names.
+
+## One skill, two readers
+
+What an author does and what a reviewer looks for are often one rule in two forms. Written into two skills, one of them is forgotten, and the
+author is sent back for something nobody had told it. So a skill may have both:
+
+```markdown
+## What a page must have       <- any other heading: both get it
+## Steps                      <- only who writes
+## Judge by                   <- only who judges
+```
+
+Put the rule itself under a heading of its own, so that the author knows by what its work is judged. A step that changes files writes; one with
+`changes = false`, and every review, judges; `authors` and `judges` in the head overrule that for a role. In a skill without `## Judge by`
+everybody gets everything. `hobsmith brief <item> <step>` shows what a step gets.
+
+## A skill brings its check
+
+What a script can decide is better computed than asked for. With `check: <name>` in the head, a command check of `components.toml` belongs to the groups (`all`, `any`)
+of every item whose author got the skill: it has to pass there, on the clean copy before publishing and at the merge, and the author's
+brief names it. A workflow without a group runs no such check.
+
+## What it is worth
+
+`hobsmith skills` counts, from the journal: how often each skill was given to authors and to judges, how many results were made with it, and how many of
+them had to be done again; for each lesson the same since it stands there; which skills were never given; and the variants of a step side by side.
+It names no cause: a skill for hard work goes with more work done again, and fewer than 10 results say nothing. Take out what is never given, and look
+at a lesson that changes nothing.
 
 ## Lessons
 
@@ -1506,6 +1577,8 @@ machine-readable output.
 | `hobsmith reconcile` | bring the model up to date: release approved planned items, mark `done` the items whose branch has been merged |
 | `hobsmith status` | is a driver alive, what does it run, what waits on a person. Exit 0 well, 1 stalled, 2 something waits on a person |
 | `hobsmith watch` | live view; `--json` a snapshot then every event as JSON lines; `--serve` a read-only HTTP server for a viewer; `--once` the snapshot only; `--item <id>` one item |
+| `hobsmith skills` | how often each skill and lesson was given, and how often the work made with it was done again |
+| `hobsmith brief <item> [<step>]` | the brief that an agent would get now, and why each skill and section is in it or not. Nothing runs |
 | `hobsmith log <item>` | what an agent did in an item's attempts (tools, text, tokens); `--follow` keeps following |
 | `hobsmith history <item>` | an item's runs: nodes walked, attempts, checks, reviews |
 | `hobsmith graph <kind>` | print a kind's workflow graph as TOML |
@@ -1655,6 +1728,7 @@ wait.
 | `hobsmith check` fails | its message names the file and key | fix that key; re-run |
 | An item waits ("turn: person") | `hobsmith next`, the item's questions | answer it, or add a node so the graph decides next time |
 | An item is held on `hobsmith/<id>` | `hobsmith history <id>` | an `owner` verdict, a conflict its author could not resolve, or a dirty checkout: `hobsmith accept` or `hobsmith send-back` |
+| `status` says `BROKEN check` | the check itself, on the product's branch | it failed before any result was made, so it is held against none and finds no new fault: mend it first. You get an alarm (`failed`) once until it passes again |
 | An item failed with attempts used up | `hobsmith history`, `hobsmith log` | read the digest; split or rewrite the item, or raise the profile's limits |
 | An agent refused (changed a protected path) | the attempt's reason | the template or a skill should say what it may write |
 | The driver is stalled (`status` exit 1) | `heartbeat.json`, `hobsmith log --follow` | a hung agent or model server; stop the drive, restart it |
@@ -1808,6 +1882,8 @@ Commands:
   next       Report what Hobsmith would do next and why the rest cannot start. Changes nothing
   watch      Watch what Hobsmith does as it happens (ADR-SMT-030): a text view, or with --json a snapshot followed by every event as JSON lines, or with --serve a read-only HTTP server for a viewer
   log        What an agent did in an item's attempts, from the event stream: tools, text and tokens
+  skills     What the skills are worth: how often each was given, and how often the work made with it had to be done again
+  brief      The brief that an item's agent would get now, and why each part is in it. Nothing runs
   history    An item's runs from the event stream: the nodes it walked, attempts, checks and reviews
   plan       Run one planning round for a goal: propose work items and ask the owner to approve them
   gaps       Show what the project's gap rules find missing (ADR-SMT-035); with a goal, write the work items for it
@@ -2005,6 +2081,49 @@ Options:
       --follow
           Keep following the stream
 
+      --json
+          Report as JSON (versioned shape) instead of text
+
+  -C, --dir <DIR>
+          Work in this folder instead of the current one
+
+  -h, --help
+          Print help
+```
+
+## `hobsmith skills`
+
+```text
+What the skills are worth: how often each was given, and how often the work made with it had to be done again
+
+Usage: hobsmith skills [OPTIONS]
+
+Options:
+      --json
+          Report as JSON (versioned shape) instead of text
+
+  -C, --dir <DIR>
+          Work in this folder instead of the current one
+
+  -h, --help
+          Print help
+```
+
+## `hobsmith brief`
+
+```text
+The brief that an item's agent would get now, and why each part is in it. Nothing runs
+
+Usage: hobsmith brief [OPTIONS] <ITEM> [STEP]
+
+Arguments:
+  <ITEM>
+          
+
+  [STEP]
+          The step of the item's workflow; without it, the one that comes next
+
+Options:
       --json
           Report as JSON (versioned shape) instead of text
 
@@ -2733,6 +2852,11 @@ name = "{{name}}"
 model = "model"
 id_prefix = "{{prefix}}"
 
+# What the project says of itself for its templates and skills, there as {{facts.<name>}}: so the same skill serves the next one.
+# [facts]
+# language = "Rust"
+# test = "cargo test"
+
 # How the one Hobsmith process drives items (ADR-SMT-022). Parallel runs also need `[machine]
 # parallel` in ~/.config/hobsmith/local.toml and `parallel` in each profile; all default to 1.
 [drive]
@@ -2744,6 +2868,10 @@ shared = ["model/**"]
 # accepted). Without this section both are kept.
 [owner]
 reserved = []
+
+# Where independence is asked for: no step may judge with a model that an author of the same kind uses.
+# [review]
+# other_model = true
 ```
 
 ## `hobsmith/components.toml`
@@ -3343,30 +3471,11 @@ ADRs you write stay at status `proposed`; requirements at `draft` or `review`. A
 and approves them. Do not answer questions recorded for a person.
 
 Your work is judged by: {{checks}}. Run Syscribe's validation yourself before you finish.
-Other work running at the same time (do not edit what it is working on):
-{{board}}
-
-New model element ids you may use: {{ids}}. Use no other new ids. These ranges replace any ids
-that the work item's text names. If they are too few for the work, do what fits and say so in
-your notes.
-
-If the model leaves something unclear, you may ask another role instead of guessing. Roles you
-can ask: {{roles}}. Put the question in your result file as
-{"text": "...", "to": "<role>"} in `questions`, and finish; you will be started again with the
-answer. Questions for the owner have no `to`.
+{{> beside}}
 {{skills}}
 
 {{digest}}
-A session lasts at most {{attempt_time}}. Write files as you go, the first ones early, so that nothing
-is lost if the time runs out; you would then go on from your files in a new session.
-When you are done, write to `{{result_path}}`:
-{"status": "finished", "summary": "...", "questions": [], "notes": "...", "delete": [], "lessons": []}
-
-If you learned something a later agent doing similar work should know, and a skill above holds
-that kind of know-how, add it to `lessons` as {"skill": "<skill name>", "text": "one sentence"}.
-The reviewer judges each lesson before it reaches a skill.
-`delete` lists files or folders to remove, relative to the workspace, if you have no tool that deletes.
-or, if the work cannot be done as specified: {"status": "blocked", "reason": "..."}
+{{> ending}}
 ```
 
 ## `hobsmith/templates/code.md`
@@ -3384,29 +3493,11 @@ Read-only reference material: {{references}}.
 
 You may change only: {{writable}}. Never change: {{protected}}.
 Write tests with the code. Your work is judged by: {{checks}}. You may run them yourself.
-Other work running at the same time (do not edit what it is working on):
-{{board}}
-
-New model element ids you may use: {{ids}}. Use no other new ids. These ranges replace any ids
-that the work item's text names. If they are too few for the work, do what fits and say so in
-your notes.
-
-If the model leaves something unclear, you may ask another role instead of guessing. Roles you
-can ask: {{roles}}. Put the question in your result file as
-{"text": "...", "to": "<role>"} in `questions`, and finish; you will be started again with the
-answer. Questions for the owner have no `to`.
+{{> beside}}
 {{skills}}
 
 {{digest}}
-A session lasts at most {{attempt_time}}. Write files as you go, the first ones early, so that nothing
-is lost if the time runs out; you would then go on from your files in a new session.
-When you are done, write to `{{result_path}}`:
-{"status": "finished", "summary": "...", "questions": [], "notes": "...", "lessons": []}
-
-If you learned something a later agent doing similar work should know, and a skill above holds
-that kind of know-how, add it to `lessons` as {"skill": "<skill name>", "text": "one sentence"}.
-The reviewer judges each lesson before it reaches a skill.
-or, if the work cannot be done as specified: {"status": "blocked", "reason": "..."}
+{{> ending}}
 ```
 
 ## `hobsmith/templates/answer.md`
@@ -3704,6 +3795,37 @@ Read the proposal and the findings against the goal; do not take either side's w
   written for the owner to approve or change.
 
 Always give `summary`, one or two sentences on why, naming the finding or the item that decided it.
+```
+
+## `hobsmith/parts/beside.md`
+
+```markdown
+Other work running at the same time (do not edit what it is working on):
+{{board}}
+
+New model element ids you may use: {{ids}}. Use no other new ids. These ranges replace any ids
+that the work item's text names. If they are too few for the work, do what fits and say so in
+your notes.
+
+If the model leaves something unclear, you may ask another role instead of guessing. Roles you
+can ask: {{roles}}. Put the question in your result file as
+{"text": "...", "to": "<role>"} in `questions`, and finish; you will be started again with the
+answer. Questions for the owner have no `to`.
+```
+
+## `hobsmith/parts/ending.md`
+
+```markdown
+A session lasts at most {{attempt_time}}. Write files as you go, the first ones early, so that nothing
+is lost if the time runs out; you would then go on from your files in a new session.
+When you are done, write to `{{result_path}}`:
+{"status": "finished", "summary": "...", "questions": [], "notes": "...", "delete": [], "lessons": []}
+or, if the work cannot be done as specified: {"status": "blocked", "reason": "..."}
+
+`delete` lists files or folders to remove, relative to the workspace, if you have no tool that deletes.
+If you learned something a later agent doing similar work should know, and a skill above holds
+that kind of know-how, add it to `lessons` as {"skill": "<skill name>", "text": "one sentence"}.
+The reviewer judges each lesson before it reaches a skill.
 ```
 
 ## `hobsmith/skills/syscribe-model.md`

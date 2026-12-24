@@ -16,3 +16,4 @@
   - `git-log.txt`: the history of the repository.
 - `screens/`: pictures of `hobsmith web` during that run, 1200 pixels wide: `page-light.png` and `page-dark.png` (1284 high), and `technical-dark.png` (1000 high), the technical view of `PI-DM-002` while its
   second review ran.
+- `planning.md`: where the work items come from, with the plan of this very site and how often it was sent back.
