@@ -19,8 +19,6 @@ acceptance:
   text: "How the pauses are shortened stands in the caption under the log, in half a sentence, or nowhere"
 - id: A4
   text: "Nothing else on the page is changed"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T06:21:54Z
 ---
 
 The button Play the run came with five lines on how the pauses between the lines of the log are shortened. On the first screen of the site that is a hurdle: a visitor wants to press the button and not to read its manual. Something like "A real run: these five minutes play in 20 seconds." says all of it. The lines were printed from 10:05:47 to 10:10:46, which is 299 seconds.
