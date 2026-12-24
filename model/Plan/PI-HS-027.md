@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-027
 name: "The graph: where the work items come from"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -20,6 +20,18 @@ acceptance:
   text: "It tells the plan of this site as it happened: one goal, sent back, once refused by the program in its own words, then eight items; short, and as a case, not as an apology"
 - id: A4
   text: "The page is not longer than before by more than a screen and a half on a computer, and says nothing twice that How it works says"
+evidence:
+- commit: 2cdacf71ac61
+- criterion:
+  - A1
+  - A2
+  - A3
+  - A4
+  path: repo:site/content/graph.md
+- criterion: A1
+  path: repo:site/static/style.css
+- criterion: A4
+  path: repo:hobsmith/checks/shoot.py
 ---
 
 The owner on 24 December 2026: "About the graph, we should also write about how planning items get created". The facts and the case are in `material/planning.md`.
