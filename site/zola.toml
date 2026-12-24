@@ -1,6 +1,6 @@
 base_url = "https://hobsmith.work"
 title = "Hobsmith"
-description = "You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes."
+description = "You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes."
 default_language = "en"
 compile_sass = false
 

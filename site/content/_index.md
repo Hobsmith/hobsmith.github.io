@@ -1,6 +1,6 @@
 +++
 title = "A workshop you give work to"
-description = "You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes."
+description = "You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes."
 weight = 1
 sort_by = "weight"
 
@@ -8,9 +8,11 @@ sort_by = "weight"
 nav = "Start"
 +++
 
-<p class="lede">{{< fact id="F-013 F-004" text="You write down what you want; Hobsmith has agents do it, checks every result with your own tests and a second look, and merges only what passes." /> }} {{< fact id="F-088" text="It is not a chat and not an editor: you come back to finished, reviewed work, or to a clear question." /> }}</p>
+<p class="lede">{{< fact id="F-013 F-004" text="You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes." /> }} {{< fact id="F-088" text="It is not a chat and not an editor: you come back to finished, reviewed work, or to a clear question." /> }}</p>
 
 <p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
+
+The work need not be software: {{< fact id="F-295 F-296 F-297 F-298" text="this page went past two programs and four judges before it was online, and none of it is code" /> }}. [See what each one checks](@/how-it-works.md#when-the-work-is-not-code).
 
 {{< button href="@/demo.md" text="Read the run" /> }} [How it works](@/how-it-works.md)
 
@@ -61,8 +63,8 @@ To build both from their source instead, with a current Rust and a C compiler, f
 A model makes a page or a small application in one go, and that is a fine thing. What comes after is another kind of work: the twentieth change, by a session that knows nothing of the first. It has to know what was decided and why, what must not break, and somebody has to check it.
 {% </fact> %}
 
-{% <fact id="F-118"> %}
-Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.
+{% <fact id="F-118 F-299"> %}
+Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the work. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.
 {% </fact> %}
 
 {% <fact id="F-151 F-160"> %}
