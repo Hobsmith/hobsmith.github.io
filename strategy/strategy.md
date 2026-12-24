@@ -273,13 +273,10 @@ The file names below are for the design item (PI-HS-003) and the page items (PI-
 - Who arrives, from where: the person checking who is behind it, from a footer link. The question:
   "Who made this, and how was this site made?"
 - What they know when they leave: the name and the hob tale, no costume (F-080, F-082); no name of
-  a person stands here or anywhere on the site (F-101); how this site was made: Qwen on the owner's
-  computer with two GeForce RTX 5070 Ti cards, no page written
-  or mended by hand (F-058, F-059, F-065), the same model wrote and judged in separate sessions and
-  the checks are programs (F-060), a person decides what is published (F-061), and the office itself
-  and the material were prepared with Claude — said here, because whoever reads "made by a local
-  model" has a right to know it (F-062); the roles, the workflow and the checks are in the site's
-  own repository (F-064); how to take part (F-077).
+  a person stands here or anywhere on the site (F-101); how this site was made: with Hobsmith, by
+  roles in a workflow (F-374, F-134, F-149), checks that are programs (F-144), judges that did not
+  write the page (F-145, F-146), and a person who decides what is published (F-061); the roles, the
+  workflow and the checks are in the site's own repository (F-064); how to take part (F-077).
 - The one thing they do next: take part, or start.
 
 ### 4.7 The page for addresses that do not exist — `site/404.html`
@@ -343,15 +340,14 @@ The press texts and the answers page use these. Each answer is honest; where it 
   on the whole site, on the start page** (`site/index.html`), one line of its own, near the top. No
   other page uses it; the footer does not carry it.
 - **No name of a person**: no name of a person, and no other private detail, stands on the site or
-  in the texts, except where the owner signs a post of their own (F-101). The About page tells who
-  made the site — the owner, Qwen, Claude — without a personal name. The Syscribe repository address
+  in the texts, except where the owner signs a post of their own (F-101). The About page tells how
+  the site is made without a personal name. The Syscribe repository address
   may stand where it is needed (F-015, F-108); it is the address of the program, not a name.
 - The tale of the hob belongs to the About page, where the name is explained (F-080); it is no
   costume for the other pages (F-082).
-- The footer of every page carries the separate line the brief orders: that this site was written
-  and designed by Qwen, running on the owner's own computer with two GeForce RTX 5070 Ti cards,
-  with a short link to the part of About that tells how it was done (F-065, F-066). That is not the
-  "once" item; it is on every page, by order.
+- The footer of every page carries the separate line the brief orders: that the site is made with
+  Hobsmith, with a short link to the part of About that tells how (F-373). That is not the "once"
+  item; it is on every page, by order.
 
 ## 7. What we never say
 
@@ -372,8 +368,10 @@ The press texts and the answers page use these. Each answer is honest; where it 
   (F-042).
 - Do not name a saving from the local and frontier mixture: it was not measured (F-032, F-097).
 - Say whom it is not for (1.4), in words that make that person nod (F-086).
-- Do not let a page imply the site was made by hand: say Qwen made it (F-058), and that the office
-  and the material were prepared with Claude (F-062). No name of a person stands on the site (F-101).
+- Do not dwell on what made the site beyond Hobsmith (owner, 24 December 2026): name no model, no
+  maker of one and no graphics card, and claim nothing about them. Say how it is made: roles, a
+  workflow, checks by programs, judges that did not write, a person who decides (F-374). No name of
+  a person stands on the site (F-101).
 - Nothing is published by this office: the owner looks at everything and publishes it (F-094). We
   write; the owner decides.
 - The advertising words and the machine tells of the voice rules (§3) never stand on a page.
