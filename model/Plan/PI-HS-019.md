@@ -20,8 +20,10 @@ acceptance:
   text: "It says that it is a real run, and that 563 seconds are shown in about 20"
 - id: A4
   text: "Without a script the page is as it is now"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T05:38:20Z
+questions:
+  - id: Q1
+    text: 'The reviewer of PI-HS-019 asks the owner: The design is good and I would pass it. The button is an outlined control with a quiet note beside it, and it does not compete with the solid ''Read the run''. The log sits in its own box and the page does not move while the lines come. The red loop is the existing drawing, drawn with a pen by stroke-dashoffset. Without the script the page is as before (A4). It does not start alone, stops with the button or Escape, and gives the finished log to those who ask for less motion (A2). The `?at=` hook is documented in design/system.md. I looked at the 1280 light picture of the page without `at`; it is calm and the note reads well. One thing is open and only the owner can decide it: whether A3, ''563 seconds shown in about 20'', may be said, when the lines shown span 299 s. The author wrote the true two-part sentence. I did not run the played states myself. Findings: - [blocking] A3: site/content/_index.md:44: The note says the whole run took 563 seconds and that lines from 10:05:47 to 10:10:46 (299 s) play in about 20. The criterion says ''563 seconds are shown in about 20''. The eight lines span 299 s, so that sentence would be false. The author kept the true wording and left Q1 open. Because: Only the owner can say whether the two-part wording is enough or the criterion should change. The page must not claim more than it shows. Check: Owner answers PI-HS-019 Q1; then the note stays or is reworded.'
+    status: open
 ---
 
 A visitor should see within seconds what Hobsmith does: an agent works, a review judges, it goes back, it is mended, it is merged. The log on the start page has all of it and is read by few.
