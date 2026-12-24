@@ -19,7 +19,7 @@ metadata:
   - facts/**
 name: The announcement and the start page of the organisation
 parent: PI-HS-001
-status: blocked
+status: todo
 ---
 
 Write the two texts that belong together. press/announcement.md is a draft of about 600 words for a blog: what Hobsmith is, whom it is for, why it is needed in the owner's words, the inner and outer loop, how it stands beside the tools people have, and where to begin (https://hobsmith.work/getting-started/ first, then the run at /demo/). It is a draft for the owner, who changes it, signs it and posts it, or does not; what only the owner can say stays open as [owner: …]. No text says which model made the site. press/organisation.md is the start page of the GitHub organisation (https://github.com/Hobsmith): what the organisation holds, the two programs and their repositories, the licence, and a lead to the site — a text leads to a page and does not tell it over again. Both follow the register of facts: every claim a reader may doubt carries a fact id (existing ones where they cover it; a new fact follows the register rules at the head of facts/facts.toml). Checked by hobsmith/checks/pages.py over press/ and facts/.
