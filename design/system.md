@@ -95,7 +95,8 @@ words.
   `extra.nav`, so a new page adds itself, in the order of `weight`. It is made for eight entries:
   Getting started, How it works, The graph, Configuration, The run, Sent back, Questions, About
   (the names the coming pages are meant to take; "The graph" is the owner's), with the weights
-  15, 20, 30, 35, 40, 42, 45, 50. The entries are a
+  15, 20, 30, 35, 40, 42, 45, 50. A page without `extra.nav` is in no row: the specimen
+  (`specimen.md`, weight 99) is not a ninth entry. The entries are a
   list (`ul`) in a `nav` named "The site", so a screen reader says how many there are; the present
   page is the entry with `aria-current="page"`, in ink and underlined, and every entry shows a
   ring of ink when the keyboard is on it. No script.
@@ -106,9 +107,13 @@ words.
   each 44 pixels high for the thumb, beginning at the text's left edge and wrapping onto as many
   rows as they need (two for six entries, three for eight). They no longer scroll sideways: an
   entry cut at the screen's edge read as a fault in the look of the page, not as "more this way"
-  (PI-HS-021). So every entry, the present one too, is in sight without a swipe. The footer carries one short line, on every page: made with
-  Hobsmith, with a link to the program and one to how the site is made on About. It names no
-  model, no maker of one and no graphics card (the owner, 24 December 2026).
+  (PI-HS-021). So every entry, the present one too, is in sight without a swipe, at 390 and at
+  360 pixels alike. Only on a computer window too narrow for the row does the present entry
+  matter: if it lies past about 46 characters from the start, the row begins at its end
+  (`.from-end`), so that entry is in sight; a phone ignores this.
+- **Footer**: one short line, on every page: made with Hobsmith, with a link to the program and
+  one to how the site is made on About. It names no model, no maker of one and no graphics card
+  (the owner, 24 December 2026).
 - **Commands and logs**: a command in running text is monospace inline; a command or a piece of
   output on its own lines is a `pre`. Commands to copy are a fence marked `sh`: one command to a
   line, no word of an address split. On a computer the block reaches to the right of the text
