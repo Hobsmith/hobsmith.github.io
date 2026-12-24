@@ -1,6 +1,7 @@
 # Two models since 24 December 2026 (the owner: "let's start using Claude for some of the development work that takes a lot of time in qwen"):
-# Claude writes and designs; the local model judges, plans and publishes, in the variant that can see pictures (256K context). So nobody
-# judges the work of the own model. Unconfined, because bubblewrap does not work on this Ubuntu.
+# Claude Opus writes and designs, Claude Sonnet reads the pages as art director, newcomer and chief editor, and the local model looks at
+# the pictures, checks the facts, plans and publishes, in the variant that can see pictures (256K context). Nobody judges the work of
+# the own model. Unconfined, because bubblewrap does not work on this Ubuntu.
 [containment.local]
 network = ["127.0.0.1:8080"]
 sandbox = "none"
@@ -60,4 +61,15 @@ context_budget = 120000
 brief_share = 0.3
 attempt_time = "40m"
 silence = "20m"
+attempts = 3
+
+# Judges pages, quickly: a review took the local model six to eleven minutes. Another model than the writer's.
+[profile.reader]
+ecosystem = "claude"
+model = "sonnet"
+containment = "hosted"
+context_budget = 200000
+brief_share = 0.3
+attempt_time = "30m"
+silence = "10m"
 attempts = 3

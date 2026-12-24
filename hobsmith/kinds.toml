@@ -264,7 +264,7 @@ limit = { visits = 3, on = "art-director" }
 # The art director looks at the pictures and judges the design.
 [kind.page.workflow.node.art-director]
 role = "art-director"
-profile = "editor"
+profile = "reader"
 template = "templates/art-direct.md"
 changes = false
 on = { pass = "facts", revise = "designer", owner = "hold" }
@@ -280,7 +280,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.page.workflow.node.newcomer]
 role = "newcomer"
-profile = "editor"
+profile = "reader"
 template = "templates/newcomer.md"
 changes = false
 on = { pass = "editor", revise = "writer", owner = "hold" }
@@ -288,7 +288,7 @@ limit = { visits = 3, on = "arbiter" }
 
 [kind.page.workflow.node.editor]
 role = "chief-editor"
-profile = "editor"
+profile = "reader"
 template = "templates/edit.md"
 changes = false
 on = { pass = "land", revise = "writer", owner = "hold" }
