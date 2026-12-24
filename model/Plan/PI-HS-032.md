@@ -20,6 +20,9 @@ metadata:
 name: Close the open findings of the review of PI-HS-007
 parent: PI-HS-001
 status: todo
+evidence:
+  - path: repo:site/content/demo.md
+    rationale: 'Looked at again and left as it is: the brief wins over A5 of PI-HS-007, answered in PI-HS-007#Q2'
 ---
 
 The review of PI-HS-007 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
