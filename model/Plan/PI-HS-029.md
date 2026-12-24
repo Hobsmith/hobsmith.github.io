@@ -22,6 +22,8 @@ acceptance:
   text: "The start page is not longer than before by more than half a screen; what is more belongs to How it works"
 - id: A5
   text: "No page says any more that the work is code where it can be any"
+claimedBy: hobsmith
+claimedAt: 2026-12-24T07:15:26Z
 ---
 
 The owner on 24 December 2026: "But wait we may not only use this for coding how does that work then?" So the pages do not answer that, and a reader who is no developer leaves. The facts and the case are in `material/not-only-code.md`.
