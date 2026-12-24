@@ -33,7 +33,7 @@ questions:
 type: PlanningItem
 id: PI-HS-020
 name: "A page: the graph under it"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -55,6 +55,21 @@ acceptance:
   text: "It says what it means for regulated work, cars as the example, and says plainly what is not claimed; it says for whom a model like this is too much"
 - id: A6
   text: "The start page has at most three sentences on it in The work after the first page, with the link, and nothing is told twice"
+evidence:
+  - commit: 3abdfde01ed0
+  - criterion:
+    - A1
+    - A2
+    - A3
+    - A4
+    - A5
+    path: repo:site/content/graph.md
+  - criterion: A1
+    path: repo:site/content/how-it-works.md
+  - criterion: A3
+    path: repo:facts/facts.toml
+  - criterion: A6
+    path: repo:site/content/_index.md
 ---
 
 The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
