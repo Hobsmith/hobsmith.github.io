@@ -24,8 +24,10 @@ acceptance:
   text: "It says what it means for regulated work, cars as the example, and says plainly what is not claimed; it says for whom a model like this is too much"
 - id: A6
   text: "The start page has at most three sentences on it in The work after the first page, with the link, and nothing is told twice"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T01:07:47Z
+questions:
+  - id: Q1
+    text: 'The reviewer of PI-HS-020 asks the owner: The page is good to look at and to read. The figure is upright on the phone, and its words are in the page''s own faces. The margin line leads into it, the hollow handoff point is clear, and red is not used where nothing was sent back. The command table and the word-for-word answer read like a file and not like decoration. Keep all of that. A1 to A3, A5 and A6 hold on what I saw. One thing is left that only the owner can decide: A4 needs links to at least three neighbours, and the checker forbids the addresses. The owner answers PI-HS-020#Q1. The long lines of the impact output scroll sideways on the phone, which is acceptable for a code block. Findings: - [blocking] site/content/graph.md:Others give agents a graph as well: A4 is not met: the five neighbours (GraphRAG, CodexGraph, RepoGraph, LocAgent, Beads) are named in plain text with no links; the acceptance wants at least three. The author is right that pages.py refuses arxiv.org and github.com/steveyegge, and PI-HS-020#Q1 asks the owner to allow them and is still open. Because: Only the owner can change which outside addresses the site may link to. The author must not weaken the check, and the criterion cannot be called met without the links. Check: After the owner answers PI-HS-020#Q1, make the names links and run python3 hobsmith/checks/pages.py; grep the section for three or more href values.'
+    status: open
 ---
 
 The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
