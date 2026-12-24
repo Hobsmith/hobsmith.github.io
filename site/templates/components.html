@@ -12,9 +12,10 @@
     line's weight, no gaps: the line comes down, turns out to the right and up,
     crosses itself and goes on down. A paper stroke the width of the margin gap
     opens the ink line for just the loop's height; the red loop fills it and the
-    ink resumes where the red ends. -#}
+    ink resumes where the red ends. The classes `gap` and `pen` are for the
+    start page's run played (copy.js), which draws the red as a pen would. -#}
 {%- component logline(text, back=false) -%}
-<div class="logline{% if back %} back{% endif %}">{% if back %}<svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>{% endif %}<code>{{ text }}</code></div>
+<div class="logline{% if back %} back{% endif %}">{% if back %}<svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>{% endif %}<code>{{ text }}</code></div>
 {%- endcomponent logline -%}
 {#- A note: something true that stands beside the text, not in it. -#}
 {%- component note(title="") -%}
