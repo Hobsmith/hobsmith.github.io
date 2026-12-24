@@ -98,7 +98,7 @@ for p, g in seen.items():
     for v, at in g.links:
         if (v + "/").startswith(BASE + "/"): v = v[len(BASE):] or "/"
         if re.match(r"(https?:|mailto:)", v):
-            if not re.match(r"https://(github\.com/(Hobsmith|sjames/syscribe|sjames)\b|sjames\.github\.io/syscribe|hobsmith\.(work|github\.io)|www\.apache\.org|opencode\.ai|rustup\.rs|git-scm\.com|www\.getzola\.org)", v): fault(at, f"links to `{v}`; ask for it if the page needs it")
+            if not re.match(r"https://(github\.com/(Hobsmith|sjames/syscribe|sjames)\b|sjames\.github\.io/syscribe|hobsmith\.(work|github\.io)|www\.apache\.org|opencode\.ai|rustup\.rs|git-scm\.com|www\.getzola\.org|arxiv\.org/abs/\d{4}\.\d{5}$|github\.com/steveyegge/beads$)", v): fault(at, f"links to `{v}`; ask for it if the page needs it")
             continue
         f, _, frag = v.partition("#"); f = f.split("?")[0]
         if f.startswith("/"): target = SITE + f

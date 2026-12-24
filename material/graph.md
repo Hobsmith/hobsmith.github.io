@@ -24,6 +24,7 @@ requirements, decisions, architecture and tests beside it.
 ## A program reads it, and no model
 
 What follows from the graph is computed. The same question gets the same answer, it costs no tokens, and it takes milliseconds. Of Hobsmith's own model, on 24 December 2026: 270 elements, among them 41 requirements, 51 decisions, 41 test cases and 108 work items. Measured on a desktop computer: to check all of it 0.16 seconds; to say what depends on one requirement 0.015 seconds.
+Later that day, when it had caught up with the program: 308 elements, among them 54 requirements, 51 decisions, 56 test cases, 108 work items and 29 parts of the architecture; the times were the same.
 
 | Asked | Command |
 |---|---|
@@ -80,4 +81,4 @@ There the trace is asked for: from requirement to test and back, kept up to date
 
 **Never say:** that Hobsmith or a product made with it is certified, qualified, compliant or safe; that a trace proves that the software is right. A trace shows what was asked, what was done and what was checked. Whether that is enough is judged by people. Hobsmith itself has no qualification.
 
-**Be honest about our own model:** it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet. That is being mended.
+**Be honest about our own model.** In the morning of 24 December 2026 this stood here: it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet. Since then: it has 54 requirements, of which the owner has approved 21; the 13 newest are linked with the tests that run at every change. The rest is still to be reviewed.
