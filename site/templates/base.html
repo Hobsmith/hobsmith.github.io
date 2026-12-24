@@ -28,8 +28,10 @@
 <header class="site-head">
   <a class="brand" href="{{ get_url(path="@/_index.md") }}"><img class="brand-hob" src="{{ get_url(path="mark.svg") }}" alt="">Hobsmith</a>
   {% set sec = get_section(path="_index.md") %}
-  {#- How far the present entry reaches from the row's start, in characters, with 3 for each gap. A phone shows about 50 from the start;
-      one that reaches further begins the row at its end, so that the present entry is in sight without a script. -#}
+  {#- How far the present entry reaches from the row's start, in characters, with 3 for each gap. This matters only on a computer
+      window too narrow for the row, where it scrolls: an entry that reaches past 46 begins the row at its end, so that it is in
+      sight without a script. On a phone (640 pixels and less) the entries wrap and the style sheet ignores `from-end`, so every
+      entry is in sight at any width and any size of type (PI-HS-021; seen at 360 pixels, PI-HS-026). -#}
   {% set entries = [] %}{% set reach = 0 %}{% set_global upto = 0 %}
   {%- for p in sec.pages %}{% if p.extra.nav %}{% set_global entries = [...entries, p] %}{% set_global upto = upto + (p.extra.nav | length) + 3 %}{% if p.permalink == current_url %}{% set_global reach = upto %}{% endif %}{% endif %}{% endfor %}
   <nav aria-label="The site"{% if reach > 46 %} class="from-end"{% endif %}>
