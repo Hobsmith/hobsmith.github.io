@@ -44,7 +44,32 @@ metadata:
   - facts/**
 name: The demonstration page
 parent: PI-HS-001
-status: todo
+status: done
+evidence:
+  - commit: 60a7c8eda650
+  - criterion:
+    - A1
+    - A3
+    - A4
+    - A6
+    path: repo:site/content/demo.md
+  - criterion: A1
+    path: repo:material/demo/drive.log
+  - criterion: A2
+    path: repo:facts/facts.toml
+  - criterion:
+    - A2
+    - A7
+    path: repo:hobsmith/checks/pages.py
+  - criterion: A3
+    path: repo:site/static/img/run-web-light.png
+  - criterion: A4
+    path: repo:material/demo/history-1.txt
+  - criterion: A6
+    path: repo:site/templates/base.html
+  - commit: 60a7c8eda650
+    criterion: A5
+    rationale: The page says the site was made the same way, by Hobsmith, but does not say 'with one local model', because material/brief.md now says the site names no model. This waits on the owner's answer to PI-HS-007#Q2.
 ---
 
 Write and design the demonstration page, site/content/demo.md. Its job is the strategy's: the real run of 23 December 2026, told from the material only. Work from the strategy, the register of facts, the look of the site and the pages already written (made by the items before this one). What a person wrote (REQ-DM-001.md and PI-DM-001.md) and what came after, done without them by one local model, qwen4-35b, on a desktop computer with two graphics cards of 16 GB each: 563 seconds, two merged results (material/demo/drive.log). The work item no person wrote, PI-DM-002.md, made by the workflow of a remark the first review left open; its first result was sent back by the review, the second was merged. The code the agent wrote, count.py and test_count.py, with all 11 tests passing, one of them standing there before. Tell the failed starts too, as material/README.md and history-1.txt tell them: the sandbox did not work on this Ubuntu, and then the test had hidden the settings of OpenCode. Real pieces of the run stand on the page - excerpts of the drive log, the histories, the merged result messages with their evidence, the screenshots from material/screens/ - copied to site/static/img/ where used, each with a caption saying what to look at and alt text; never make up output. Say that the pages the visitor is reading were made the same way, by Hobsmith, with one local model. Every number and claim a reader may doubt carries its fact to a fact quoting material/ word for word; private paths stay out. The site is made with Zola: the words are Markdown in site/content/, the form is in site/templates/ and site/static/ (the skill `zola`). The navigation comes from the pages themselves: this page has `[extra] nav` and a `weight`, and nothing is added to other pages. The code of Hobsmith is not public yet (the brief, "In this order"): no link to it, and nothing that a reader could only do with it. Run python3 hobsmith/checks/pages.py yourself before you finish.
