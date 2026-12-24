@@ -48,6 +48,10 @@ The last line prints both versions. Syscribe must be 0.67 or newer; the older 0.
 
 Create a git repository and Hobsmith's layout in it.
 
+{% <fact id="F-352 F-353 F-354"> %}
+Know first what the agent may touch. Claude Code and Copilot CLI write only in their workspace and have no shell; Hobsmith runs the checks for them. OpenCode, Pi, Antigravity and Muse Code run without a sandbox and can do whatever you can do on this machine, so give them a computer that holds nothing else of value.
+{% </fact> %}
+
 ```sh
 git init demo && cd demo
 hobsmith init --name Demo --prefix DM
@@ -67,10 +71,6 @@ hobsmith check
 ```
 
 {{< fact id="F-334" text="It says “configuration ok”, or what is missing." /> }}
-
-{% <fact id="F-337 F-317 F-039"> %}
-On Ubuntu it may name the sandbox: Ubuntu's AppArmor keeps `bwrap` from confining the agent. There are two ways out. One is an AppArmor profile that grants `userns` to `/usr/bin/bwrap`, so the agent stays confined. The other is `sandbox = "none"` in `hobsmith/profiles.toml`: then nothing confines the agent, and it can do whatever you can do on this machine. Run `hobsmith check` again until it says "configuration ok".
-{% </fact> %}
 
 {% <fact id="F-069 F-335 F-093"> %}
 Everything else that can be set lives in text files, and there are many. You need none of them now. When you do, start your coding agent in `demo` and tell it to run `hobsmith guide setup` and set up the project with you; doing it by hand means reading the same text and writing the files yourself.
