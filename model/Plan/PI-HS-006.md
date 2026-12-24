@@ -34,6 +34,8 @@ metadata:
 name: Getting started
 parent: PI-HS-001
 status: todo
+claimedBy: hobsmith
+claimedAt: 2026-12-24T03:16:47Z
 ---
 
 What a stranger met on this way stands in `material/start.md`, and the commands in `material/readme.md`: they are newer than what this text and other material say, and come first where they differ.
