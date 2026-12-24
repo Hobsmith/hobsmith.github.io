@@ -20,8 +20,6 @@ acceptance:
   text: "It tells the plan of this site as it happened: one goal, sent back, once refused by the program in its own words, then eight items; short, and as a case, not as an apology"
 - id: A4
   text: "The page is not longer than before by more than a screen and a half on a computer, and says nothing twice that How it works says"
-claimedBy: hobsmith
-claimedAt: 2026-12-24T05:43:27Z
 ---
 
 The owner on 24 December 2026: "About the graph, we should also write about how planning items get created". The facts and the case are in `material/planning.md`.
