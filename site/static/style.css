@@ -90,7 +90,8 @@
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-size:var(--fs-body);line-height:var(--lh-text);
   hanging-punctuation:first;font-kerning:normal}
-p{text-wrap:pretty;margin:0 0 var(--s4)}
+p,li{text-wrap:pretty}
+p{margin:0 0 var(--s4)}
 a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:0.18em}
 a:hover{text-decoration-thickness:2px}
 strong{font-weight:700}
@@ -380,6 +381,19 @@ code.keep{white-space:nowrap}
   .skill-apart .remark{margin:0;padding-top:var(--s3)}
 }
 
+/* ---------- the questions of a page, under its lede (Questions, PI-HS-008) ----------
+   A stranger comes with one question: all of them stand here, grouped by the page's
+   sections, each a link to its answer. The group's name in the serif's italic, quiet,
+   as the words about a figure; the questions in ink with their underline. */
+.contents{margin:0 0 var(--s6)}
+.contents ul{list-style:none;margin:0;padding:0}
+.contents > ul > li + li{margin-top:var(--s4)}
+.contents-group{display:block;font-family:var(--serif);font-style:italic;color:var(--quiet);margin-bottom:var(--s1)}
+/* seventeen links in a row: their underline a hairline, so the list reads as words and not as rules */
+.contents li li a{display:block;padding:var(--s1) 0;line-height:1.35;text-wrap:pretty;text-decoration-thickness:1px}
+.contents li li a:hover{text-decoration-thickness:2px}
+h3[id]{scroll-margin-top:var(--s4)}
+
 /* ---------- notes ---------- */
 .note{margin:var(--s4) 0;padding:var(--s3) var(--pad-block);background:var(--surface);border-radius:3px}
 .note>*:last-child,.note>*:last-child>*:last-child{margin-bottom:0}
@@ -513,6 +527,9 @@ ol.steps>li>pre,ol.steps>li>.logline{margin-bottom:var(--s3)}
   ol.steps>li>pre{white-space:pre;text-indent:0}
   /* a command in a heading keeps the heading's weight in the line: a step smaller */
   h3 code{font-size:0.85em}
+  /* a question of the list is a place for the thumb: a one-line one is 44 pixels high */
+  .contents li li a{padding:calc((var(--touch) - 1.35em) / 2) 0}
+  .contents{margin-bottom:var(--s5)}
   /* the table keeps its columns apart: a cell's text may not run into the next */
   th:nth-child(1),td:nth-child(1){width:24%}
   th:nth-child(2),td:nth-child(2){width:26%}

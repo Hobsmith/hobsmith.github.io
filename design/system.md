@@ -218,6 +218,16 @@ words.
   with a hairline of the edge, so it reads as a picture and not as the page; on the dark page the
   mat is the step between the dark paper and the light picture. Its `alt` says what the picture
   shows, the caption what to see in it.
+- **The questions of a page** (on Questions, `.contents`, PI-HS-008): a stranger comes with one
+  question, so every question stands under the lede, before the first answer, grouped as the page
+  is, each a link to its answer. The group's name in the serif's italic, quiet, as the words about a
+  figure; the questions in the sans at the body size, in ink, with a hairline underline (seventeen
+  links of the usual weight read as rules), 4 pixels apart, 24 between groups; on the phone each is
+  44 pixels high for the thumb. The page asks for it with `contents = true` in `[extra]` and ends its
+  lede with `<!-- more -->`; `templates/page.html` builds the list from the page's own headings
+  (h2 the groups, h3 the questions), so a new question adds itself. A `nav` named "The questions on
+  this page", lists in lists, no numbers: the questions are no sequence. A command to copy in an
+  answer is a block of its own, as everywhere, not code in the sentence.
 - **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
 - **A step of a procedure**: an ordered list (`ol.steps`) with the step numbers in the monospace
   face at the left, quiet, at the small size (16 px) and on the baseline of the step's first line;
