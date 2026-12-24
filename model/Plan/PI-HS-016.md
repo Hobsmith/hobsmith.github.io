@@ -16,7 +16,11 @@ metadata:
   - design/**
 name: Close the open findings of the review of PI-HS-015
 parent: PI-HS-001
-status: todo
+status: done
+evidence:
+- commit: 1e8e32172e20
+- criterion: A1
+  path: repo:design/system.md
 ---
 
 The review of PI-HS-015 passed and its result is merged, with these findings open. Close each one, or say in the result why it should stay as it is:
