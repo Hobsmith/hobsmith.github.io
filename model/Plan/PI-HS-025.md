@@ -15,6 +15,8 @@ acceptance:
   text: "The page The graph says what is not claimed (no qualification, nothing certified or safe because of it, people judge whether a trace is enough) and nothing of how far Hobsmith's own model is approved or linked"
 - id: A2
   text: "Nothing else on the page is changed, and no other page says such numbers of Hobsmith's own model"
+claimedBy: hobsmith
+claimedAt: 2026-12-24T05:07:15Z
 ---
 
 In `site/content/graph.md`, near the end, take out the sentences from "Hobsmith's own model is no such record yet." to "the rest is still to be reviewed." with their facts, if no other page uses them. The two sentences before them stay word for word.
