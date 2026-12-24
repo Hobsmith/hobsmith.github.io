@@ -2,7 +2,8 @@
 name: page-copy
 description: "How a page is built that people read"
 for:
-  roles: ["writer", "chief-editor"]
+  authors: ["writer"]
+  judges: ["chief-editor"]
 ---
 
 ## Use when
@@ -11,11 +12,20 @@ You write or judge a page of the site.
 
 ## Steps
 
-**Before the first word**, answer in your notes: who arrives, from where, what they believe now, what they should believe after, what they do next. One answer to each.
+- **Before the first word**, answer in your notes: who arrives, from where, what they believe now, what they should believe after, what they do next. One answer to each.
+- Try at least eight headlines in your notes, of different kinds: what it does; what you no longer do; the moment when you come back in the morning; what is odd about it. Throw away the first three; everyone has those.
+- When the page is written, go through "What sends a page back" with it, section by section, and mend what you find.
+
+## Judge by
+
+- Read only the headings, from the top. If they do not tell the story, that is a finding.
+- Go through "What sends a page back", section by section. Quote the passage and give the better version in the finding.
+- Point at each section and say which question it answers. One for which you cannot goes.
+
+## How a page is built
 
 **The first screen** answers three questions in ten seconds: what is it, is it for me, what do I get.
 - The headline says what happens, in at most ten words, and could not stand above another product. A line below says what it is, in words the reader has already. Then the one thing to do next, and a proof: real output or a real picture.
-- Try at least eight headlines in your notes, of different kinds: what it does; what you no longer do; the moment when you come back in the morning; what is odd about it. Throw away the first three; everyone has those.
 
 **Further down**, each section answers the question that the one before has raised. Usually: show me → how does it do that → why should I trust it → how do I start. Do not put "Features" there: a list of properties answers no question.
 - A heading says the point, so that someone who reads only the headings gets the story. "A second agent looks for faults", not "Quality assurance".
@@ -29,10 +39,17 @@ You write or judge a page of the site.
 
 **For search engines and for sharing**: a `<title>` of at most 60 characters with the point first, and a description of at most 155 that a person would click on. `og:title`, `og:description`, `og:image`.
 
+## What sends a page back
+
+These slip through because every single sentence is true. The writer looks for them before the end, and the chief editor blocks for each of them.
+
+- A section that opens by saying its own heading again. The first sentence has to bring something new.
+- A paragraph that has to be read twice: more than two names or things to hold in mind at once, or "it" that could be two of them. Split it, name them, or tell it in the order in which it happened.
+- A page that says everything it knows. Take each paragraph away in your mind; if the reader misses nothing for the job of this page, it goes, or moves to where it is needed.
+- A section that answers no question that the one before has raised, and a sentence that is there because pages like this have it.
+
 ## Check before finishing
 
-- Read only the headings, from the top. Do they tell the story?
-- Point at each section and say which question it answers. Remove the one for which you cannot.
-- Is there a sentence that is there because pages like this have it? Remove it.
+- The headings alone, read from the top, tell the story.
 
 ## Lessons
