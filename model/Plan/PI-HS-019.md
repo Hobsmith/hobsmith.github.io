@@ -20,6 +20,8 @@ acceptance:
   text: "It says that it is a real run, and that 563 seconds are shown in about 20"
 - id: A4
   text: "Without a script the page is as it is now"
+claimedBy: hobsmith
+claimedAt: 2026-12-24T05:35:22Z
 ---
 
 A visitor should see within seconds what Hobsmith does: an agent works, a review judges, it goes back, it is mended, it is merged. The log on the start page has all of it and is read by few.
