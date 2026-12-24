@@ -14,6 +14,30 @@ nav = "Start"
 
 {{< button href="@/demo.md" text="Read the run" /> }} [How it works](@/how-it-works.md)
 
+<div class="install">
+<details id="install">
+<summary><span class="install-what">{{< fact id="F-189" text="Install Hobsmith and Syscribe, no compiler needed" /> }}</span> <span class="install-for">{{< fact id="F-188" text="for Linux on x86-64" /> }}</span></summary>
+
+{% <fact id="F-141 F-142 F-190 F-013"> %}
+You need git 2.40 or newer, curl, and one of the agents, set up with a model. Hobsmith and [Syscribe](https://github.com/sjames/syscribe), which it needs, are one file each:
+
+```sh
+mkdir -p ~/.local/bin && cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe && cd -
+syscribe --version && hobsmith --version
+```
+
+"Not found"? Put `~/.local/bin` on your PATH, or log in anew.
+{% </fact> %}
+
+{% <fact id="F-143"> %}
+To build both from their source instead, with a current Rust and a C compiler, follow [the README](https://github.com/Hobsmith/hobsmith#install).
+{% </fact> %}
+</details>
+</div>
+
 <figure>
 {{< logline text="PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)" /> }}
 {{< logline text="PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)" /> }}
@@ -110,18 +134,8 @@ Each step of the workflow names the model that does it: a local one for the many
 Read [the run](@/demo.md): what `hobsmith drive` printed, from the start to the end.
 {% </fact> %}
 
-{% <fact id="F-123 F-013 F-142 F-141 F-143"> %}
-Get the code at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), under the Apache License 2.0. Hobsmith and [Syscribe](https://github.com/sjames/syscribe), which it needs, are one file each to download; you need Linux, git 2.40 or newer, and one of the agents, set up with a model:
-
-```sh
-mkdir -p ~/.local/bin && cd ~/.local/bin
-curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
-curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
-chmod +x syscribe && cd -
-syscribe --version && hobsmith --version   # "not found"? Put ~/.local/bin on your PATH, or log in anew
-```
-
-To build both from their source instead, with a current Rust and a C compiler, follow [the README](https://github.com/Hobsmith/hobsmith#install).
+{% <fact id="F-123"> %}
+Read the code at [github.com/<wbr>Hobsmith/<wbr>hobsmith](https://github.com/Hobsmith/hobsmith), under the Apache License 2.0.
 {% </fact> %}
 
 {% <fact id="F-125 F-064"> %}

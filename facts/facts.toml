@@ -1196,3 +1196,27 @@ id = "F-186"
 claim = "In the morning of 24 December 2026, Hobsmith's own model had 41 requirements, of which the owner had approved 8, and its test cases were not linked with the real tests."
 source = "material/graph.md"
 quote = "In the morning of 24 December 2026 this stood here: it has 41 requirements, of which the owner has approved 8, and its test cases are not linked with the real tests yet."
+
+[[fact]]
+id = "F-187"
+claim = "In one test run in a clean Ubuntu, the README's commands had both programs there in ten seconds."
+source = "material/start.md"
+quote = "in the same clean Ubuntu, the README's commands had both programs there in ten seconds"
+
+[[fact]]
+id = "F-188"
+claim = "The downloaded programs of the README are for x86-64."
+source = "material/readme.md"
+quote = "are one program each; for x86-64:"
+
+[[fact]]
+id = "F-189"
+claim = "Installing the downloaded programs needs no Rust and no compiler."
+source = "material/start.md"
+quote = "no Rust and no compiler"
+
+[[fact]]
+id = "F-190"
+claim = "Needed before the install are git and curl, and an agent that is set up with a model."
+source = "material/start.md"
+quote = "Needed before are git and curl, and an agent that is set up with a model"
