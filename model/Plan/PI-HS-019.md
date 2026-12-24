@@ -17,7 +17,7 @@ acceptance:
 - id: A2
   text: "It never starts by itself, can be stopped and played again, and works with the keyboard; whoever has asked for less motion gets the finished log at once"
 - id: A3
-  text: "It says that it is a real run, and that 563 seconds are shown in about 20"
+  text: "It says that it is a real run, how long the whole run took, and which part of it plays in how many seconds; each number is true"
 - id: A4
   text: "Without a script the page is as it is now"
 questions:
