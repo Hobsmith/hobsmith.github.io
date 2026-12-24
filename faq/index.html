@@ -85,25 +85,17 @@
 <h3 id="what-do-i-need">What do I need?</h3>
 <div data-fact="F-142 F-311 F-188"><p>Linux on x86-64, git 2.40 or newer, curl, and a coding agent that is set up with a model. You need no Rust and no compiler: Hobsmith and Syscribe are one downloaded file each.</p>
 </div>
-<div data-fact="F-013 F-331 F-067"><p>Syscribe is the program that keeps your requirements and work items, and Hobsmith takes its work from it. It must be version 0.67 or newer; the older 0.66.0 is not enough. This installs the newest:</p>
+<div data-fact="F-013 F-331 F-067"><p>Syscribe is the program that keeps your requirements and work items, and Hobsmith takes its work from it. It must be version 0.67 or newer; the older 0.66.0 is not enough.</p>
 </div>
-<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
-curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
-chmod +x syscribe &amp;&amp; cd -
-syscribe --version
-</code></pre>
-<div data-fact="F-313 F-143 F-314 F-068"><p>If the shell says “not found”, put <code>~/.local/bin</code> on your <code>PATH</code>, or log in anew. On a machine that is not x86-64, build it from its source with a current Rust and a C compiler:</p>
-<pre><code data-lang="sh">cargo install --locked --git https://github.com/sjames/syscribe --tag v0.67.1 syscribe
-</code></pre>
-<p>Hobsmith has not been tried on Windows or macOS.</p>
+<div data-fact="F-143 F-068"><p>On a machine that is not x86-64, build both from their source with a current Rust and a C compiler. Hobsmith has not been tried on Windows or macOS.</p>
 </div>
-<p><a href="https://hobsmith.work/getting-started/">Getting started</a> installs Hobsmith beside it and takes you to a first merged result.</p>
+<p><a href="https://hobsmith.work/getting-started/#install-the-two-programs">Getting started</a> installs both, one command after the other, and takes you to a first merged result.</p>
 <h3 id="on-ubuntu-the-sandbox-does-not-start-what-do-i-do">On Ubuntu the sandbox does not start. What do I do?</h3>
-<div data-fact="F-359 F-360"><p>After <code>hobsmith init</code> nothing stops: <code>init</code> sets up no bubblewrap, so <code>hobsmith check</code> says nothing of a sandbox on Ubuntu. The stop comes only once you set <code>sandbox = "bwrap"</code>.</p>
+<div data-fact="F-359 F-360"><p>After <code>hobsmith init</code> nothing stops: <code>init</code> sets up no bubblewrap, so <code class="keep">hobsmith check</code> says nothing of a sandbox on Ubuntu. The stop comes only once you set <code>sandbox = "bwrap"</code>.</p>
 </div>
 <div data-fact="F-352 F-353 F-361"><p><strong>Know how your agent runs before your first item.</strong> Claude Code and Copilot CLI write in their workspace only and have no shell; Hobsmith runs the checks. OpenCode, Pi, Antigravity and Muse Code run without a sandbox: they can do whatever you can do on this machine, and <code>init</code> says so when it sets one of them up.</p>
 </div>
-<div data-fact="F-039 F-357 F-358 F-322"><p>To confine OpenCode, set <code>sandbox = "bwrap"</code> and give bubblewrap (<code>bwrap</code>) an AppArmor profile that grants it <code>userns</code>. Without that profile, Ubuntu’s AppArmor forbids what bubblewrap needs, so the run stops with “OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine”, and <code>hobsmith check</code> names it.</p>
+<div data-fact="F-039 F-357 F-358 F-322"><p>To confine OpenCode, set <code>sandbox = "bwrap"</code> and give bubblewrap (<code>bwrap</code>) an AppArmor profile that grants it <code>userns</code>. Without that profile, Ubuntu’s AppArmor forbids what bubblewrap needs, so the run stops with “OpenCode runs only inside bubblewrap, and bubblewrap does not work on this machine”, and <code class="keep">hobsmith check</code> names it.</p>
 </div>
 <div data-fact="F-357 F-039 F-041 F-326"><p>The other way out is <code>sandbox = "none"</code> in <code>hobsmith/profiles.toml</code>. <strong>Know what it means before you set it:</strong> nothing confines the agent. It can do whatever you can do on that machine, use every sign-in and key stored there, and reach your network at home. <code>hobsmith check</code> warns about it each time.</p>
 </div>
@@ -137,7 +129,7 @@ syscribe --version
 <h3 id="does-anything-leave-my-computer">Does anything leave my computer?</h3>
 <div data-fact="F-034 F-033"><p>Only what you send to a hosted model. Hobsmith is not a hosted service: there is no account, and it sends nothing to its author. What goes to a hosted model leaves the machine; with <code>containment = ["local"]</code>, a kind of work is kept to local models.</p>
 </div>
-<div data-fact="F-356 F-039 F-353 F-041 F-043"><p>In the sandbox (<code>sandbox = "bwrap"</code>), an agent reaches only the hosts you name in <code>hobsmith/profiles.toml</code>, such as your own model server. Without the sandbox it reaches whatever you can reach, and OpenCode, Pi, Antigravity and Muse Code run without one after <code>hobsmith init</code>. The page of <code>hobsmith web</code> decides in your name. It listens on this machine only, and its address holds a token: do not pass that address on.</p>
+<div data-fact="F-356 F-039 F-353 F-041 F-043"><p>In the sandbox (<code>sandbox = "bwrap"</code>), an agent reaches only the hosts you name in <code>hobsmith/profiles.toml</code>, such as your own model server. Without the sandbox it reaches whatever you can reach. The page of <code>hobsmith web</code> decides in your name. It listens on this machine only, and its address holds a token: do not pass that address on.</p>
 </div>
 <h3 id="you-let-ai-run-commands-on-my-machine-what-stops-one-mistake-from-ruining-my-week">You let AI run commands on my machine. What stops one mistake from ruining my week?</h3>
 <div data-fact="F-352 F-039 F-006 F-007 F-008"><p>Claude Code and Copilot CLI write in their workspace only and have no shell. OpenCode with <code>sandbox = "bwrap"</code> is confined to its workspace and to the hosts you name. The workspace is a clone, so a bad result stays on its branch. The agent cannot change the rules that judge it, and Hobsmith pushes nothing to a shared remote on its own.</p>
@@ -169,7 +161,7 @@ reserved = [&quot;plan.approve&quot;, &quot;adr.accept&quot;]
 <h3 id="my-agent-makes-an-app-in-one-go-why-would-i-need-this">My agent makes an app in one go. Why would I need this?</h3>
 <div data-fact="F-117 F-118"><p>Not to make it; to keep it going. Making a page or an application in one go is a fine thing. Keeping it going is another kind of work: the twentieth change is made by a session that knows nothing of the first, and it has to know what was decided and why, what must not break, and somebody has to check it.</p>
 </div>
-<div data-fact="F-118"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the code. Hobsmith is the process: who does what, what is checked, how often it may be tried again, and when a person is asked.</p>
+<div data-fact="F-118 F-299"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the work. Hobsmith is the process: who does what, what is checked, how often it may be tried again, and when a person is asked.</p>
 </div>
 <h3 id="how-is-it-different-from-a-chat-with-a-coding-agent">How is it different from a chat with a coding agent?</h3>
 <div data-fact="F-088 F-073"><p>In a chat you watch; here you write down what you want and come back to finished, reviewed work, or to a clear question. For quick changes with you at the keyboard, a chat with a coding agent is better, and Hobsmith is not meant for them.</p>
