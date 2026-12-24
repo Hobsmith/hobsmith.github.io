@@ -12,7 +12,7 @@ questions:
 type: PlanningItem
 id: PI-HS-018
 name: "Install it from the first screen"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -28,6 +28,22 @@ acceptance:
   text: "The commands are word for word those of material/readme.md; the button says that it has copied; without a script the commands can be selected as before"
 - id: A3
   text: "On a phone the first screen shows that one can install it, and the page is no longer than before"
+evidence:
+  - commit: 86d1a6e43880
+  - criterion:
+    - A1
+    - A2
+    path: repo:site/content/_index.md
+  - criterion: A1
+    path: repo:site/templates/index.html
+  - criterion:
+    - A1
+    - A2
+    path: repo:site/static/copy.js
+  - criterion: A2
+    path: repo:material/readme.md
+  - criterion: A3
+    path: repo:site/static/style.css
 ---
 
 Both programs are there in ten seconds (`material/start.md`), and the start page tells it at its very end. Bring it up. The commands are long: find a form in which they do not push the log with the red loop out of sight, such as a quiet block that opens, or one line that stands for them. What moves up goes from the end of the page; nothing is told twice.
