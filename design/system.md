@@ -114,8 +114,8 @@ words.
   column, up to the window's edge less 24 pixels, in a mono a step under the log's (0.78 rem), so
   `curl -fL` and its whole address stand on one line at 1280; a longer command goes on below, only
   at a space, set in by two characters (`text-indent: 2ch each-line hanging`), and is copied as the
-  one line it is. The only place where something leaves the column, because an address cut off or
-  split cannot be checked. On the phone the block keeps the column and scrolls sideways. A run is a sequence in time, so a log is shown as lines
+  one line it is. One of two places where something leaves the column, because an address cut off or
+  split cannot be checked; the other is the remarks beside a file taken apart, below. On the phone the block keeps the column and scrolls sideways. A run is a sequence in time, so a log is shown as lines
   (`.logline`), numbers aligned. A line where work was sent back is `.logline.back`: the words in
   red of the correction, and the loop drawn on the line beside it.
 - **The install** (start page, `.install`): one line under the way to the run stands for the
@@ -140,6 +140,22 @@ words.
   quiet. What the figure shows about the files — guidelines, path, handoff, trace — is written in
   the serif's italic, quiet, at the left, and a bracket of the hairline's weight where it covers
   more than one point. No red: nothing on it was sent back.
+- **A file taken apart** (on Configuration, `.skill-apart`): a real file set as it is, cut
+  into its parts, each part a piece of the surface in the mono, the pieces 8 pixels apart; the
+  remark on each part beside it. On a window of 78 rem (1248 pixels) and more the remarks stand in
+  the room right of the column, 15 rem wide, 24 pixels from the file, their first line on the
+  part's first line, at the small size in ink; where a remark is longer than its part, the pieces
+  move apart for it, and no blank lines are put into the file. Narrower, and on the phone, each
+  remark stands under its part, before the next. The file wraps rather than scrolls, because it is
+  read and not copied, and a wrapped line goes on two characters in. One reads the file from top
+  to bottom, and not a text about it.
+- **A brief put together** (on Configuration, `.brief-made`): like the graph, one upright
+  figure, 340 wide, held to 380 pixels on a computer. The step's line at the left with a point for
+  each visit and one for the review; between them the red loop of the margin, in the owner's form,
+  with "sent back" beside it. Each brief a surface with its three inputs named in the serif's
+  italic, quiet, and what each gave under it. The section that a condition leaves out is a dashed
+  outline in the quiet; on the second visit it is kept and drawn solid in red, as is the digest
+  that says why: red only for what the send-back changed.
 - **Notes**: something true that stands beside the text, not in it; a surface, no border, no icon.
 - **A step of a procedure**: an ordered list with the step numbers in the monospace face at the
   left; each step a short instruction.
