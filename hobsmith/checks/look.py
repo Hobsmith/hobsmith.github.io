@@ -23,19 +23,55 @@ Say something of these only if a part is cut off by the edge, runs over text, is
 The picture may end before the page does; that is no fault. Do not invent faults; an empty list is a good answer.
 Answer only with JSON: {{"problems": [{{"severity": "serious" or "minor", "where": "...", "what": "..."}}]}}"""
 problems, said_so = [], []
-def ask(m, p):
-    text = ASK.format(where=p, device="computer" if m["width"] > 600 else "phone", w=m["width"], scheme=m["scheme"], strip=" The empty strip at the right is not part of the page." if m["width"] < 520 else "")
-    body = {"model": MODEL, "max_tokens": 6000, "messages": [{"role": "user", "content": [{"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(open(m["file"], "rb").read()).decode()}}]}]}
-    q = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    said = json.load(urllib.request.urlopen(q, timeout=900))["choices"][0]["message"]["content"] or ""
-    try: return json.loads(said[said.index("{"):said.rindex("}") + 1]).get("problems", [])
-    except ValueError: print(f"{p} ({m['width']}): no readable answer"); return []
-with tempfile.TemporaryDirectory() as t, served() as at_:
+
+def before(t):
+    """The same pages as they were before this change, as pictures in a folder: what looks as it did needs no second look."""
+    old = os.path.join(t, "old"); os.makedirs(old)
+    a = subprocess.run(["git", "archive", "HEAD~1"], capture_output=True)
+    if a.returncode or subprocess.run(["tar", "x", "-C", old], input=a.stdout).returncode: return None
+    out = os.path.join(t, "was"); here = os.getcwd()
+    try:
+        os.chdir(old)
+        with served() as at_:
+            for p in pages:
+                try: shoot(at_, p, out, sizes=((1280, 2600), (390, 2600)))
+                except SystemExit: pass  # a page that was not there
+    except (SystemExit, OSError, subprocess.SubprocessError): return None
+    finally: os.chdir(here)
+    return out
+
+def rows(f):
+    """The rows of a picture, each as bytes."""
+    w, h = map(int, subprocess.run(["identify", "-format", "%w %h", f], capture_output=True, text=True).stdout.split())
+    b = subprocess.run(["convert", f, "-depth", "8", "rgb:-"], capture_output=True).stdout
+    return [b[k * w * 3:(k + 1) * w * 3] for k in range(h)]
+
+def same(m, p, was):
+    """Whether a picture is as it was below the row of the navigation, perhaps moved up or down a little by it. The start page shows
+    the navigation itself for all."""
+    old = was and os.path.join(was, os.path.basename(m["file"]))
+    if not old or not os.path.isfile(old): return False
+    a, b = rows(old), rows(m["file"])
+    if a == b: return True
+    if p == "/": return False
+    top = 170
+    for d in sorted(range(-60, 61), key=abs):
+        n = min(len(a), len(b) - d) - top
+        if n < 200: continue
+        off = [a[top + k] != b[top + d + k] for k in range(n)]
+        # Moved by part of a pixel, a line here and there is drawn a little differently; a changed word is a run of rows.
+        if sum(off) <= n // 10 and max(len(r) for r in "".join("x" if o else " " for o in off).split(" ")) <= 12: return True
+    return False
+with tempfile.TemporaryDirectory() as t:
+  was = before(t); asked = left = 0
+  with served() as at_:
     for p in pages:
         for m in shoot(at_, p, t, sizes=((1280, 2600), (390, 2600))):
             at = f"{p} at {m['width']} pixels, {m['scheme']}"
             if m["page_width"] > m["width"]: problems.append(f"serious: {at}: the page is {m['page_width']} pixels wide, wider than the screen")
+            if same(m, p, was): left += 1; continue
+            asked += 1
             for f in ask(m, p):
                 line = f"{f.get('severity')}: {at}, {f.get('where')}: {f.get('what')}"
                 print(line); problems += [line] if f.get("severity") == "serious" else []
-print(json.dumps({"verdict": "ugly" if problems else "pass", "reason": "\n".join(problems[:12]) or f"{len(pages)} page(s) looked at"}))
+print(json.dumps({"verdict": "ugly" if problems else "pass", "reason": "\n".join(problems[:12]) or f"{asked} picture(s) looked at, {left} as before"}))
