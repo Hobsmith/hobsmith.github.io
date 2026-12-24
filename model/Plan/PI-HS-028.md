@@ -2,7 +2,7 @@
 type: PlanningItem
 id: PI-HS-028
 name: "A page: extend it"
-status: todo
+status: done
 itemType: task
 parent: PI-HS-001
 priority: high
@@ -22,6 +22,25 @@ acceptance:
   text: "It says what runs as the user and what confines a plugin, where the reader needs it"
 - id: A5
   text: "The page Configuration and the page How it works lead to it; it has no entry in the navigation, which is full, and it links to the manual instead of repeating it"
+evidence:
+- commit: 49de91447607
+- criterion:
+  - A1
+  - A2
+  - A3
+  - A4
+  - A5
+  path: repo:site/content/extending.md
+- criterion:
+  - A2
+  - A3
+  path: repo:site/static/style.css
+- criterion: A3
+  path: repo:design/system.md
+- criterion: A5
+  path: repo:site/content/skills.md
+- criterion: A5
+  path: repo:site/content/how-it-works.md
 ---
 
 The owner on 24 December 2026: "We also need to document the extension mechanisms of hobsmith". The facts and the three examples are in `material/extending.md`; the reference is `material/extending-manual.md`.
