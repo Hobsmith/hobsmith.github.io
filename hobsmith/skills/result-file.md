@@ -24,3 +24,4 @@ Always, as the last step.
 
 ## Lessons
 - (PI-HS-013) When continuing a sent-back attempt, grep the current files for the quoted text before editing: findings can quote pre-fix text that a provisional commit has already mended, and the right move is then to verify with the reviewer's own check command rather than edit again.
+- (PI-HS-016) When a review suggests a demonstrative like 'That loop', check what the paragraph just before ends on: if it names another thing of the same kind, name the thing itself instead.
