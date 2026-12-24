@@ -108,7 +108,7 @@ words.
 - **Commands and logs**: a command in running text is monospace inline; a command or a piece of
   output on its own lines is a `pre`. Commands to copy are a fence marked `sh`: one command to a
   line, no word of an address split. On a computer the block reaches to the right of the text
-  column, up to the window's edge less 24 pixels, in a mono a step under the log's (0.78 rem), so
+  column, up to the window's edge less 24 pixels, and no wider than its longest command needs (a short one keeps the column, PI-HS-028), in a mono a step under the log's (0.78 rem), so
   `curl -fL` and its whole address stand on one line at 1280; a longer command goes on below, only
   at a space, set in by two characters (`text-indent: 2ch each-line hanging`), and is copied as the
   one line it is. One of two places where something leaves the column, because an address cut off or
@@ -158,6 +158,18 @@ words.
   remark stands under its part, before the next. The file wraps rather than scrolls, because it is
   read and not copied, and a wrapped line goes on two characters in. One reads the file from top
   to bottom, and not a text about it.
+  The same part carries the three examples of Connect your own tools (`/extending/`, PI-HS-028):
+  there one example is several files, so each piece begins with a comment line that names its
+  file (`# hobsmith/kinds.toml`), as one would write it, and the pieces of one example stand
+  together in one `.skill-apart`.
+- **Every way to extend it** (on Connect your own tools, `.ways`): a table of three columns —
+  what you want, what you write, where — in the order of the manual, from the smallest to the
+  largest. What one wants takes the room (38 %, 34 %, the rest); a file name breaks only at a
+  space or after a slash (`<wbr>`), never inside a name. The last row, the only one that changes
+  Hobsmith's code, has a rule of the head's weight above it, so the table says what the caption
+  says. On the phone each row is what one wants across the column in bold, and under it what one
+  writes beside where; three columns there would cut `components.toml` in two. The page has no
+  entry in the navigation; Configuration and How it works lead to it.
 - **A brief put together** (on Configuration, `.brief-made`): like the graph, one upright
   figure, 340 wide, held to 380 pixels on a computer. The step's line at the left with a point for
   each visit and one for the review; between them the red loop of the margin, in the owner's form,

@@ -97,8 +97,8 @@ You write or rewrite a file longer than about 100 lines.
 </div>
 </div>
 
-{% <fact id="F-199 F-200"> %}
-A skill can also speak to two readers at once. What stands under `## Steps` goes only to the agent that writes, what stands under `## Judge by` only to the one that judges, and every other heading to both. So the rule by which a page is sent back is known to the one who writes it: the skill `page-copy.md` of this site has a heading "What sends a page back". This comes with the first release after 0.2.2.
+{% <fact id="F-199"> %}
+A skill can also speak to two readers at once. What stands under `## Steps` goes only to the agent that writes, what stands under `## Judge by` only to the one that judges, and every other heading to both. So the rule by which a page is sent back is known to the one who writes it: the skill `page-copy.md` of this site has a heading "What sends a page back".
 {% </fact> %}
 
 ## Each step gets a brief, put together anew
@@ -178,8 +178,8 @@ A condition, such as `{{#when visit>=3}}` up to `{{/when}}`, keeps a section onl
 A step can change more than sections: from its third visit on it can take another template or a stronger model. A skill that does not fit into the room of the brief is listed by name, for the agent to read when it needs it.
 {% </fact> %}
 
-{% <fact id="F-208 F-209 F-221"> %}
-You can read a brief before anything runs. `hobsmith brief`, which comes with the first release after 0.2.2, prints the brief that a step would get now, and above it why each skill is in it. Nothing runs and nothing is changed. Here is real output for this very page, shortened:
+{% <fact id="F-208 F-209"> %}
+You can read a brief before anything runs. `hobsmith brief` prints the brief that a step would get now, and above it why each skill is in it. Nothing runs and nothing is changed. Here is real output for this very page, shortened:
 {% </fact> %}
 
 ```
@@ -224,3 +224,5 @@ A person can sharpen a skill too, with a commit like any other. In the night to 
 {% <fact id="F-218 F-064"> %}
 Every rule of templates and skills is in the manual, which `hobsmith guide content` and `hobsmith guide skills` print. All the skills and templates of this site are in [its repository](https://github.com/Hobsmith/hobsmith.github.io/tree/main/hobsmith), for you to read and take from.
 {% </fact> %}
+
+Skills tell an agent how to work. To join a test, a script or a chat of your own to the work, see [Connect your own tools](@/extending.md).

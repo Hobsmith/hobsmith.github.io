@@ -113,6 +113,8 @@ Hobsmith decides little by itself. You write the workflow as a graph in `kinds.t
 `hobsmith graph <kind>` prints a kind's graph, and `hobsmith check` verifies it.
 {% </fact> %}
 
+A step of the workflow can be a command of yours, and a check any command: [Connect your own tools](@/extending.md) shows three real ones, and every other way in.
+
 The roles of this office, their workflow and the checks are in the site's own repository, for everyone to read: [github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io](https://github.com/Hobsmith/hobsmith.github.io).
 
 <figure>
