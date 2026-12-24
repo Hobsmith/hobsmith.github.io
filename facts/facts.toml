@@ -115,9 +115,9 @@ quote = "It stays at https://github.com/sjames/syscribe."
 
 [[fact]]
 id = "F-016"
-claim = "`hobsmith init` creates the top-level repository layout here and never overwrites a file."
+claim = "`hobsmith init` sets a project up here, with the coding agent that is on this machine, and never overwrites a file."
 source = "material/manual.md"
-quote = "Create the top-level repository layout here. Never overwrites a file"
+quote = "Set a project up here, with the coding agent that is on this machine. Never overwrites a file"
 
 [[fact]]
 id = "F-017"
@@ -187,9 +187,9 @@ quote = "what Hobsmith would do next, and why the rest cannot start. Changes not
 
 [[fact]]
 id = "F-028"
-claim = "`hobsmith run <item>` drives one item until it passes, is blocked or runs out of attempts; it leaves a passed result on the branch hobsmith/<id> and does not merge."
+claim = "`hobsmith run <item>` drives one item until it passes, is blocked or runs out of attempts; its workflow says what becomes of a passed result: hobsmith:merge merges it, hobsmith:hold leaves it on the branch hobsmith/<id>."
 source = "material/manual.md"
-quote = "drive one item until it passes, is blocked or runs out of attempts. It leaves a passed result on the branch `hobsmith/<id>` and does not merge"
+quote = "drive one item until it passes, is blocked or runs out of attempts. Its workflow says what becomes of a passed result: `hobsmith:merge` merges it, `hobsmith:hold` leaves it on the branch `hobsmith/<id>` for you"
 
 # --- Models, containment, service (material/state.md, material/brief.md) ---
 
