@@ -2136,3 +2136,45 @@ id = "F-354"
 claim = "A computer for AI work alone limits what an agent without a sandbox can reach, though not all of it."
 source = "material/state.md"
 quote = "**A computer for AI work alone** limits what an agent without a sandbox can reach, but not all"
+
+[[fact]]
+id = "F-355"
+claim = "In a typical workflow, a land action merges a result that passed into the product's branch."
+source = "material/manual.md"
+quote = "a *land* action merges it into the product's branch."
+
+[[fact]]
+id = "F-356"
+claim = "A containment names the network an agent may reach; in the manual's example, the only host and port is the local model server."
+source = "material/manual.md"
+quote = "network = [\"127.0.0.1:8080\"]      # the only host:port an agent may reach (the local model server)"
+
+[[fact]]
+id = "F-357"
+claim = "The sandbox does not work on a standard Ubuntu; the two ways out are an AppArmor profile that grants userns to /usr/bin/bwrap, or sandbox = \"none\", with which the agents can do whatever the person can do on that machine."
+source = "material/start.md"
+quote = "The sandbox does not work on a standard Ubuntu. The two ways out: an AppArmor profile that grants `userns` to /usr/bin/bwrap, or `sandbox = \"none\"`, with which the agents can do whatever the person can do on that machine."
+
+[[fact]]
+id = "F-358"
+claim = "On Ubuntu, the sandbox (bwrap) needs an AppArmor profile that grants it userns; hobsmith check tells you."
+source = "material/readme.md"
+quote = "On Ubuntu, the sandbox (`bwrap`) needs an AppArmor profile that grants it `userns`; `hobsmith check` tells you."
+
+[[fact]]
+id = "F-359"
+claim = "hobsmith init asks for no bubblewrap, so hobsmith check says nothing of a sandbox on Ubuntu after a fresh start."
+source = "material/state.md"
+quote = "`hobsmith init` asks for no bubblewrap any more, so `hobsmith check` says nothing of a sandbox on Ubuntu after a fresh start."
+
+[[fact]]
+id = "F-360"
+claim = "The sandbox on Ubuntu comes up only for whoever sets sandbox = \"bwrap\"."
+source = "material/state.md"
+quote = "That comes up only for whoever sets `sandbox = \"bwrap\"`."
+
+[[fact]]
+id = "F-361"
+claim = "hobsmith init says so when it sets up an agent that runs without a sandbox."
+source = "material/state.md"
+quote = "`init` says so when it sets one up."
