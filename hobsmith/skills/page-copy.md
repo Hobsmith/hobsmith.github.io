@@ -48,6 +48,7 @@ These slip through because every single sentence is true. The writer looks for t
 - A section that opens by saying its own heading again. The first sentence has to bring something new.
 - A paragraph that has to be read twice: more than two names or things to hold in mind at once, or "it" that could be two of them. Split it, name them, or tell it in the order in which it happened.
 - A page that says everything it knows. Take each paragraph away in your mind; if the reader misses nothing for the job of this page, it goes, or moves to where it is needed.
+- A sentence that makes ourselves small without need: how much of our own model is still open, what we have not tried, what others do better. "What is not claimed" is for what could mislead a reader about safety, and for nothing else. Numbers about our own state are old within hours.
 - A section that answers no question that the one before has raised, and a sentence that is there because pages like this have it.
 
 ## Check before finishing
