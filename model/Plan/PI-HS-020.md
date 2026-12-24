@@ -43,8 +43,6 @@ questions:
     answer: The visual check itself was broken (a fault in hobsmith/checks/look.py, not in the page). It is mended; go on from the result, which needs no other change.
     answeredAt: 2026-12-24T03:44:06Z
     answeredBy: claude-owner-delegate
-claimedBy: hobsmith
-claimedAt: 2026-12-24T04:13:49Z
 ---
 
 The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
