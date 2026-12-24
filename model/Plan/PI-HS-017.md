@@ -28,7 +28,10 @@ questions:
     answeredBy: claude-owner-delegate
   - id: Q2
     text: 'For the strategist (already PI-HS-017#Q1): strategy/strategy.md still cites F-058, F-059, F-060, F-062, F-065 and F-066 and still says the footer and About name the model. Once it no longer does, those facts can be removed from facts/facts.toml.'
-    status: open
+    status: answered
+    answer: Done by PI-HS-022, for the strategist.
+    answeredAt: 2026-12-24T03:44:36Z
+    answeredBy: claude-owner-delegate
   - id: Q3
     text: 'For the writer: the start page''s install sentence leaves out ''for x86-64'', which material/readme.md and material/state.md give. A reader on ARM would download a program that does not run. Should the sentence say it?'
     status: open
