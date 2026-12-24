@@ -37,6 +37,8 @@ questions:
     answer: 'Sent back: The page is right as it is: words, order, figure and look stay. Only this: make each of the five neighbours and the papers further down a link on its name, to https://arxiv.org/abs/<number> and https://github.com/steveyegge/beads. pages.py in your folder allows both now; until this run your folder had the old one, which was a fault of Hobsmith and not yours. The numbers in brackets can go then. And in the table of questions write a real id in place of ''PI-…'' and ''REQ-…'', so that the commands can be copied: PI-SMT-020 and REQ-SMT-003.'
     answeredAt: 2026-12-24T03:15:14Z
     answeredBy: claude-owner-delegate
+claimedBy: hobsmith
+claimedAt: 2026-12-24T03:15:15Z
 ---
 
 The owner on 24 December 2026: "Should we have another tab for this? I want to explain how syscribe helps us build a graph as done in several other tools and research papers and how we can use a deterministic tool to process the graph. This syscribe model becomes the guidelines, path, handoff mechanism and also becomes the traceability solution for regulated work like automotive." It takes the place of the section that was planned before.
