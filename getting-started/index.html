@@ -56,7 +56,7 @@
 </div>
 </div>
 <h2 id="install-the-two-programs">Install the two programs</h2>
-<p><span data-fact="F-141">Hobsmith takes its work from a Syscribe model, so you install both, one file each, into <code>~/.local/bin</code>:</span></p>
+<p><span data-fact="F-141">Syscribe is a second program. It keeps your requirements and work items as text files, and Hobsmith takes its work from them. So you install both, one file each, into <code>~/.local/bin</code>:</span></p>
 <pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
 curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
 curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
@@ -69,13 +69,17 @@ syscribe --version &amp;&amp; hobsmith --version
 <h2 id="make-a-project">Make a project</h2>
 <ol class="steps">
 <li id="init">
-<p>Create a git repository and Hobsmith’s layout in it.</p>
-<div data-fact="F-352 F-353 F-354"><p>Know first what the agent may touch. Claude Code and Copilot CLI write only in their workspace and have no shell; Hobsmith runs the checks for them. OpenCode, Pi, Antigravity and Muse Code run without a sandbox and can do whatever you can do on this machine, so give them a computer that holds nothing else of value.</p>
+<p>Create a git repository, and let Hobsmith set itself up in it.</p>
+<div data-fact="F-352 F-353 F-354"><p><strong>First, know what your agent may touch.</strong></p>
+<ul>
+<li>Claude Code and Copilot CLI write only in their workspace and have no shell; Hobsmith runs the checks for them.</li>
+<li>OpenCode, Pi, Antigravity and Muse Code run without a sandbox and can do whatever you can do on this machine. Give them a computer that holds nothing else of value.</li>
+</ul>
 </div>
 <pre><code data-lang="sh">git init demo &amp;&amp; cd demo
 hobsmith init --name Demo --prefix DM
 </code></pre>
-<div data-fact="F-330 F-332 F-333"><p><code>hobsmith init</code> writes <code>hobsmith/</code> and <code>model/</code>, and never overwrites a file. It takes the coding agent on your machine (Claude Code, OpenCode, Copilot CLI, Pi, Antigravity or Muse Code) with the model that agent is set to, and tells you how the agent is confined.</p>
+<div data-fact="F-330 F-332 F-333"><p><code>hobsmith init</code> writes two folders, <code>hobsmith/</code> and <code>model/</code>, and never overwrites a file. It finds the coding agent on your machine (Claude Code, OpenCode, Copilot CLI, Pi, Antigravity or Muse Code), takes the model that agent is set to, and tells you how the agent is confined.</p>
 </div>
 </li>
 <li id="check">
@@ -83,12 +87,12 @@ hobsmith init --name Demo --prefix DM
 <pre><code data-lang="sh">hobsmith check
 </code></pre>
 <p><span data-fact="F-334">It says “configuration ok”, or what is missing.</span></p>
-<div data-fact="F-069 F-335 F-093"><p>Everything else that can be set lives in text files, and there are many. You need none of them now. When you do, start your coding agent in <code>demo</code> and tell it to run <code>hobsmith guide setup</code> and set up the project with you; doing it by hand means reading the same text and writing the files yourself.</p>
+<div data-fact="F-069 F-335 F-093"><p>There are many more settings, all in text files, and you need none of them now. When you do, start your coding agent in <code>demo</code> and tell it to run <code>hobsmith guide setup</code> and set up the project with you.</p>
 </div>
 </li>
 </ol>
 <h2 id="give-it-one-piece-of-work">Give it one piece of work</h2>
-<p>A requirement says what you want; a work item, what is to be done for it.</p>
+<p>This takes two small text files. The requirement says what you want. The work item says what is to be done for it, and how one sees that it is done.</p>
 <ol class="steps cont" start="3">
 <li id="requirement">
 <p>Write the requirement.</p>
@@ -136,7 +140,8 @@ END
 </li>
 </ol>
 <h2 id="let-it-run">Let it run</h2>
-<div data-fact="F-006 F-013 F-333"><p>From here on, agents write files and run commands, confined as <code>hobsmith/profiles.toml</code> says. Each works in a workspace, never in your own checkout, and Hobsmith merges only a result that passed your checks and the review.</p>
+<div data-fact="F-006 F-013 F-333 F-370 F-371"><p>From here on, agents write files and run commands, confined as <code>hobsmith/profiles.toml</code> says. Each works in a copy of your repository, never in your own checkout.</p>
+<p>A result that passed your checks and the review is merged into your branch, and you are not asked first. <a href="https://hobsmith.work/faq/#what-does-it-do-to-my-repository">You can also keep the merge for yourself</a>.</p>
 </div>
 <div data-fact="F-039 F-041 F-326"><p><strong>Read this first.</strong> If <code>hobsmith/profiles.toml</code> says <code>sandbox = "none"</code>, nothing confines the agent: it can do whatever you can do on this machine, use every sign-in and key stored here, and reach your network at home. <code>hobsmith check</code> warns about it.</p>
 </div>
@@ -155,8 +160,8 @@ END
 <p><span data-fact="F-320">Among the newest lines stands “Merge hobsmith/PI-DM-001 (Hobsmith, by the workflow)”: the agent’s requirements are in <code>model/Requirements</code>.</span></p>
 </li>
 </ol>
-<h2 id="next">Next</h2>
-<p><span data-fact="F-323">Give it work on your code: add a kind with your build and your tests, as step 3 of <code>hobsmith guide setup</code> says, and write one small work item of that kind.</span> To see what happened to your item on its way, read <a href="https://hobsmith.work/how-it-works/">how a work item goes through the workflow</a>.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p><span data-fact="F-323">Now give it work on your own code. Add a kind of work with your build and your tests, as step 3 of <code>hobsmith guide setup</code> says, and write one small work item of that kind.</span> To see what happened to your item on its way, read <a href="https://hobsmith.work/how-it-works/">how a work item goes through the workflow</a>.</p>
 <p><span data-fact="F-329">Stuck? Open an issue with what you did, what you expected and what happened; take private paths and names out of logs first.</span> <a rel="external" href="https://github.com/Hobsmith/hobsmith/issues">Ask in an issue</a>.</p>
 
 

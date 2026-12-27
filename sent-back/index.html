@@ -43,12 +43,13 @@
 <main class="page" id="main">
 
 <h1>What was sent back</h1>
-<div data-fact="F-240 F-145 F-146 F-147"><p>Every page of this site went to sessions that had not written it, and each of them could send it back. These are real cases of 23 December 2026: what stood there, the finding in the reviewer’s own words, shortened but not changed, and what became of it.</p>
+<div data-fact="F-240 F-145 F-146 F-147"><p class="lede">When this site was made with Hobsmith, its pages went to reviewers that had not written them, and each of them could send a page back. Here are four real cases of 23 December 2026.</p>
+<p>Writers, designers and reviewers are all AI agents. For each case you see what was wrong, what the reviewer said in its own words (shortened, but not changed), and what became of it. In the log lines, <code>facts</code> is the fact-checker, and <code>revise</code> means that the work goes back. Numbers like F-053 belong to our list of facts.</p>
 </div>
-<div data-fact="F-259 F-260 F-126 F-245"><p>A review does not find everything: in the first case below, the round before had let the number pass. That is why commands check each result first, and the review comes after them.</p>
+<div data-fact="F-259 F-260 F-126 F-245"><p>A review does not find everything: in the first case, an earlier round had let the wrong number pass. That is why commands check each result first, and the review comes after them.</p>
 </div>
 <h2 id="ten-tests-not-eleven">Ten tests, not eleven</h2>
-<div data-fact="F-241 F-242"><p>The strategy wanted the page on the run to say “all 11 tests pass”. The fact-checker did not take the text’s word for it: it ran the tests of the demonstration itself, and there were ten.</p>
+<div data-fact="F-241 F-242"><p>A plan for this site wanted the page on the run to say “all 11 tests pass”. The fact-checker did not believe the text. It ran the tests of the demonstration itself, and there were ten.</p>
 </div>
 <div data-fact="F-261"><div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>23 December, 12:17: facts said revise, after 16 min</code></div>
 </div>
@@ -56,10 +57,10 @@
 <p>Section 4.4 commits the demonstration page to ‘all 11 tests pass (F-053)’, but the number does not reproduce from the demo’s own files. material/demo/test_count.py defines exactly 10 test methods and ‘python3 -m unittest discover -s tests’ reports ‘Ran 10 tests’. … A page that says ‘all 11 tests pass’ beside a demo folder that runs 10 tests is falsifiable in under a minute … Round 1 verified ‘the 11 tests as the README tells them’, from the text; running the test file is new evidence.</p>
 </blockquote>
 </div>
-<div data-fact="F-246 F-052"><p>It was right: a file with one test had been left out when the material was put together. The file was added, there were eleven, and <a href="https://hobsmith.work/demo/">the page on the run</a> says so. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-002.md">Read this review in the record of PI-HS-002</a>.</p>
+<div data-fact="F-246 F-052"><p>It was right: a file with one test had been left out when the material was put together. The file was added, so there were eleven, and <a href="https://hobsmith.work/demo/">the page on the run</a> says so. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-002.md">Read this review in the record of PI-HS-002</a>.</p>
 </div>
 <h2 id="a-sentence-about-another-tool-with-nothing-behind-it">A sentence about another tool, with nothing behind it</h2>
-<div data-fact="F-247"><p>The strategy said of personal assistants that the work does not get finished with them.</p>
+<div data-fact="F-247"><p>The same plan said of personal assistants that the work does not get finished with them.</p>
 </div>
 <div data-fact="F-262"><div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>23 December, 11:49: facts said revise, after 17 min</code></div>
 </div>
@@ -67,7 +68,7 @@
 <p>Section 1.1 says of personal assistants: ‘the assistant answers, but the work does not get finished (F-087).’ The material does not say that. … nowhere does it say an assistant fails to finish the work, and for the many small things it is for it may finish them.</p>
 </blockquote>
 </div>
-<div data-fact="F-250"><p>Nothing in the material said so, and the sentence went. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-002.md">Read this review in the record of PI-HS-002</a>.</p>
+<div data-fact="F-250"><p>Nothing in our sources said so, and the sentence was removed. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-002.md">Read this review in the record of PI-HS-002</a>.</p>
 </div>
 <h2 id="a-letter-alone-on-its-line">A letter alone on its line</h2>
 <div data-fact="F-251"><p>On a phone, the command to install broke in the middle of a word.</p>
@@ -93,13 +94,13 @@
 <p>The figure’s two last lines — “3 reviews, then an arbiter decides” and “you are asked when the rules say so” — float in empty space below the drawing with nothing to point at: no node, no branch, no line. … The figure explains one thing; these lines try to make it explain three without drawing them.</p>
 </blockquote>
 </div>
-<div data-fact="F-257"><p>The designer’s next two drawings failed the look of the page as well. Then the item got a sketch, made outside this office, and the designer drew the figure from it.</p>
+<div data-fact="F-257"><p>The next two tries failed the visual check. Then somebody made a sketch outside the workflow, and the designer drew the figure from it.</p>
 </div>
 <figure class="sent-back-shot">
 <img src="/img/sent-back-figure-after.png" alt="The figure as it was merged: the same four points on one line and the red arc marked 'sent back'. Two short lines now hang down from the line to hollow points: under author, 'you, when it asks'; under review, 'an arbiter, after 3 rounds'." width="640" height="352">
 <figcaption>As it was merged: the person and the arbiter are points on the drawing, each at the step it belongs to.</figcaption>
 </figure>
-<div data-fact="F-265"><p><a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-005.md">Read this review in the record of PI-HS-005</a>, or <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/record">the record of every work item</a> of this site.</p>
+<div data-fact="F-265"><p><a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/record/PI-HS-005.md">Read this review in the record of PI-HS-005</a>, or <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/record">the records of other work items</a> of this site.</p>
 </div>
 
 

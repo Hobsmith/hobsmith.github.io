@@ -43,9 +43,9 @@
 <main class="page" id="main">
 
 <h1>How you tell it to work</h1>
-<div data-fact="F-191 F-220 F-007"><p class="lede">How a team works lives mostly in people's heads. With Hobsmith it lives in <code>hobsmith/</code>, a folder of text files in your repository: who does what, in which order, what is checked, what each one has to know. You read it, change it, review it and take it back like code. No agent can change it.</p>
+<div data-fact="F-191 F-220 F-007"><p class="lede">How a team works is mostly in people's heads. With Hobsmith it is in <code>hobsmith/</code>, a folder of text files in your repository: who does what, in which order, what is checked, and what each one has to know. You can read it, change it, review it and undo a change, as with code. Hobsmith refuses a result in which an agent changed it.</p>
 </div>
-<div data-fact="F-219 F-192"><p>Two parts of that folder decide what an agent is told. <code>templates/</code> holds what an agent is told at a step, and <code>skills/</code> what it has to know to do it well. The workflow, who does which step and the checks stand beside them; <a href="https://hobsmith.work/how-it-works/">How it works</a> shows that part. <code>hobsmith check</code> reads all of it and says what does not fit together, such as a skill that nobody would ever get.</p>
+<div data-fact="F-219 F-192"><p>This page is about two parts of that folder. <code>templates/</code> holds what an agent is told at a step, and <code>skills/</code> what it has to know to do it well. <a href="https://hobsmith.work/how-it-works/">How it works</a> shows the rest: the workflow and the checks. <code>hobsmith check</code> reads all of it and says what does not fit together, such as a skill that nobody would ever get.</p>
 </div>
 <h2 id="a-skill-taken-apart">A skill, taken apart</h2>
 <p>A skill is one Markdown file. Below is a whole one, <code>small-steps.md</code>, as it stands in the repository of this site, with a remark beside each part.</p>
@@ -59,7 +59,7 @@ for:
 ---
 </code></pre>
 <div class="remark" data-fact="F-193 F-194 F-217">
-<p><strong>The head is for Hobsmith</strong>, which reads it and gives the skill out. <code>for</code> says to whom: here every kind of work. It can name kinds, roles or the paths an item writes to, and <code>when</code> a situation, such as a result that was sent back. Any one match is enough, so nobody has to remember to hand a skill out, and nobody gets all of them.</p>
+<p><strong>The head is for Hobsmith.</strong> It decides from it which agents get the skill. <code>for</code> says who gets it: here every kind of work. It can also name roles, or the paths an item writes to, and <code>when</code> can name a situation, such as a result that was sent back. One match is enough. So nobody has to remember to hand a skill out, and nobody gets all of them.</p>
 </div>
 </div>
 <div class="part">
@@ -68,7 +68,7 @@ for:
 You write or rewrite a file longer than about 100 lines.
 </code></pre>
 <div class="remark" data-fact="F-195 F-222">
-<p><strong>The four parts below the head are for the agent</strong>, and every skill has these four. A fifth, <code>## Judge by</code>, stands where a judge needs other words than an author. The first says when the rest applies, so that an agent can tell whether this skill is about the work in front of it.</p>
+<p><strong>The four parts below the head are for the agent.</strong> The first says when the rest applies, so that the agent can tell whether this skill is about the work in front of it. Every skill has these four; a fifth, <code>## Judge by</code>, can hold words for the judge alone.</p>
 </div>
 </div>
 <div class="part">
@@ -98,14 +98,14 @@ You write or rewrite a file longer than about 100 lines.
 - (PI-HS-010) Edit the large strategy file in one targeted edit per change, then re-read the edited sections and run pages.py before writing the result.
 </code></pre>
 <div class="remark" data-fact="F-196 F-197 F-198">
-<p><strong>A lesson that was kept.</strong> The writer of PI-HS-010 proposed it with its result, the reviewer kept it, and when the result was merged Hobsmith wrote it here, with the item it came from. Since then it stands in every brief that this skill goes into.</p>
+<p><strong>A lesson that was kept.</strong> The writer of PI-HS-010, a work item of this site, proposed it with its result, the reviewer kept it, and when the result was merged Hobsmith wrote it here, with the item it came from. Since then it stands in every brief that this skill goes into.</p>
 </div>
 </div>
 </div>
-<div data-fact="F-199"><p>A skill can also speak to two readers at once. What stands under <code>## Steps</code> goes only to the agent that writes, what stands under <code>## Judge by</code> only to the one that judges, and every other heading to both. So the rule by which a page is sent back is known to the one who writes it: the skill <code>page-copy.md</code> of this site has a heading “What sends a page back”.</p>
+<div data-fact="F-199"><p>A skill can speak to two readers at once. What stands under <code>## Steps</code> goes only to the agent that writes, what stands under <code>## Judge by</code> only to the one that judges, and everything else to both. So the writer knows the rule by which a page is sent back: in the skill <code>page-copy.md</code> of this site it stands under “What sends a page back”.</p>
 </div>
-<h2 id="each-step-gets-a-brief-put-together-anew">Each step gets a brief, put together anew</h2>
-<div data-fact="F-201 F-207"><p>An agent knows only its brief, the text it starts with. Hobsmith puts it together for each step from three things: a template, the skills whose head fits the step, and what has happened so far. There are only matches and substitutions in it, and no code. The same inputs give the same bytes, and the version of each brief is recorded with the attempt.</p>
+<h2 id="each-step-gets-its-own-brief">Each step gets its own brief</h2>
+<div data-fact="F-201 F-207"><p>An agent starts with only its brief: one text that says what to do. Hobsmith puts it together for each step from three things: a template, the skills that fit the step, and what has happened so far. No AI model is involved in that: the same inputs always give the same brief. The version of each brief is recorded with the attempt.</p>
 </div>
 <figure class="brief-made" data-fact="F-201 F-202 F-204">
 <svg viewBox="0 0 340 872" role="img" aria-labelledby="b-title">
@@ -162,10 +162,10 @@ You write or rewrite a file longer than about 100 lines.
 <figcaption>Three inputs, one brief. The step is the same; what has happened is not, so the brief is another.</figcaption>
 </figure>
 <div data-fact="F-203 F-204 F-205 F-206">
-<p>A slot, such as <code>{{item_body}}</code> or <code>{{checks}}</code>, is a name in double braces that Hobsmith fills in. Slots are filled in templates, and not in skills: a skill is written in words. The one exception is what your project says of itself, so that a skill can say “run <code>{{facts.test}}</code>” and go to the next project as it is. A slot that Hobsmith has no value for is an error, and never left in the text.</p>
-<p>A condition, such as <code>{{#when visit&gt;=3}}</code> up to <code>{{/when}}</code>, keeps a section only in that situation, here from the third try on. Conditions work in templates and in skills alike.</p>
+<p>A template has slots: names in double braces, such as <code>{{item_body}}</code> or <code>{{checks}}</code>, that Hobsmith fills in. A slot that it has no value for is an error, and never left in the text. Skills are written in words and have no slots, with one exception: what your project says of itself. So a skill can say “run <code>{{facts.test}}</code>” and go to the next project as it is.</p>
+<p>A condition keeps a section only in a certain situation. What stands between <code>{{#when visit&gt;=3}}</code> and <code>{{/when}}</code> is there only from the third try on. Conditions work in templates and in skills alike.</p>
 </div>
-<div data-fact="F-216 F-213"><p>A step can change more than sections: from its third visit on it can take another template or a stronger model. A skill that does not fit into the room of the brief is listed by name, for the agent to read when it needs it.</p>
+<div data-fact="F-216 F-213"><p>A step can also change its template or take a stronger model, for example from the third try on. A skill that is too long for the brief is listed by name, and the agent reads it when it needs it.</p>
 </div>
 <div data-fact="F-208 F-209"><p>You can read a brief before anything runs. <code>hobsmith brief</code> prints the brief that a step would get now, and above it why each skill is in it. Nothing runs and nothing is changed. Here is real output for this very page, shortened:</p>
 </div>
@@ -178,8 +178,13 @@ You write or rewrite a file longer than about 100 lines.
   skill       page-copy, in full: for the role `writer`; without `## Judge by`, which is for who judges
   skill       result-file, in full: for every kind of work
 </code></pre>
-<h2 id="it-learns-and-only-what-a-reviewer-kept">It learns, and only what a reviewer kept</h2>
-<div data-fact="F-007 F-197 F-198"><p>No agent can change these files: the <code>hobsmith/</code> folder is protected, so an agent cannot change its own rules, checks or skills. A lesson gets in all the same, by way of the review. An agent that learned something proposes it with its result, the reviewer marks it keep or drop, and when the result is merged Hobsmith writes each kept lesson into its skill, with the item it came from, in the commit of record.</p>
+<h2 id="it-learns-but-only-what-a-reviewer-kept">It learns, but only what a reviewer kept</h2>
+<div data-fact="F-007 F-197 F-198"><p>A result that changes these files is refused, but a lesson can still get in, by way of the review:</p>
+<ol>
+<li>An agent that learned something proposes it with its result.</li>
+<li>The reviewer marks it keep or drop.</li>
+<li>When the result is merged, Hobsmith writes each kept lesson into its skill, with the item it came from.</li>
+</ol>
 </div>
 <div data-fact="F-210"><p>This site has 20 skills. Some of the lessons kept in them, word for word:</p>
 </div>
@@ -187,7 +192,7 @@ You write or rewrite a file longer than about 100 lines.
 result-file.md:- (PI-HS-013) When continuing a sent-back attempt, grep the current files for the quoted text before editing: findings can quote pre-fix text that a provisional commit has already mended, and the right move is then to verify with the reviewer&#39;s own check command rather than edit again.
 zola.md:- (PI-HS-015) A &lt;picture&gt; with a prefers-color-scheme &lt;source&gt; works in Zola content and templates; the dark copy must exist under site/static/img/ because Zola serves static files as they are.
 </code></pre>
-<div data-fact="F-215 F-220"><p>A person can sharpen a skill too, with a commit like any other. In the night to 24 December 2026 a page passed that said its own heading again, and had a paragraph that one had to read twice. Three lines went into <code>editing.md</code>, the skill of the chief editor, and every page since then is judged by them.</p>
+<div data-fact="F-215 F-220"><p>A person can improve a skill too, with a commit like any other. In the night to 24 December 2026 a page passed although it repeated its own heading and had a paragraph that one had to read twice. Three lines went into <code>editing.md</code>, the skill of the chief editor, and pages after that were judged by them.</p>
 </div>
 <h2 id="you-begin-with-three-skills">You begin with three skills</h2>
 <div data-fact="F-211 F-212"><p><code>hobsmith init</code> writes <code>syscribe-model.md</code>, <code>result-file.md</code> and <code>small-steps.md</code> to start from. Add two or three of your own, from mistakes you have already seen; <code>hobsmith guide setup</code> lets your coding agent write the first of them with you.</p>

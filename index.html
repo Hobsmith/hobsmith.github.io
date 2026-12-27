@@ -46,7 +46,7 @@
 <p class="lede"><span data-fact="F-117">A coding agent gets a first version done in one go. By the twentieth change, it no longer knows what was decided and why, and you are the one who has to check it.</span></p>
 <div data-fact="F-004 F-013 F-088 F-126"><p>Hobsmith takes over that part. You write down what you want. It gives each piece to an agent, runs your checks on the result and has a second session review it. What does not hold goes back; what passes is merged.</p>
 </div>
-<div data-fact="F-111 F-036 F-091"><p>It works with the agents you already use, on your own machine.</p>
+<div data-fact="F-111 F-286 F-091"><p>It works with Claude Code, OpenCode, Copilot CLI, Pi, Antigravity and Muse Code, on your own machine.</p>
 </div>
 <p><a class="btn" href="https://hobsmith.work/getting-started/">Get your first merged result</a> <a href="https://hobsmith.work/demo/">Read a real run</a></p>
 <h2 id="one-piece-of-work-from-start-to-end">One piece of work, from start to end</h2>
@@ -55,7 +55,7 @@
 <li><p><span class="stop">An agent does it.</span> <span data-fact="F-112">It reads, writes, runs and tries again until it thinks that it is done</span>.</p></li>
 <li><p><span class="stop">Your checks run.</span> <span data-fact="F-126">Tests, or any other command you name; a failure goes back to the agent with the output</span>.</p></li>
 <li><p><span class="stop">A second session reviews it.</span> <span data-fact="F-004 F-090">It did not write the work, so it does not take the author’s word for it</span>.</p></li>
-<li class="sent"><p><span class="stop">It goes back, if need be.</span> <span data-fact="F-126 F-089">The agent gets the findings and tries again, as often as you allow; then a person is asked</span>.</p></li>
+<li class="sent"><p><span class="stop">It goes back, if need be.</span> <span data-fact="F-126 F-089 F-136">The agent gets the findings and tries again, as often as you allow; then one more judge decides, or you are asked</span>.</p></li>
 <li class="end"><p><span class="stop">It is merged.</span> <span data-fact="F-088">Finished and reviewed</span>.</p></li>
 </ol>
 <p>This is how it looks in the log:</p>
@@ -79,21 +79,21 @@
 <div data-fact="F-118 F-299"><p>Next to your work lie its requirements, decisions and tests, and how they hang together, in plain files. <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, a program of its own, keeps them: it is the memory. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.</p>
 </div>
 <p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
-<div data-fact="F-151 F-160"><p>The memory is a graph: files that name each other, and a program that reads them, so that the same question always gets the same answer. <a href="https://hobsmith.work/graph/">The graph</a> shows a piece of Hobsmith’s own, from a requirement to the commit that did the work.</p>
+<div data-fact="F-151 F-160"><p>The files name each other, so a program can answer questions about them, and the same question always gets the same answer. <a href="https://hobsmith.work/graph/">The graph</a> shows a piece of Hobsmith’s own, from a requirement to the commit that did the work.</p>
 </div>
 <h2 id="you-keep-the-agent-you-like">You keep the agent you like</h2>
-<div data-fact="F-111 F-112 F-036 F-114 F-115 F-122"><p>Hobsmith replaces no agent. It starts the coding tools that work today, OpenCode and Claude Code among them, and others can be joined. It forms the outer loop around them. Nobody has to give up a tool.</p>
+<div data-fact="F-111 F-112 F-036 F-114 F-115 F-122"><p>Hobsmith does not replace your agent. It starts the coding tools that you have, OpenCode and Claude Code among them, and others can be added. Your agent does the work of one session; Hobsmith is the loop around those sessions.</p>
 </div>
 <figure class="loops">
 <div data-fact="F-112 F-113 F-114"><p><svg class="wide" viewBox="0 0 620 250" role="img"><title>The page’s line drawn sideways: what is next at the open point; the line curls once around itself, upwards — the inner loop, your agent, which reads, writes, runs and tries again; then a filled point, whether the result holds; then a larger point, merged. The red arc is the outer loop, Hobsmith: from whether it holds, it swings under the line back before the curl — it goes back.</title><path d="M50 120 H150" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M150 120 C205 120 250 112 250 82 C250 62 234 50 210 50 C186 50 170 62 170 82 C170 112 215 120 270 120" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M270 120 H560" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="120" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="410" cy="120" r="7" fill="var(--ink)"/><circle cx="560" cy="120" r="10" fill="var(--ink)"/><path d="M410 128 C400 190 330 205 280 205 C230 205 160 190 150 128" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round"/><text x="210" y="34" text-anchor="middle" font-size="16" font-weight="700">the inner loop — your agent</text><text x="272" y="150" text-anchor="middle" font-size="16">reads, writes,</text><text x="272" y="172" text-anchor="middle" font-size="16">runs and tries again</text><text x="50" y="152" text-anchor="middle" font-size="16">what is next</text><text x="410" y="98" text-anchor="middle" font-size="16">does it hold?</text><text x="560" y="152" text-anchor="middle" font-size="16">merged</text><text class="back" x="300" y="234" text-anchor="middle" font-size="16" font-weight="700">it goes back</text><text x="478" y="234" text-anchor="middle" font-size="16">the outer loop — Hobsmith</text></svg>
 <svg class="tall" viewBox="0 0 350 560" role="img"><title>The page’s line drawn upright: what is next at the open point; the line curls once around itself — the inner loop, your agent, which reads, writes, runs and tries again; then a filled point, whether the result holds; then a larger point, merged. The red arc at the right is the outer loop, Hobsmith: from whether it holds, it swings back before the curl — it goes back.</title><path d="M160 40 V150" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 150 C160 205 152 250 122 250 C102 250 90 234 90 210 C90 186 102 170 122 170 C152 170 160 215 160 270" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 270 V400" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M160 400 V520" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="40" r="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="160" cy="400" r="7" fill="var(--ink)"/><circle cx="160" cy="520" r="10" fill="var(--ink)"/><path d="M168 400 C208 390 220 320 220 270 C220 220 208 150 168 140" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round"/><text x="182" y="46" font-size="16">what is next</text><text x="150" y="104" text-anchor="end" font-size="16">inner loop</text><text x="150" y="126" text-anchor="end" font-size="16" font-weight="700">your agent</text><text x="6" y="300" font-size="16">reads, writes,</text><text x="6" y="322" font-size="16">runs and tries again</text><text x="150" y="392" text-anchor="end" font-size="16">does it hold?</text><text x="182" y="526" font-size="16">merged</text><text class="back" x="232" y="275" font-size="16" font-weight="700">it goes back</text><text x="232" y="305" font-size="16">the outer loop</text><text x="232" y="327" font-size="16">Hobsmith</text></svg></p>
 </div>
-<figcaption>The page's own line: the inner loop is your agent, which curls the work around itself until it is done; the outer loop is Hobsmith, which merges what holds and, in red, sends back what does not.</figcaption>
+<figcaption>The inner loop is your agent, which works until it thinks that it is done. The outer loop is Hobsmith: it merges what holds and, in red, sends back what does not.</figcaption>
 </figure>
 <div data-fact="F-071 F-073"><p>It is meant for work that may take the night; for quick changes with somebody watching, a chat with a coding agent is better.</p>
 </div>
-<h2 id="a-drawing-you-can-read-and-change">A drawing you can read and change</h2>
-<div data-fact="F-089"><p>Hobsmith decides little by itself. The workflow is a drawing that you can read and change: who does what, what is checked, how often something may be tried again, when a person is asked.</p>
+<h2 id="the-workflow-is-a-file-you-can-change">The workflow is a file you can change</h2>
+<div data-fact="F-089"><p>You decide how the work goes: who does what, what is checked, how often something may be tried again, and when a person is asked. All of it stands in text files. This is a piece of the workflow behind this site:</p>
 </div>
 <figure>
 <div data-fact="F-120 F-121"><pre><code>[kind.page.workflow.node.gate]
@@ -108,21 +108,22 @@ on = { pass = &quot;land&quot;, revise = &quot;writer&quot;, owner = &quot;hold&
 limit = { visits = 3, on = &quot;arbiter&quot; }
 </code></pre>
 </div>
-<figcaption><span data-fact="F-064 F-120 F-121">Two nodes of the workflow for the pages of this site, word for word from hobsmith/kinds.toml in the site’s own repository. The gate runs the checks; on a failure the page goes back to the designer. The editor judges the result: it lets it land, sends it back to the writer, or holds it for a person.</span></figcaption>
+<figcaption><span data-fact="F-064 F-120 F-121">Two steps of that workflow, word for word from hobsmith/kinds.toml in the site’s own repository. The gate runs the checks; if one fails, the page goes back to the designer. The editor judges the page: it is accepted, sent back to the writer, or kept for a person to decide.</span></figcaption>
 </figure>
-<p><a href="https://hobsmith.work/how-it-works/">How it works</a> shows the whole graph, node by node.</p>
-<p>The work need not be software: <span data-fact="F-295 F-296 F-297 F-298">most pages of this site went past two programs and four judges before they were online, and none of them is code</span>. <a href="https://hobsmith.work/how-it-works/#when-the-work-is-not-code">See what each one checks</a>.</p>
+<p><a href="https://hobsmith.work/how-it-works/">How it works</a> follows one piece of work through all the steps.</p>
+<p>The work need not be software: <span data-fact="F-295 F-296 F-297 F-298">most pages of this site went through two programs and four judges before they first went online, and no page is code</span>. <a href="https://hobsmith.work/how-it-works/#when-the-work-is-not-code">See what each one checks</a>.</p>
 <h2 id="no-result-counts-because-an-agent-says-so">No result counts because an agent says so</h2>
 <div data-fact="F-090"><p>Commands check it, another session judges it, and every step is recorded.</p>
 </div>
-<div data-fact="F-126 F-127"><p>Tests are one kind of check, not the only one: every result must pass the command checks its project names at the gate, and a failure returns to the author with the check’s output.</p>
+<div data-fact="F-126 F-127"><p>Tests are one kind of check, but a check can be any command. If one fails, the result goes back to the author with the output.</p>
 </div>
 <div data-fact="F-049 F-050"><p>The run in the log took 563 seconds and ended with two merged results. <a href="https://hobsmith.work/demo/">Read the whole run</a>: the review that sent its first result back, the work item no person wrote, and the steps in between.</p>
 </div>
 <div data-fact="F-145"><p>The one that judges is never the one that wrote, and it does send work back. <a href="https://hobsmith.work/sent-back/">See what was sent back</a> while this site was made, in the reviewers’ own words.</p>
 </div>
 <h2 id="it-runs-on-your-machine-also-with-a-local-model">It runs on your machine, also with a local model</h2>
-<div data-fact="F-091 F-033 F-034"><p>Each step of the workflow names the model that does it: a local one for the many hours of writing and testing, a large one for the hard cases, or the other way round. What goes to a hosted model leaves the machine; a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.</p>
+<div data-fact="F-091 F-033 F-034"><p>Each step of the workflow names the model that does it. A local model can do the many hours of writing and testing and a large one the hard cases, or the other way round.</p>
+<p>What goes to a hosted model leaves the machine, but a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.</p>
 </div>
 <h2 id="what-you-can-do-now">What you can do now</h2>
 <div class="install">
@@ -136,6 +137,8 @@ chmod +x syscribe &amp;&amp; cd -
 syscribe --version &amp;&amp; hobsmith --version
 </code></pre>
 <p>“Not found”? Put <code>~/.local/bin</code> on your PATH, or log in anew.</p>
+</div>
+<div data-fact="F-353"><p>Next, <a href="https://hobsmith.work/getting-started/#make-a-project">make a project</a>. Read there first what your agent may touch: some agents run without a sandbox.</p>
 </div>
 <div data-fact="F-143"><p>To build both from their source instead, with a current Rust and a C compiler, follow <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">the README</a>.</p>
 </div>

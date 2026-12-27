@@ -43,9 +43,25 @@
 <main class="page" id="main">
 
 <h1>How it works</h1>
-<div data-fact="F-012 F-002"><p>A work item begins as plain text in a Syscribe model: a git repository of requirements, decisions, architecture, tests and work, with the links between them checked. Hobsmith reads the plan, runs agents on work items, checks their results and merges them.</p>
+<div data-fact="F-012 F-002"><p class="lede">You write down a piece of work. Hobsmith gives it to an agent, runs your checks, has another session review the result, and merges it if it holds.</p>
 </div>
-<p>This page walks one work item through the machine: the workflow is a graph you write, the checks are commands, the review is a session of its own, and every step is recorded.</p>
+<p>This page follows one piece of work along that path. Six terms come back again and again:</p>
+<dl class="folders">
+<dt><strong>work item</strong></dt>
+<dd>one piece of work, in a text file: what is to be done, and how one sees that it is done.</dd>
+<dt><strong>workflow</strong></dt>
+<dd>the steps that a work item goes through.</dd>
+<dt><strong>kind of work</strong></dt>
+<dd>a sort of work item, such as code or a text; each kind has its own workflow and checks.</dd>
+<dt><strong>gate</strong></dt>
+<dd>the step that runs your checks.</dd>
+<dt><strong>review</strong></dt>
+<dd>the step where a session that did not do the work judges it.</dd>
+<dt><strong>profile</strong></dt>
+<dd>a coding tool and a model, under a name; each step says which profile does it.</dd>
+</dl>
+<div data-fact="F-012"><p>The work items lie in your git repository, next to the requirements and decisions they belong to. <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a> keeps these files and checks the links between them.</p>
+</div>
 <h2 id="the-path-of-one-work-item">The path of one work item</h2>
 <figure class="loops">
 <div data-fact="F-005 F-009 F-131"><svg class="wide" viewBox="0 0 608 250" role="img" aria-labelledby="hiw">
@@ -122,19 +138,30 @@
 </div>
 <figcaption>The path of one work item: who does each step, what judges it, and the ways it can go back or leave the path.</figcaption>
 </figure>
-<div data-fact="F-135 F-006 F-008"><p>The item is claimed in the model with a commit; the agent works in a workspace, a clone of the product, never in the product’s own checkout. The result travels on a branch named after the item, and the merge stays on the machine: Hobsmith never pushes to a shared remote on its own.</p>
+<div data-fact="F-135 F-006 F-008"><p>First, Hobsmith marks the item as taken, with a commit. The agent then works in a copy of your repository, never in your own checkout, and its result comes back on a branch named after the item. The merge happens on your machine: Hobsmith never pushes to a shared remote on its own.</p>
 </div>
-<div data-fact="F-112 F-113"><p>Inside the author node runs the inner loop: one session of a coding agent, such as OpenCode or Claude Code, that reads, writes, runs and tries again until it thinks it is done. The outer loop is Hobsmith: which work is next, who does it, whether the result holds, whether it goes back, when it is merged, when you are asked.</p>
+<div data-fact="F-112 F-113"><p>In the author step, your agent works as it always does: it reads, writes, runs and tries again until it thinks that it is done. Hobsmith is the loop around it. It picks the next item, decides who does it, looks whether the result holds, and then merges it, sends it back or asks you.</p>
 </div>
-<div data-fact="F-005 F-136"><p>The red loop is bounded by a limit: when a review keeps failing, an arbiter node decides — one more judge, with all the rounds in front of it.</p>
+<div data-fact="F-005 F-136"><p>This does not go on for ever. When a review keeps failing, an arbiter decides: one more judge, who sees all the rounds so far. It can accept the result, which is then merged, or make the item smaller, split it or drop it.</p>
 </div>
-<h2 id="the-workflow-is-a-drawing-you-can-read-and-change">The workflow is a drawing you can read and change</h2>
-<div data-fact="F-089 F-137"><p>Hobsmith decides little by itself. You write the workflow as a graph in <code>kinds.toml</code>; Hobsmith walks it, runs each node, reads the verdict, follows the edge for that verdict, and records every step.</p>
+<h2 id="your-checks-come-first-then-the-review">Your checks come first, then the review</h2>
+<div data-fact="F-126 F-070"><p>No result counts because an agent says so. Before anyone reads it, the gate runs your checks. If one fails, the result goes back to the author with the output. What a computer can check is worth more than another review.</p>
 </div>
-<div data-fact="F-098"><p><code>hobsmith graph &lt;kind&gt;</code> prints a kind’s graph, and <code>hobsmith check</code> verifies it.</p>
+<div data-fact="F-004 F-129 F-130"><p>Then another session reviews the result. After <code>hobsmith init</code>, that session uses the same model as the author. Name another model for it in <code>hobsmith/profiles.toml</code> if you can, because a model that reviews its own output approves too readily. If you name the same model for both, <code>hobsmith check</code> warns you.</p>
 </div>
-<p>A step of the workflow can be a command of yours, and a check any command: <a href="https://hobsmith.work/extending/">Connect your own tools</a> shows three real ones, and every other way in.</p>
-<p>The roles of this office, their workflow and the checks are in the site’s own repository, for everyone to read: <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">github.com/<wbr>Hobsmith/<wbr>hobsmith.github.io</a>.</p>
+<div data-fact="F-138 F-050"><p>Here is a case from <a href="https://hobsmith.work/demo/">the demonstration</a>. The agent had written tests, and they passed. But they would also have passed if the program had crashed, because they only asked for an error code and some output. The review saw that and sent the result back:</p>
+</div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `revise` with 1 finding(s)</code></div>
+<div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-002: the review sent the result back (round 1)</code></div>
+<div class="logline"><code>PI-DM-002: reviewer verdict `pass` with 0 finding(s)</code></div>
+<div data-fact="F-010 F-011 F-007"><p>Every step is saved, with its checks and the findings of its review; <code>hobsmith history &lt;item&gt;</code> shows them. Hobsmith refuses a result that changes the <code>hobsmith/</code> folder, so an agent cannot get its own rules, checks or skills changed.</p>
+</div>
+<h2 id="the-workflow-is-a-file-you-can-change">The workflow is a file you can change</h2>
+<div data-fact="F-089 F-137"><p>Hobsmith decides little by itself. You write the workflow in <code>kinds.toml</code>: the steps, and where each result of a step leads. Hobsmith runs one step after the other, follows what you wrote, and records it all.</p>
+</div>
+<div data-fact="F-098"><p><code>hobsmith graph &lt;kind&gt;</code> shows the workflow of a kind of work, and <code>hobsmith check</code> tells you whether it is sound.</p>
+</div>
+<p>This is one step, from the workflow for the pages of this site:</p>
 <figure>
 <div data-fact="F-134"><pre><code>[kind.page.workflow.node.writer]
 role = &quot;writer&quot;
@@ -144,26 +171,16 @@ on = { done = &quot;designer&quot;, failed = &quot;writer&quot;, breach = &quot;
 limit = { visits = 5, on = &quot;failing&quot; }
 </code></pre>
 </div>
-<figcaption>The writer node of the workflow that writes this site's pages, word for word from hobsmith/kinds.toml. When the agent is blocked or asks a question, the walk goes to person: you are asked. When the visits run out, the item goes on to failing.</figcaption>
+<figcaption>The step in which a page is written, word for word from hobsmith/kinds.toml. After <code>on</code> stands where each outcome leads: when the writer is done, the designer is next; when it is blocked or asks a question, a person is asked. After <code>limit</code> stands how often the step may be tried.</figcaption>
 </figure>
-<div data-fact="F-030 F-033"><p>A profile names the tool and the model, and each step of a workflow names a profile. A kind of work can be kept to local models alone.</p>
+<div data-fact="F-030 F-033"><p>Because each step names its profile, a small local model can write while a large one judges. A kind of work can also be kept to local models alone.</p>
 </div>
-<h2 id="no-result-counts-because-an-agent-says-so">No result counts because an agent says so</h2>
-<div data-fact="F-126 F-070"><p>The gate comes first: command checks that must pass before anyone reads the result, and a failure returns to the author with the check’s output. The order is the point: checks that a computer can make are worth more than another review.</p>
-</div>
-<div data-fact="F-004 F-129 F-130"><p>Then comes the review, a session of its own. A result is judged by something other than its author: by default, an agent of another profile. The reviewer can be a different model, and Hobsmith recommends it: a model reviewing its own output approves too readily, and <code>hobsmith check</code> warns when a judge shares the author’s model.</p>
-</div>
-<div data-fact="F-138 F-050"><p>On the second work item of the demonstration, the first result’s tests would have passed with a program that crashes: they asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three. The review saw that, and sent the result back.</p>
-</div>
-<div class="logline"><code>PI-DM-002: reviewer verdict `revise` with 1 finding(s)</code></div>
-<div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-002: the review sent the result back (round 1)</code></div>
-<div class="logline"><code>PI-DM-002: reviewer verdict `pass` with 0 finding(s)</code></div>
-<div data-fact="F-010 F-011 F-007"><p>Every step is saved, with its result, its review findings and its counts; <code>hobsmith history &lt;item&gt;</code> shows an item’s runs: the nodes walked, the attempts, the checks and the reviews. The <code>hobsmith/</code> folder is protected: an agent cannot change it, so an agent cannot change its own rules, checks or skills.</p>
+<div data-fact="F-064"><p>The whole workflow of this site is in <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">its repository</a>, for everyone to read. You can also add steps and checks of your own: <a href="https://hobsmith.work/extending/">Connect your own tools</a> shows how.</p>
 </div>
 <h2 id="when-the-work-is-not-code">When the work is not code</h2>
-<div data-fact="F-299 F-300"><p>Nothing in Hobsmith is made for code alone: a kind of work says which files may change, who does it and what is looked at. A check is any command, so it can count the sections of a report or compare a translation with a glossary. What no program can decide is judged by an agent or a person.</p>
+<div data-fact="F-299 F-300"><p>Hobsmith is not made for code alone. A check is any command, so it can count the sections of a report or compare a translation with a glossary. What no program can decide is judged by an agent or a person.</p>
 </div>
-<div data-fact="F-295 F-303"><p>The pages of this site are the real case. No page of this site is code in the usual sense, and Hobsmith makes them: the site’s <code>kinds.toml</code> has kinds for a strategy, a design, a page and the texts for the press, and none for code. Before a page goes online, it goes past two programs and four judges:</p>
+<div data-fact="F-295"><p>This site is the real case: Hobsmith made its pages, and none of them is code in the usual sense. Before a page made this way goes online, two programs and four judges look at it:</p>
 </div>
 <div data-fact="F-296 F-297 F-298"><ol class="path" aria-label="The way of a page of this site, before it goes online">
 <li><span class="stop"><code>pages</code></span> <span class="who">a program</span>
@@ -182,10 +199,10 @@ limit = { visits = 5, on = &quot;failing&quot; }
 </ol>
 </div>
 <p><a href="https://hobsmith.work/sent-back/">See what the judges sent back</a> while this site was made, in their own words.</p>
-<div data-fact="F-301"><p>A kind may also do without any command check: then its judges decide alone, and they always see the whole result.</p>
+<div data-fact="F-301"><p>You can also leave the programs out. Then the judges decide alone, and they always see the whole result.</p>
 </div>
 <h3 id="work-it-can-be-set-up-for">Work it can be set up for</h3>
-<div data-fact="F-305 F-304"><p>These are examples of how a kind could be set up, not cases that we ran.</p>
+<div data-fact="F-305 F-304"><p>These are examples of what could be set up, not cases that we ran.</p>
 <div class="examples">
 <table><thead><tr><th>Work</th><th>A program can check</th><th>Judges decide</th></tr></thead><tbody>
 <tr><td>Requirements and models</td><td>is it valid, is everything linked</td><td>is it right, does it contradict itself</td></tr>
@@ -194,15 +211,15 @@ limit = { visits = 5, on = &quot;failing&quot; }
 <tr><td>Answers to mail</td><td>nothing</td><td>an agent proposes, a person allows it</td></tr>
 </tbody></table>
 </div>
-<p>An answer to a mail is no file, so it is set up as a task and not as a kind.</p>
+<p>An answer to a mail is not a file, so it is set up as a task and not as a kind of work.</p>
 </div>
-<h2 id="the-memory-and-the-process">The memory and the process</h2>
-<div data-fact="F-133 F-050"><p>The demonstration’s first work item was merged, though its review had left one finding open. Hobsmith wrote a second work item for that finding, and no person wrote it:</p>
+<h2 id="nothing-is-forgotten-between-sessions">Nothing is forgotten between sessions</h2>
+<div data-fact="F-133 F-050"><p>In the demonstration, the first work item was merged with one small finding still open. Hobsmith wrote a second work item for that finding; no person did:</p>
 </div>
 <div class="logline"><code>PI-DM-001: passed; result on branch hobsmith/PI-DM-001 (every gate check passed, and the review passed; merged by the workflow; its open findings are in PI-DM-002)</code></div>
-<div data-fact="F-050 F-117 F-139 F-140"><p>Another session took that item, and knew nothing of the first. It did not have to: the item said what was found and which requirement it belongs to.</p>
+<div data-fact="F-050 F-117 F-139 F-140"><p>Another session took that item. It knew nothing of the first, and did not have to: the item said what was found and which requirement it belongs to.</p>
 </div>
-<div data-fact="F-118"><p>That is what the demonstration shows: Syscribe is the memory, Hobsmith the process.</p>
+<div data-fact="F-118"><p>That is the idea: Syscribe is the memory, and Hobsmith is the process.</p>
 </div>
 <p><a class="btn" href="https://hobsmith.work/demo/">Read the run</a></p>
 

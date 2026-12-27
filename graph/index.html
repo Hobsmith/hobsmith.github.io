@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>A graph you write, and a program reads — Hobsmith</title>
+<title>The memory of your project — Hobsmith</title>
 <meta name="description" content="An agent starts every session with nothing. Syscribe keeps the project as a graph of files that a program reads: guidelines, path, handoff and trace.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hobsmith">
-<meta property="og:title" content="A graph you write, and a program reads — Hobsmith">
+<meta property="og:title" content="The memory of your project — Hobsmith">
 <meta property="og:description" content="An agent starts every session with nothing. Syscribe keeps the project as a graph of files that a program reads: guidelines, path, handoff and trace.">
 <meta property="og:url" content="https://hobsmith.work/graph/">
 <meta property="og:image" content="https://hobsmith.work/share.png">
@@ -42,26 +42,14 @@
 </header>
 <main class="page" id="main">
 
-<h1>A graph you write, and a program reads</h1>
-<div data-fact="F-150"><p>An agent begins every session with nothing. What was decided and why, what must hold and what is still open: all of it has to stand outside the agent, where the next session can read it and a program can check it.</p>
+<h1>The memory of your project</h1>
+<div data-fact="F-150"><p class="lede">An agent begins every session with nothing. What was decided and why, what must hold and what is still open has to stand somewhere outside the agent, where the next session can read it and a program can check it.</p>
 </div>
-<div data-fact="F-151 F-181"><p>Syscribe keeps it in the repository, as Markdown files with a few fields at the top: requirements, decisions, architecture, tests and work items. Each file names the others it belongs to. A work item names the requirement it serves, and its result names the evidence. Files that point at each other make a graph, and a program reads it.</p>
+<div data-fact="F-151 F-181"><p><a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a> keeps it in your repository, as text files: requirements, decisions, architecture, tests and work items. Together they are called the project’s model; that is not an AI model.</p>
+<p>Each file names the others that it belongs to. A work item names the requirement it serves, and its result names the evidence. Files that point at each other make a graph, and a program can read it.</p>
 </div>
-<h2 id="others-give-agents-a-graph-as-well">Others give agents a graph as well</h2>
-<div data-fact="F-152 F-153 F-154 F-155 F-156 F-157"><p>An agent does better with the structure of a thing than with a heap of its text. Several tools and papers build on that:</p>
-<ul>
-<li><a rel="external" href="https://arxiv.org/abs/2404.16130">GraphRAG</a>, Microsoft Research, 2024: a model derives a knowledge graph from a set of documents.</li>
-<li><a rel="external" href="https://arxiv.org/abs/2408.03910">CodexGraph</a>, 2024: agents query a graph database extracted from a code repository.</li>
-<li><a rel="external" href="https://arxiv.org/abs/2410.14684">RepoGraph</a>, 2024: a structure of the whole repository, as a module for AI software engineering.</li>
-<li><a rel="external" href="https://arxiv.org/abs/2503.09089">LocAgent</a>, 2025: a codebase parsed into a graph, so that agents find where a change has to be made.</li>
-<li><a rel="external" href="https://github.com/steveyegge/beads">Beads</a>: an issue tracker for agents that keeps the work as a graph of what depends on what.</li>
-</ul>
-</div>
-<h2 id="this-graph-is-written-so-it-can-say-what-is-wanted">This graph is written, so it can say what is wanted</h2>
-<div data-fact="F-158 F-159"><p>The graphs of GraphRAG, CodexGraph and LocAgent are derived, by a model from texts or by a parser from code, so they say what is there; the graph of a Syscribe model is written, by people and agents, and says what is wanted, why it was decided so, what is to be done and what proves it. Code alone cannot say that. Beads is written too, and holds the work; a Syscribe model holds the requirements, decisions, architecture and tests beside it.</p>
-</div>
-<h2 id="a-program-answers-and-no-model-is-asked">A program answers, and no model is asked</h2>
-<div data-fact="F-160 F-163"><p>What follows from the graph is computed. The same question gets the same answer, costs no tokens, and takes milliseconds.</p>
+<h2 id="you-ask-and-a-program-answers">You ask, and a program answers</h2>
+<div data-fact="F-160 F-163"><p>No AI model is needed to look something up. The same question always gets the same answer, costs no tokens, and takes milliseconds.</p>
 <table><thead><tr><th>You ask</th><th>The command</th></tr></thead><tbody>
 <tr><td>What may I do next, and why not the rest?</td><td><code>syscribe next</code></td></tr>
 <tr><td>What do I need to know for this item?</td><td><code>syscribe context PI-SMT-020</code></td></tr>
@@ -71,7 +59,7 @@
 <tr><td>What is due again?</td><td><code>syscribe due</code></td></tr>
 </tbody></table>
 </div>
-<p>One question, asked of Hobsmith’s own model <a rel="external" href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model">as it was at one commit</a> of <span data-fact="F-161">24 December 2026</span>: what depends on the requirement “A result shall pass only on checks that its author cannot influence”?</p>
+<p>Here is one question, asked of Hobsmith’s own model <a rel="external" href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model">as it was at one commit</a> of <span data-fact="F-161">24 December 2026</span>: what depends on the requirement “A result shall pass only on checks that its author cannot influence”?</p>
 <pre><code>syscribe impact REQ-SMT-003
 </code></pre>
 <pre><code>REQ-SMT-003 [Requirement, approved]
@@ -98,11 +86,11 @@
 
 20 element(s) reachable
 </code></pre>
-<p><span data-fact="F-164">The answer, word for word.</span> Read it from the top: the requirements derived from this one, the part of the design that satisfies each, and the test case that verifies it.</p>
-<div data-fact="F-161 F-162 F-165"><p>For scale: on 24 December 2026, Hobsmith’s model held 270 elements at one point. Measured once on that model, on a desktop computer: saying what depends on one requirement took 0.015 seconds, and checking all of the model 0.16 seconds. That is the division of work: the model writes and judges; the program finds the way and keeps the books.</p>
+<p><span data-fact="F-164">The answer, word for word.</span> Read it from the top. Below the requirement stand the ones derived from it. Below each of those stands the test case that verifies it (<code>verifiedBy</code>) and, for most, the part of the design that satisfies it (<code>satisfiedBy</code>).</p>
+<div data-fact="F-161 F-162 F-165"><p>On 24 December 2026, Hobsmith’s model held 270 elements at one point. Measured once on a desktop computer, this answer took 0.015 seconds, and checking the whole model 0.16 seconds. So the AI model writes and judges, and the program finds and checks.</p>
 </div>
-<h2 id="the-same-files-guide-order-hand-over-and-trace">The same files guide, order, hand over and trace</h2>
-<p>The line down the margin of these pages is the path of a work item. Here is what it runs through: a piece of Hobsmith’s own model, from a requirement to the commit that did the work.</p>
+<h2 id="what-the-graph-is-good-for">What the graph is good for</h2>
+<p>The figure shows a piece of Hobsmith’s own graph, from a requirement at the top to the commit that did the work. What such a graph does for you stands below it.</p>
 <figure class="loops graph">
 <svg viewBox="0 22 340 694" role="img" aria-labelledby="g-title">
   <title id="g-title">A piece of Hobsmith's own graph, upright. From the top: the requirement REQ-SMT-003, approved, "A result shall pass only on checks that its author cannot influence"; the decision ADR-SMT-010, accepted, "Checks are declared by the project: commands, checking agents and people; agents may write them"; the requirement derived from both, REQ-SMT-016, "A task's checks shall have passed on the base commit before the agent starts"; its test case TC-SMT-016, "Verify the baseline check on the base commit"; the work item PI-SMT-031, done, "Slice 1: workspace, diff scope, command checks and the review branch", which reaches REQ-SMT-016 through its parents PI-SMT-026 and the milestone PI-SMT-001; and its evidence, commit 1f01f56. The first three are the guidelines; the work item is on the path; the line from the requirement to the commit is the trace. A hollow point after the commit is the handoff: PI-SMT-020, "Milestone 2: protected judging and containment", which takes up what PI-SMT-031 left open, and waits.</title>
@@ -157,17 +145,18 @@
     <text x="140" y="700">judging and containment</text>
   </g>
 </svg>
-<figcaption>Six files of <a href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model">Hobsmith’s model</a> as they were at one commit of <span data-fact="F-161">24 December 2026</span>, and a commit. The links are fields in those files: <code>REQ-SMT-016</code> is derived from <code>REQ-SMT-003</code> by the decision <code>ADR-SMT-010</code>, <code>TC-SMT-016</code> verifies it, and <code>PI-SMT-031</code> did the work, under a slice of the milestone that achieves it, with the commit as its evidence. The hollow point is where the next session starts.</figcaption>
+<figcaption>Six files of <a href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model">Hobsmith’s model</a> as they were at one commit of <span data-fact="F-161">24 December 2026</span>, and a commit. The links are fields in those files: <code>REQ-SMT-016</code> is derived from <code>REQ-SMT-003</code> by the decision <code>ADR-SMT-010</code>, <code>TC-SMT-016</code> verifies it, and <code>PI-SMT-031</code> did the work, with the commit as its evidence. The hollow point is where the next session starts.</figcaption>
 </figure>
-<h3 id="the-guidelines-what-must-hold">The guidelines: what must hold</h3>
-<div data-fact="F-166"><p>Requirements and accepted decisions say what must hold. An agent gets those that belong to its item, and not a wall of rules.</p>
+<h3 id="guidelines-what-must-hold">Guidelines: what must hold</h3>
+<div data-fact="F-166"><p>Requirements and accepted decisions say what must hold. An agent gets only those that belong to its item, and not a wall of rules.</p>
 </div>
-<p>In the figure, <code>PI-SMT-031</code> reaches its requirement through its parents: it is a slice of <code>PI-SMT-026</code>, which belongs to the milestone <code>PI-SMT-001</code>, and that milestone achieves <code>REQ-SMT-016</code>. Each link is a line in <a rel="external" href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model/Plan">those files</a>.</p>
-<h3 id="the-path-what-comes-next">The path: what comes next</h3>
-<div data-fact="F-167 F-170"><p>Items name what they wait for and how pressing they are, and the program computes what comes next; <code>syscribe next</code> says why the rest must wait. Since Syscribe 0.67.0, work can also come back: an item with <code>recurs: monthly</code> is due again each month, Hobsmith does it on the day, and the item stays open for the next time.</p>
+<p>In the figure, <code>PI-SMT-031</code> is part of <code>PI-SMT-026</code>, which is part of the milestone <code>PI-SMT-001</code>, and that milestone names the requirement it serves, <code>REQ-SMT-016</code>. Each link is a line in <a rel="external" href="https://github.com/Hobsmith/hobsmith/tree/7d8f5dc3c663dcb43471e1459b91c604de8722e6/model/Plan">those files</a>.</p>
+<h3 id="path-what-comes-next">Path: what comes next</h3>
+<div data-fact="F-167 F-170"><p>Work items name what they wait for and how pressing they are, so the program can work out what comes next. <code>syscribe next</code> also says why the rest must wait.</p>
+<p>Since Syscribe 0.67.0, work can come back: an item with <code>recurs: monthly</code> is due again each month. Hobsmith does it on the day, and the item stays open for the next time.</p>
 </div>
-<h3 id="you-write-the-goal-and-need-not-write-the-list">You write the goal, and need not write the list</h3>
-<div data-fact="F-223 F-224 F-225 F-230"><p>Much of what goes along the path comes out of the graph. Items reach it in five ways, and three of them need no agent:</p>
+<h3 id="you-need-not-write-every-item-yourself">You need not write every item yourself</h3>
+<div data-fact="F-223 F-224 F-225 F-230"><p>You can write down a goal and leave the list of work to Hobsmith. New items come about in five ways, and three of them need no agent:</p>
 </div>
 <figure class="loops graph springs" data-fact="F-224 F-225 F-226 F-229 F-230 F-231 F-232">
 <svg class="wide" viewBox="0 0 620 484.6" role="img" aria-labelledby="sw-title">
@@ -289,38 +278,59 @@
     <text x="88" y="734.6" class="quiet">here: the eight items of the plan</text>
   </g>
 </svg>
-<figcaption>In red, what happened to the plan of this site, <code>PI-HS-001</code>. A review’s remarks become one item <a href="../how-it-works/#the-memory-and-the-process">as in the demonstration</a>.</figcaption>
+<figcaption>In red, what happened to the plan of this site, <code>PI-HS-001</code>. A review’s remarks become one item <a href="../how-it-works/#nothing-is-forgotten-between-sessions">as in the demonstration</a>.</figcaption>
 </figure>
-<div data-fact="F-226"><p>A planner or a scout hands in a list, and a program reads it before any agent judges it. Hobsmith refuses an item without acceptance criteria, an item of a kind of work that does not exist, an item that needs a file which is not there and which no other item makes, and items that wait for each other in a circle. Then another agent judges the plan against the goal, and you or the workflow approve it, as the project says. Nothing starts before that.</p>
+<div data-fact="F-226"><p>When an agent proposes a list of items, a program reads it first. Hobsmith refuses an item</p>
+<ul>
+<li>without acceptance criteria,</li>
+<li>of a kind of work that does not exist,</li>
+<li>that needs a file which is not there and which no other item makes, or</li>
+<li>that waits for an item which is itself waiting for this one.</li>
+</ul>
+<p>Then another agent judges the plan against the goal, and you or the workflow approve it, as the project says. Nothing starts before that.</p>
 </div>
-<div data-fact="F-227 F-231 F-228"><p>This site began as one goal, <code>PI-HS-001</code>, written by a person. On the morning of 23 December 2026 the planner made a plan of it. The review sent the first two proposals back, and Hobsmith refused the third before any review, in its own words:</p>
+<div data-fact="F-227 F-231 F-228"><p>This site began as one goal, <code>PI-HS-001</code>, written by a person. On the morning of 23 December 2026 the planner made a plan of it. The review sent the first two proposals back. Hobsmith refused the third before any review, in these words:</p>
 <pre><code>item `b` needs `strategy/strategy.md`, which is neither a path of the repository nor the id of a model element; if another item makes it, name that item in `after`
 </code></pre>
 </div>
-<div data-fact="F-232 F-229"><p>The fourth went back as well; the planner was at its limit, so a person was told, and the goal was made clearer. The next proposal passed and was approved: eight items, <code>PI-HS-002</code> to <code>PI-HS-009</code>, from the strategy to the page About. No page was begun before then. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/model/Plan">The items are in the model of this site</a>.</p>
+<div data-fact="F-232 F-229"><p>The fourth went back as well. The planner had reached its limit, so a person was told, and the goal was made clearer. The next proposal passed and was approved: eight items, <code>PI-HS-002</code> to <code>PI-HS-009</code>, from the strategy to the page About. No page was begun before then. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/tree/main/model/Plan">The items are in the model of this site</a>.</p>
 </div>
-<h3 id="the-handoff-where-the-next-session-starts">The handoff: where the next session starts</h3>
-<div data-fact="F-168"><p>A session ends, and another begins, perhaps of another model. <code>PI-SMT-031</code> ends by saying what it left: the clean mirror, the check sandbox and the coverage gate belong to milestone 2. The session that takes up <code>PI-SMT-020</code> starts from there. Nothing is handed on by word of mouth.</p>
+<h3 id="handoff-where-the-next-session-starts">Handoff: where the next session starts</h3>
+<div data-fact="F-168"><p>A session ends, and another begins, perhaps with another model. In the figure, <code>PI-SMT-031</code> ends with a list of what it left for milestone 2. <code>PI-SMT-020</code> is that milestone, so the session that takes it up knows where to start.</p>
 </div>
-<h3 id="the-trace-from-the-requirement-to-the-commit-and-back">The trace: from the requirement to the commit, and back</h3>
-<div data-fact="F-169 F-171"><p>Every link in the figure is a field in a file, so a program can follow it in both directions. Since Syscribe 0.67.0, an item says what counts as done before the work starts: each acceptance criterion needs its evidence, and an item set to done with a criterion unmet is an error.</p>
+<h3 id="trace-why-something-is-as-it-is">Trace: why something is as it is</h3>
+<div data-fact="F-169 F-171"><p>Every link in the figure is a field in a file, so a program can follow it in both directions: from a requirement to the commit, and back.</p>
+<p>Since Syscribe 0.67.0, an item says before the work starts what will count as done. Each acceptance criterion needs its evidence, and an item set to done with a criterion unmet is an error.</p>
 </div>
-<div data-fact="F-172"><p>The program also keeps the books when nobody looks. On 24 December 2026, before Hobsmith 0.1.0 went out, its branch was brought up to date, and a commit got another number. The finished item <code>PI-SMT-103</code> still named the old one as its proof. The build and all tests passed. Syscribe stopped the release:</p>
+<div data-fact="F-172"><p>This catches mistakes that nobody looks for. On 24 December 2026, before Hobsmith 0.1.0 went out, its branch was brought up to date, and a commit got another number. The finished item <code>PI-SMT-103</code> still named the old one as its proof. The build and all tests passed, but Syscribe stopped the release:</p>
 <pre><code>PlanningItem evidence `commit` &#39;0ffb44008cee&#39; is unknown
 </code></pre>
 <p><a rel="external" href="https://github.com/Hobsmith/hobsmith/actions/runs/51453663228">The run of that check is public</a>.</p>
 </div>
-<h2 id="where-a-trace-is-asked-for-it-comes-with-the-work">Where a trace is asked for, it comes with the work</h2>
-<div data-fact="F-173"><p>In regulated work, such as software for cars, the trace from requirement to test and back is asked for, and it has to be kept up to date. It is usually made afterwards, by hand. Here it comes about as the work goes along the graph: an item names its requirement, a result its evidence, a review its findings, and each is a commit.</p>
+<h2 id="if-you-have-to-prove-where-your-code-comes-from">If you have to prove where your code comes from</h2>
+<div data-fact="F-173"><p>In regulated work, such as software for cars, you have to show the way from each requirement to its test and back, and keep that up to date. It is usually put together afterwards, by hand. Here it comes about with the work: an item names its requirement, a result its evidence, a review its findings, and each is a commit.</p>
 </div>
-<div data-fact="F-180 F-179"><p>Others work on the same problem. <a rel="external" href="https://arxiv.org/abs/2603.13999">ReqToCode</a> (2026) observes that “traces degrade silently as requirements, code, and tests evolve independently”. <a rel="external" href="https://arxiv.org/abs/2602.19614">Cheng and others</a> (2026) carry changed requirements into SysML v2 models and check them by compilation and static analysis.</p>
+<div data-fact="F-180 F-179"><p><a rel="external" href="https://arxiv.org/abs/2603.13999">ReqToCode</a> (2026) names the problem: “traces degrade silently as requirements, code, and tests evolve independently”. <a rel="external" href="https://arxiv.org/abs/2602.19614">Cheng and others</a> (2026) work on it too: they carry changed requirements into SysML v2 models and check them by compilation and static analysis.</p>
 </div>
 <div data-fact="F-174 F-175"><p>Syscribe checks links, levels of integrity and coverage, and its repository has a demonstration of an engine control unit after ISO 26262, in <a rel="external" href="https://github.com/sjames/syscribe"><code>model_auto/</code></a>. It has a qualification package of its own, and <a rel="external" href="https://sjames.github.io/syscribe">says</a> that it targets tool confidence level TCL2 of ISO 26262.</p>
 </div>
-<div data-fact="F-176"><p>What is not claimed: Hobsmith itself has no qualification, and nothing made with it is certified, compliant or safe because of it. A trace shows what was asked, what was done and what was checked; whether that is enough is judged by people.</p>
+<div data-fact="F-176"><p><strong>What we do not claim:</strong> Hobsmith itself has no qualification, and nothing made with it is certified, compliant or safe because of it. The trace shows what was asked, what was done and what was checked; whether that is enough is judged by people.</p>
 </div>
-<h2 id="for-a-small-project-it-is-too-much">For a small project, it is too much</h2>
-<div data-fact="F-178 F-073 F-012"><p>A model like this has to be written, and small projects do well without it. A page made in one go, or a quick change with somebody watching, needs a chat with a coding agent and no graph. The graph pays when the work outlives the session that began it. Syscribe is a program of its own and useful without Hobsmith: <a rel="external" href="https://github.com/sjames/syscribe">try it on your project</a>.</p>
+<h2 id="a-small-project-does-not-need-it">A small project does not need it</h2>
+<div data-fact="F-178 F-073 F-012"><p>These files have to be written, and small projects do well without them. For a quick change with somebody watching, a chat with a coding agent is enough. The graph pays when the work outlives the session that began it.</p>
+<p>Syscribe is a program of its own and useful without Hobsmith: <a rel="external" href="https://github.com/sjames/syscribe">try it on your project</a>.</p>
+</div>
+<h2 id="other-tools-that-give-agents-a-graph">Other tools that give agents a graph</h2>
+<div data-fact="F-152 F-153 F-154 F-155 F-156 F-157"><p>An agent does better with the structure of a thing than with a heap of its text. Several tools and papers build on that:</p>
+<ul>
+<li><a rel="external" href="https://arxiv.org/abs/2404.16130">GraphRAG</a>, Microsoft Research, 2024: a model derives a knowledge graph from a set of documents.</li>
+<li><a rel="external" href="https://arxiv.org/abs/2408.03910">CodexGraph</a>, 2024: agents query a graph database extracted from a code repository.</li>
+<li><a rel="external" href="https://arxiv.org/abs/2410.14684">RepoGraph</a>, 2024: a structure of the whole repository, as a module for AI software engineering.</li>
+<li><a rel="external" href="https://arxiv.org/abs/2503.09089">LocAgent</a>, 2025: a codebase parsed into a graph, so that agents find where a change has to be made.</li>
+<li><a rel="external" href="https://github.com/steveyegge/beads">Beads</a>: an issue tracker for agents that keeps the work as a graph of what depends on what.</li>
+</ul>
+</div>
+<div data-fact="F-158 F-159"><p>The graphs of GraphRAG, CodexGraph and LocAgent are derived, by a model from texts or by a parser from code, so they say what is there. The graph of a Syscribe model is written, by people and agents, so it can also say what is wanted, why it was decided so, what is to be done and what proves it. Beads is written too, and holds the work; a Syscribe model holds the requirements, decisions, architecture and tests beside it.</p>
 </div>
 
 

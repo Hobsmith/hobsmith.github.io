@@ -43,15 +43,16 @@
 <main class="page" id="main">
 
 <h1>A real run: sent back twice, then merged</h1>
-<p><span data-fact="F-013">Hobsmith takes work items from a Syscribe model, has AI agents do them, checks and reviews every result, and merges what passes.</span> This page follows one such run from its own log; <a href="https://hobsmith.work/how-it-works/">How it works</a> tells the path of a work item in general.</p>
-<div data-fact="F-047 F-048 F-049"><p>On 23 December 2026 a person wrote one requirement and one work item for a small Python tool, and started Hobsmith. Everything after that was done without them, by one local model on a desktop computer. The run took 563 seconds and ended with two merged results. Nothing on this page is changed but private paths and the name of a person.</p>
+<p class="lede"><span data-fact="F-047 F-013">This is a real run of Hobsmith, from its own log: what a person wrote, what the agents did with it, what was sent back, and what was merged.</span></p>
+<div data-fact="F-047 F-048 F-049"><p>On 23 December 2026 a person wrote one requirement and one work item for a small Python tool, and started Hobsmith. Everything after that was done without them, by one local model on a desktop computer. The run took 563 seconds and ended with two merged results.</p>
+<p>Nothing on this page is changed but private paths and the name of a person. <a href="https://hobsmith.work/how-it-works/">How it works</a> explains the steps in general.</p>
 </div>
 <figure data-fact="F-057"><a class="shot-link" href="/img/run-web-light.png"><picture><source srcset="/img/run-web-dark.png" media="(prefers-color-scheme: dark)"><img src="/img/run-web-light.png" alt="The page of hobsmith web during the run. Running now: PI-DM-002, Close the open findings of the review of PI-DM-001, at its review for 3 minutes. Below it the steps Author, Automatic checks, Review and Merge, with a line from Review back to Author marked changes needed. Under Finished lately: PI-DM-001, Count lines, words and characters of a file, done." width="720" height="1240"></picture></a><figcaption><code>hobsmith web</code> during the run. The second work item is at its review; the line from Review back up to Author is the way its first result had already gone. The first item stands under “Finished lately”.</figcaption></figure>
 <p><a href="https://hobsmith.work/demo/#the-whole-log">Read the whole log</a>, or follow it below, step by step.</p>
-<div data-fact="F-054"><p>Two starts before this run did not get going, for the settings of that computer; <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/demo/history-1.txt">the whole log of the first work item</a> has them.</p>
+<div data-fact="F-054"><p>Two earlier starts failed: first the sandbox did not work on this Ubuntu, and then OpenCode did not find its model. So the log below begins with attempt 5, and the run was made without a sandbox. <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io/blob/main/material/demo/history-1.txt">The whole log of the first work item</a> has the earlier starts too.</p>
 </div>
 <h2 id="the-person-wrote-two-files">The person wrote two files</h2>
-<div data-fact="F-048 F-012"><p>Both are plain text files in the project’s Syscribe model, which keeps requirements and work items in a git repository. The requirement says what the tool shall do:</p>
+<div data-fact="F-048 F-012"><p>Both are plain text files in the git repository, kept by Syscribe. The requirement says what the tool shall do:</p>
 </div>
 <pre><code data-lang="text">When it is given the path of a text file, the tool shall print the number of lines, words and characters of that file, in this order,
 separated by one space.
@@ -70,25 +71,25 @@ metadata:
   writes: [&quot;src/count.py&quot;, &quot;tests/test_count.py&quot;]
 </code></pre>
 <h2 id="the-first-result-was-sent-back-before-anyone-read-it">The first result was sent back before anyone read it</h2>
-<div data-fact="F-341 F-056 F-349"><p>The run in the log begins at 10:01:23. The agent’s first result named its tests as Python names, and the evidence for an acceptance criterion must be a file or an element of the model. Hobsmith checked that itself and sent the result back:</p>
+<div data-fact="F-341 F-056 F-349"><p>The run in the log begins at 10:01:23. For each acceptance criterion, the agent has to name its evidence: a file, or an entry in the Syscribe files (the log calls them “the model”). Its first result gave the names of Python tests instead. Hobsmith noticed that itself and sent the result back:</p>
 </div>
 <div class="logline"><code>PI-DM-001: attempt 5 with author (llamacpp/qwen4-35b)</code></div>
 <div class="logline back"><svg class="loop" viewBox="0 0 42 112" aria-hidden="true"><path class="gap" d="M0 0 V112" stroke="var(--paper)" stroke-width="9" vector-effect="non-scaling-stroke"/><path class="pen" pathLength="1" d="M0 0 C0 50 6 82 23 82 C35 82 42 71 42 56 C42 41 35 30 23 30 C6 30 0 62 0 112" fill="none" stroke="var(--back)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><code>PI-DM-001: attempt 5 is sent back, as something is missing: A1: `tests.test_count.CountTest.test_counts_lines_words_characters` is neither a file here nor an element of the model; …</code></div>
 <div class="logline"><code>PI-DM-001: attempt 6 with author (llamacpp/qwen4-35b)</code></div>
 <div class="logline"><code>PI-DM-001: goes on with the session of its last attempt</code></div>
-<div data-fact="F-350 F-099"><p>The next attempt went on in the same session, and named the files. The merged result carries that evidence, one line for each acceptance criterion:</p>
+<div data-fact="F-350 F-099"><p>The next attempt went on in the same session and named the files. The merged result carries that evidence, one line for each criterion:</p>
 </div>
 <pre><code data-lang="text">Hobsmith-Evidence: A1 | src/count.py | tests/test_count.py
 Hobsmith-Evidence: A2 | src/count.py | tests/test_count.py
 Hobsmith-Evidence: A3 | tests/test_count.py
 </code></pre>
 <h2 id="the-review-ran-the-code-instead-of-reading-the-report">The review ran the code instead of reading the report</h2>
-<div data-fact="F-132 F-343 F-344 F-342"><p>The tests passed in the gate, and then a reviewer took the result, in a session of its own. It ran all 9 tests itself, and broke copies of the code on purpose: the tests caught every change to the core behaviour. It passed the result, with one finding that did not block it:</p>
+<div data-fact="F-132 F-343 F-344 F-342"><p>The tests passed in the gate. Then a reviewer took the result, in a session of its own. It ran all 9 tests itself, and broke copies of the code on purpose: the tests caught every change to the core behaviour. It passed the result, with one small finding:</p>
 </div>
 <pre><code data-lang="text">- [minor] src/count.py:26-28 and src/count.py:36-39: Two error branches the author added beyond the item&#39;s scope have no test coverage: the usage branch (wrong number of arguments) and the invalid-UTF-8 branch (UnicodeDecodeError). Both work correctly at this commit (verified by hand: usage message and &#39;not valid UTF-8 text&#39; message on stderr, exit code 1 each), but a refactor could break them silently — e.g. dropping the UnicodeDecodeError handler would replace the friendly message with a traceback.
 </code></pre>
 <h2 id="a-remark-of-the-review-became-a-work-item">A remark of the review became a work item</h2>
-<div data-fact="F-346 F-050 F-139"><p>No person wrote the second work item. The workflow merged the first result and made its open finding a work item of its own, which says where it came from:</p>
+<div data-fact="F-346 F-050 F-139"><p>No person wrote the second work item. Hobsmith merged the first result and turned the open finding into a work item of its own, which says where it came from:</p>
 </div>
 <pre><code data-lang="yaml">name: Close the open findings of the review of PI-DM-001
 acceptance:
@@ -98,7 +99,7 @@ acceptance:
 Follow-up of the review of PI-DM-001, by Hobsmith&#39;s workflow.
 </code></pre>
 <h2 id="the-tests-passed-with-the-code-broken-so-the-review-sent-them-back">The tests passed with the code broken, so the review sent them back</h2>
-<div data-fact="F-351 F-345 F-138"><p>The agent added the two tests, following the finding’s Check to the letter. The reviewer deleted the usage branch on a copy of the code, and the new test stayed green: the tests asserted only exit code 1, non-empty stderr and empty stdout, and a Python traceback satisfies all three.</p>
+<div data-fact="F-351 F-345 F-138"><p>The agent added the two missing tests, just as the finding asked. Then the reviewer deleted one of the two branches on a copy of the code, and the new test still passed. It asked only for exit code 1, some text on stderr and nothing on stdout, and a crash of the program gives exactly that.</p>
 </div>
 <div class="logline"><code>PI-DM-002: attempt 1 with author (llamacpp/qwen4-35b)</code></div>
 <div class="logline"><code>PI-DM-002: reviewer 1 with reviewer (llamacpp/qwen4-35b)</code></div>
@@ -200,7 +201,7 @@ passed     PI-DM-001  hobsmith/PI-DM-001
 passed     PI-DM-002  hobsmith/PI-DM-002
 </code></pre>
 <h2 id="this-site-was-made-the-same-way">This site was made the same way</h2>
-<div data-fact="F-125 F-134 F-149 F-120 F-146 F-147"><p>The page you are reading went through a workflow like the one above: a writer, a designer, checks that are programs, and reviews by sessions that did not write it, each of which could send it back. The <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">repository of this site</a> shows the whole project, driven by Hobsmith; <a href="https://hobsmith.work/about/#how-this-site-was-made">About</a> tells how.</p>
+<div data-fact="F-125 F-134 F-149 F-120 F-146 F-147"><p>The pages of this site were made in a workflow like the one above: a writer, a designer, checks that are programs, and reviews by sessions that did not write the page. <a href="https://hobsmith.work/about/#how-this-site-was-made">About</a> tells how, and the <a rel="external" href="https://github.com/Hobsmith/hobsmith.github.io">repository of this site</a> shows the whole project.</p>
 </div>
 <p><a class="btn" href="https://hobsmith.work/how-it-works/">See how a work item goes through Hobsmith</a></p>
 
