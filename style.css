@@ -271,7 +271,7 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
    a larger one where it is online. A stop's name in bold (a program check in the
    mono), who it is quiet beside it, its question under it. The four judges are
    four points close together, under the words that say they are one group. No
-   red: nothing on it was sent back; the words say that each stop can. */
+   red there: nothing on it was sent back; the words say that each stop can. */
 .path,.path ol{list-style:none;margin:0;padding:0}
 .path{--path-x:calc(var(--dot)/2);--path-in:var(--s5);position:relative;margin:var(--s4) 0 var(--s5)}
 .path > li{position:relative;padding-left:var(--path-in)}
@@ -290,6 +290,9 @@ table:not(:has(th:nth-child(3))) :is(th,td):nth-child(2){width:15em}
 .path ol li{position:relative}
 .path ol li:not(.judges)::before{left:calc(var(--path-x) - var(--path-in) - var(--dot)/2)}
 .path .end::before{--dot:17px}
+/* the start page tells one piece of work in this form: the step where it goes back is red, as everywhere */
+.path .sent .stop{color:var(--back)}
+.path .sent::before{background:var(--back) !important}
 
 /* ---------- the folders of a repository (About, PI-HS-009) ---------- */
 /* Folders one is asked to open are a listing, as ls shows them: the names in the

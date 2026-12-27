@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>A workshop you give work to — Hobsmith</title>
-<meta name="description" content="You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes.">
+<title>Give your coding agents a plan, and get back work that was checked — Hobsmith</title>
+<meta name="description" content="You write down what you want. Hobsmith gives each piece to a coding agent, runs your checks, has a second session review the result, and merges only what passes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hobsmith">
-<meta property="og:title" content="A workshop you give work to — Hobsmith">
-<meta property="og:description" content="You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes.">
+<meta property="og:title" content="Give your coding agents a plan, and get back work that was checked — Hobsmith">
+<meta property="og:description" content="You write down what you want. Hobsmith gives each piece to a coding agent, runs your checks, has a second session review the result, and merges only what passes.">
 <meta property="og:url" content="https://hobsmith.work/">
 <meta property="og:image" content="https://hobsmith.work/share.png">
 <meta property="og:image:width" content="1200">
@@ -42,27 +42,23 @@
 </header>
 <main class="page" id="main">
 
-<h1>A workshop you give work to</h1>
-<p class="lede"><span data-fact="F-013 F-004">You write down what you want; Hobsmith has agents do it, runs your own checks and a second look on every result, and merges only what passes.</span> <span data-fact="F-088">It is not a chat and not an editor: you come back to finished, reviewed work, or to a clear question.</span></p>
-<p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
-<p>The work need not be software: <span data-fact="F-295 F-296 F-297 F-298">this page went past two programs and four judges before it was online, and none of it is code</span>. <a href="https://hobsmith.work/how-it-works/#when-the-work-is-not-code">See what each one checks</a>.</p>
-<p><a class="btn" href="https://hobsmith.work/getting-started/">Get your first merged result</a> <a class="btn" href="https://hobsmith.work/demo/">Read the run</a> <a href="https://hobsmith.work/how-it-works/">How it works</a></p>
-<div class="install">
-<details id="install">
-<summary><span class="install-what"><span data-fact="F-189">Install Hobsmith and Syscribe, no compiler needed</span></span> <span class="install-for"><span data-fact="F-188">for Linux on x86-64</span></span></summary>
-<div data-fact="F-141 F-142 F-190 F-013"><p>You need git 2.40 or newer, curl, and one of the agents, set up with a model. Hobsmith and <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, which it needs, are one file each:</p>
-<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
-curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
-curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
-chmod +x syscribe &amp;&amp; cd -
-syscribe --version &amp;&amp; hobsmith --version
-</code></pre>
-<p>“Not found”? Put <code>~/.local/bin</code> on your PATH, or log in anew.</p>
+<h1>Give your coding agents a plan, and get back work that was checked</h1>
+<p class="lede"><span data-fact="F-117">A coding agent makes the first page in one go. By the twentieth change, it no longer knows what was decided and why, and you are the one who has to check it.</span></p>
+<div data-fact="F-004 F-013 F-088 F-126"><p>Hobsmith takes over that part. You write down what you want. It gives each piece to an agent, runs your checks on the result and has a second session review it. What does not hold goes back; what passes is merged.</p>
 </div>
-<div data-fact="F-143"><p>To build both from their source instead, with a current Rust and a C compiler, follow <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">the README</a>.</p>
+<div data-fact="F-111 F-036 F-091"><p>It works with the agents you already use, on your own machine.</p>
 </div>
-</details>
-</div>
+<p><a class="btn" href="https://hobsmith.work/getting-started/">Get your first merged result</a> <a href="https://hobsmith.work/demo/">Read a real run</a></p>
+<h2 id="one-piece-of-work-from-start-to-end">One piece of work, from start to end</h2>
+<ol class="path">
+<li><p><span class="stop">You write it down.</span> <span data-fact="F-013">What you want, as a work item in a text file</span>.</p></li>
+<li><p><span class="stop">An agent does it.</span> <span data-fact="F-112">It reads, writes, runs and tries again until it thinks that it is done</span>.</p></li>
+<li><p><span class="stop">Your checks run.</span> <span data-fact="F-126">Tests, or any other command you name; a failure goes back to the agent with the output</span>.</p></li>
+<li><p><span class="stop">A second session reviews it.</span> <span data-fact="F-004 F-090">It did not write the work, so it does not take the author’s word for it</span>.</p></li>
+<li class="sent"><p><span class="stop">It goes back, if need be.</span> <span data-fact="F-126 F-089">The agent gets the findings and tries again, as often as you allow; then a person is asked</span>.</p></li>
+<li class="end"><p><span class="stop">It is merged.</span> <span data-fact="F-088">Finished and reviewed</span>.</p></li>
+</ol>
+<p>This is how it looks in the log:</p>
 <figure class="run">
 <div class="play" hidden data-playing="Playing the run." data-stopped="Stopped; the whole log stands below." data-ended="Played to the end.">
 <button type="button" class="play-button" data-play="Play the run" data-stop="Stop" data-again="Play again">Play the run</button>
@@ -79,11 +75,10 @@ syscribe --version &amp;&amp; hobsmith --version
 <div class="logline"><code>PI-DM-002: passed; result on branch hobsmith/PI-DM-002 (every gate check passed, and the review passed; merged by the workflow)</code></div>
 <figcaption>This piece of the log of the run is word for word from <span data-fact="F-047">a real run of 23 December 2026, nothing changed but private paths and the name of a person</span>: the review sent the first result back, and the second attempt passed and was merged. The model named in the brackets is <span data-fact="F-048">one local model, on a desktop computer</span>.</figcaption>
 </figure>
-<h2 id="the-work-after-the-first-page">The work after the first page</h2>
-<div data-fact="F-117"><p>A model makes a page or a small application in one go, and that is a fine thing. What comes after is another kind of work: the twentieth change, by a session that knows nothing of the first. It has to know what was decided and why, what must not break, and somebody has to check it.</p>
+<h2 id="it-remembers-what-was-decided">It remembers what was decided</h2>
+<div data-fact="F-118 F-299"><p>Next to your work lie its requirements, decisions and tests, and how they hang together, in plain files. <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, a program of its own, keeps them: it is the memory. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.</p>
 </div>
-<div data-fact="F-118 F-299"><p>Syscribe is the memory: requirements, decisions, tests and work, and how they hang together, in files beside the work. Hobsmith is the process: who does what, what is checked, how often it may be tried again, when a person is asked.</p>
-</div>
+<p class="name-line">Syscribe writes it down. Hobsmith builds it while you sleep.</p>
 <div data-fact="F-151 F-160"><p>The memory is a graph: files that name each other, and a program that reads them, so that the same question always gets the same answer. <a href="https://hobsmith.work/graph/">The graph</a> shows a piece of Hobsmith’s own, from a requirement to the commit that did the work.</p>
 </div>
 <h2 id="you-keep-the-agent-you-like">You keep the agent you like</h2>
@@ -113,9 +108,10 @@ on = { pass = &quot;land&quot;, revise = &quot;writer&quot;, owner = &quot;hold&
 limit = { visits = 3, on = &quot;arbiter&quot; }
 </code></pre>
 </div>
-<figcaption><span data-fact="F-064 F-120 F-121">Two nodes of the workflow that made this page, word for word from hobsmith/kinds.toml in the site’s own repository. The gate runs the checks; on a failure the page goes back to the designer. The editor judges the result: it lets it land, sends it back to the writer, or holds it for a person.</span></figcaption>
+<figcaption><span data-fact="F-064 F-120 F-121">Two nodes of the workflow for the pages of this site, word for word from hobsmith/kinds.toml in the site’s own repository. The gate runs the checks; on a failure the page goes back to the designer. The editor judges the result: it lets it land, sends it back to the writer, or holds it for a person.</span></figcaption>
 </figure>
 <p><a href="https://hobsmith.work/how-it-works/">How it works</a> shows the whole graph, node by node.</p>
+<p>The work need not be software: <span data-fact="F-295 F-296 F-297 F-298">most pages of this site went past two programs and four judges before they were online, and none of them is code</span>. <a href="https://hobsmith.work/how-it-works/#when-the-work-is-not-code">See what each one checks</a>.</p>
 <h2 id="no-result-counts-because-an-agent-says-so">No result counts because an agent says so</h2>
 <div data-fact="F-090"><p>Commands check it, another session judges it, and every step is recorded.</p>
 </div>
@@ -129,6 +125,22 @@ limit = { visits = 3, on = &quot;arbiter&quot; }
 <div data-fact="F-091 F-033 F-034"><p>Each step of the workflow names the model that does it: a local one for the many hours of writing and testing, a large one for the hard cases, or the other way round. What goes to a hosted model leaves the machine; a kind of work can be kept to local models alone. There is no account, and Hobsmith sends nothing to its author.</p>
 </div>
 <h2 id="what-you-can-do-now">What you can do now</h2>
+<div class="install">
+<details id="install">
+<summary><span class="install-what"><span data-fact="F-189">Install Hobsmith and Syscribe, no compiler needed</span></span> <span class="install-for"><span data-fact="F-188">for Linux on x86-64</span></span></summary>
+<div data-fact="F-141 F-142 F-190 F-013"><p>You need git 2.40 or newer, curl, and one of the agents, set up with a model. Hobsmith and <a rel="external" href="https://github.com/sjames/syscribe">Syscribe</a>, which it needs, are one file each:</p>
+<pre><code data-lang="sh">mkdir -p ~/.local/bin &amp;&amp; cd ~/.local/bin
+curl -fL https://github.com/sjames/syscribe/releases/latest/download/syscribe-x86_64-unknown-linux-musl -o syscribe
+curl -fL https://github.com/Hobsmith/hobsmith/releases/latest/download/hobsmith-x86_64-unknown-linux-musl.tar.gz | tar xz --strip-components=1 hobsmith-x86_64-unknown-linux-musl/hobsmith
+chmod +x syscribe &amp;&amp; cd -
+syscribe --version &amp;&amp; hobsmith --version
+</code></pre>
+<p>“Not found”? Put <code>~/.local/bin</code> on your PATH, or log in anew.</p>
+</div>
+<div data-fact="F-143"><p>To build both from their source instead, with a current Rust and a C compiler, follow <a rel="external" href="https://github.com/Hobsmith/hobsmith#install">the README</a>.</p>
+</div>
+</details>
+</div>
 <div data-fact="F-049"><p>Read <a href="https://hobsmith.work/demo/">the run</a>: what <code>hobsmith drive</code> printed, from the start to the end.</p>
 </div>
 <div data-fact="F-123"><p>Read the code at <a rel="external" href="https://github.com/Hobsmith/hobsmith">github.com/<wbr>Hobsmith/<wbr>hobsmith</a>, under the Apache License 2.0.</p>
